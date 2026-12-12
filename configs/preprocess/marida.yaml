@@ -1,0 +1,10 @@
+# MARIDA (Zenodo 5151941, CC-BY-4.0): 11 S2 bands, 15 marine classes, official splits.
+# Sparse labels: keep tiles with any labelled pixel.
+dataset: marida
+reader: marida
+modality: MS
+reader_args: {archive: MARIDA.zip}
+tile: 64
+ignore_label: -1
+min_label_frac: 0.001
+max_nan_frac: 0.05

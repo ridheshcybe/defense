@@ -1,0 +1,8 @@
+# Sen2Fire (Zenodo 10881058, CC-BY-4.0): 12 S2 bands + S5P aerosol, fire mask. Read from the zip.
+dataset: sen2fire
+reader: sen2fire
+modality: MS
+reader_args: {archive: Sen2Fire.zip, include_aerosol: true}
+tile: 128
+ignore_label: -1
+max_nan_frac: 0.05

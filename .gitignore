@@ -38,3 +38,6 @@ frontend/dist/
 *.pt
 *.ckpt
 checkpoints/
+
+# CPU smoke-test metrics are never results
+results/*smoke*

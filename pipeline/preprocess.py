@@ -155,6 +155,55 @@ def read_sen1floods11(raw: Path, modality_dir: str = "S2Hand",
                 yield Scene(chip, tifffile.imread(xp), tifffile.imread(yp).astype(np.int16), split=split)
 
 
+@reader("sen2fire")
+def read_sen2fire(raw: Path, archive: str = "Sen2Fire.zip", include_aerosol: bool = True,
+                  scene_splits: dict | None = None) -> Iterator[Scene]:
+    """Sen2Fire patches read straight from the Zenodo zip (raw stays untouched).
+
+    Each npz: image (12, 512, 512) int16, aerosol (512, 512) float32 (Sentinel-5P),
+    label (512, 512) uint8 fire mask. Default split follows the Sen2Fire paper
+    (scenes 1-2 train, 3 val, 4 test); override with scene_splits.
+    """
+    import io
+    import zipfile
+    scene_splits = scene_splits or {"scene1": "train", "scene2": "train", "scene3": "val", "scene4": "test"}
+    with zipfile.ZipFile(Path(raw) / archive) as z:
+        for name in sorted(n for n in z.namelist() if n.endswith(".npz")):
+            folder = name.split("/")[-2]
+            if folder not in scene_splits:
+                continue
+            d = np.load(io.BytesIO(z.read(name)))
+            x = d["image"].astype(np.float32)
+            if include_aerosol:
+                x = np.concatenate([x, d["aerosol"][None].astype(np.float32)])
+            yield Scene(Path(name).stem, x, d["label"].astype(np.int16), split=scene_splits[folder])
+
+
+@reader("marida")
+def read_marida(raw: Path, archive: str = "MARIDA.zip") -> Iterator[Scene]:
+    """MARIDA patches from the Zenodo zip with the official splits/{train,val,test}_X.txt.
+
+    Patch: (256, 256, 11) float32 reflectance; *_cl.tif: 0 = unlabelled, 1..15 classes
+    (see labels_mapping.txt). Labels are shifted to -1 = unlabelled, 0..14 = classes.
+    """
+    import io
+    import zipfile
+    import tifffile  # lazy
+    with zipfile.ZipFile(Path(raw) / archive) as z:
+        names = set(z.namelist())
+        prefix = next((n[: -len("splits/train_X.txt")] for n in names if n.endswith("splits/train_X.txt")), "")
+        for split, fname in (("train", "train_X.txt"), ("val", "val_X.txt"), ("test", "test_X.txt")):
+            for pid in z.read(f"{prefix}splits/{fname}").decode("utf-8").split():
+                tile_dir = "S2_" + pid.rsplit("_", 1)[0]
+                xp = f"{prefix}patches/{tile_dir}/S2_{pid}.tif"
+                yp = f"{prefix}patches/{tile_dir}/S2_{pid}_cl.tif"
+                if xp not in names or yp not in names:
+                    continue
+                x = tifffile.imread(io.BytesIO(z.read(xp))).astype(np.float32).transpose(2, 0, 1)
+                y = tifffile.imread(io.BytesIO(z.read(yp))).astype(np.int16) - 1
+                yield Scene(pid, x, y, split=split)
+
+
 # ---------------------------------------------------------------- splitting
 
 def block_split(scene_id: str, br: int, bc: int, seed: int, fractions) -> str:

@@ -60,3 +60,27 @@ Check each licence on the landing page and note it in docs/DATASETS.md.
 ### Manual: Ticino (`ticino`)
 No public repository found; it must be requested from the authors (Barbato et al., ESWA 2024).
 Optional: the pipeline works without it.
+
+## Job T52: preprocess all datasets (`notebooks/preprocess.ipynb`)
+
+| | |
+|---|---|
+| GPU | Any (T4 is fine). The job is download/IO bound; the GPU check is the project rule for every job. |
+| Time | ~30-60 min first run (≈9 GB of downloads + tiling). Re-runs skip finished datasets. |
+| Reads | `MyDrive/sentinelfusion/data/raw/<dataset>/` (downloads land here) |
+| Writes | `MyDrive/sentinelfusion/data/processed/<dataset>/{tiles/, manifest.csv, stats.json}` |
+| Copy back | `MyDrive/sentinelfusion/results/preprocess_metrics.json` → repo `results/preprocess_metrics.json` |
+
+Steps:
+1. Open `notebooks/preprocess.ipynb` in Colab (File → Open notebook → GitHub, or upload it).
+2. In cell 3 set `REPO_URL` (needs the GitHub remote; for a private repo use a read-only token URL).
+3. Runtime → Change runtime type → GPU. Runtime → Run all. Cell 1 must print a GPU name.
+4. If Colab disconnects: reconnect and Run all again. It resumes.
+5. Optional, before step 3: put the manual datasets (Indian Pines, Salinas; see above) in
+   `data/raw/`. Without them they are listed as `missing_manual`, which is fine.
+6. Copy the metrics JSON back (row above) and tell the agent.
+
+Datasets in this job (edit `configs/colab/preprocess.yaml` to change): sen1floods11 (hand-labelled
+S2, official splits), marida (official splits), sen2fire (paper scene splits), indian_pines and
+salinas (spatial block splits). Local CPU smoke test of the same code path:
+`python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`.

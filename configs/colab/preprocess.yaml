@@ -1,0 +1,12 @@
+# T52 Colab job: download + preprocess all datasets that have readers. Re-run = resume.
+name: preprocess
+raw_root: /content/drive/MyDrive/sentinelfusion/data/raw
+out_root: /content/drive/MyDrive/sentinelfusion/data/processed
+metrics: /content/drive/MyDrive/sentinelfusion/results/preprocess_metrics.json
+download: true
+datasets:
+  - sen1floods11      # auto, ~1.6 GB subset
+  - marida            # auto, 1.1 GB
+  - sen2fire          # auto, 6.3 GB
+  - indian_pines      # MANUAL (see COLAB_RUNBOOK.md); recorded as missing_manual if absent
+  - salinas           # MANUAL

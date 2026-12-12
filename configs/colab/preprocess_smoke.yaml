@@ -1,0 +1,8 @@
+# CPU smoke test of the T52 job on synthetic data. Output is NOT a result.
+name: preprocess_smoke
+synthetic: true
+raw_root: data/raw
+out_root: data/processed_smoke
+metrics: results/preprocess_smoke_metrics.json
+download: false
+datasets: [smoke]
