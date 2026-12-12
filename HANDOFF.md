@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-12 after Phase 4 code completion (T71, T50, T51, T52)._
+_Rewritten 2026-12-12 after T58-T61 (Phase 5 model code) and first push to GitHub._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -14,8 +14,11 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 - Phase 3 Backend: DONE (T01-T06). Frontend: DONE (T10-T15, T68, T70). Verified in browser.
 - Phase 4 Data: DONE in code (T53-T57, T50, T51). T52 Colab package ready, status
   "Waiting on user (Colab)" (needs GitHub remote, then Run all).
-- Phase 5-7: not started.
-- Tests: backend+pipeline 80 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Phase 5: T58-T61 DONE (encoders, fusion, heads/calibration). TODO T62, T63, Colab T37-T39.
+- Phase 6-7: not started.
+- Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
+  old main preserved as `legacy-main`.
+- Tests: backend+pipeline+ai 105 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -46,6 +49,12 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 15. Tiles are stored normalised (float16) with train-only stats; labels -1 = ignore.
 16. MARIDA has no oil-spill class: used as algal_bloom proxy (sargassum) only.
 17. EHU (Indian Pines/Salinas) returns 403 to scripts: manual download, not automated.
+18. HS/MS encoder is band-count agnostic (spectral Conv3d + adaptive pool over bands), so one
+    set of weights covers 11/13-band S2 and 200-band AVIRIS. Patch 8, d=256.
+19. Fusion decay bias uses the KEY's modality lambda; CLS as key is never decayed; lambda =
+    softplus(raw) per modality. Time = age in days, CLS t=0.
+20. Uncertainty: total = predictive entropy, aleatoric = expected entropy, epistemic = MI,
+    all / log(C) -> [0,1]. Severity = CORAL ordinal. Text default = offline hashing embedder.
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -69,7 +78,7 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-Install CPU torch into .venv: `.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`.
-Then T58: `ai/encoders.py` HS/MS encoder (spectral 1-D conv + spatial 2-D conv stem, patch
-tokens, small transformer, d=256; spec section 5) + `ai/data.py` loader for manifest.csv tiles
-(already normalised) + CPU smoke test on `configs/colab/preprocess_smoke.yaml` output.
+T62: write `ai/evaluate.py` (macro-F1, OvR ROC-AUC, ECE via ai.heads.ece, p50/p95 latency on
+CPU/GPU, ablations: each modality removed + decay off), output `results/<job>_metrics.json`;
+tests on synthetic data. Then T63 registry, then Colab packages T37-T39 (model:
+`python -m ai.train --config configs/<job>.yaml --resume`).

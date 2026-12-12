@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after T71, T50, T51, T52; Phase 4 code complete)_
+_Last updated: 2026-12-12 (after T58-T61; repo pushed to GitHub)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 80 tests)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 105 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -36,26 +36,34 @@ _Last updated: 2026-12-12 (after T71, T50, T51, T52; Phase 4 code complete)_
   stats.json. Verified on real Sen1Floods11 chips. configs/preprocess/*.yaml.
 - T52 package: pipeline/prepare.py (resumable, atomic per dataset), notebooks/preprocess.ipynb,
   configs/colab/preprocess*.yaml, runbook section. CPU smoke passes.
+- Remote: origin = https://github.com/ridheshcybe/defense. User chose to overwrite main; old
+  main (incl. a collaborator's commits) preserved as branch `legacy-main`.
+- T58 ai/encoders.py SpectralSpatialEncoder (band-agnostic) + EncoderPretrainModel (seg +
+  masked-band recon) + ai/data.py TileDataset; T59 RGB/VID/TXT encoders; T60 ai/fusion.py
+  temporal-decay fusion; T61 ai/heads.py heads, MC dropout, temperature scaling, ECE.
 
 ## In progress
 - Nothing.
 
 ## Waiting on user
-- Push to a GitHub remote so CI runs (no remote configured).
 - Fill configs/collectors.yaml with licensed webcams + RSS feeds (copy the .example).
-- T52 Colab run: needs the GitHub remote (REPO_URL in notebook cell 3), then Run all; copy
+- T52 Colab run: notebook already points at the GitHub repo; Run all, then copy
   `results/preprocess_metrics.json` back. Steps in docs/COLAB_RUNBOOK.md.
 - Optional manual downloads: Indian Pines + Salinas (EHU blocks scripts, 403).
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- Phase 5: install CPU torch into .venv
-  (`pip install torch --index-url https://download.pytorch.org/whl/cpu`), then T58 HS/MS
-  encoders -> T59 RGB/VID/TXT -> T60 fusion (temporal decay) -> T61 heads + calibration ->
-  T62 evaluation -> T63 registry; then Colab packages T37-T39.
-- Phase 2 docs leftovers (T75, T77, T78, T76) can be done any time.
+- T62 ai/evaluate.py: macro-F1, ROC-AUC (OvR), ECE (reuse ai.heads.ece), p50/p95 latency,
+  ablations (drop each modality, decay off) -> results/<job>_metrics.json.
+- T63 model registry (results/registry.json: name, version, config hash, git commit,
+  manifest hash, metrics file).
+- Then Colab packages: T37 encoder pre-training (ai.train CLI, checkpoints every N steps
+  with model/opt/sched/epoch/RNG, resume), T38 fusion + heads, T39 evaluation.
+- Phase 2 docs leftovers (T75, T77, T78, T76) any time.
 
 ## Gotchas
+- Don't name nn.Module attributes `type` (shadows Module.type()): heads use `type_head`.
+- The old remote's Dependabot branches/PRs target the legacy code; they are stale.
 - Preprocessed tiles are already normalised (float16, train-split mean/std in stats.json);
   model loaders must NOT normalise again. Labels: -1 = ignore everywhere.
 - Sen1Floods11 Bolivia chips are in a separate held-out CSV; not in train/val/test by default.

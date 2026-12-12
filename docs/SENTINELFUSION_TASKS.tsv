@@ -37,7 +37,7 @@ T52	4 Data	Colab job: full preprocessing of HS/MS datasets	colab	Waiting on user
 T58	5 AI	Encoders HS/MS code + smoke test	agent	Done	100	T51	ai/encoders.py SpectralSpatialEncoder (band-count agnostic spectral Conv3d + adaptive pool, spatial stem, patch tokens, transformer, d=256), EncoderPretrainModel (seg + masked-band recon), ai/data.py TileDataset; CPU smoke: loss drops on preprocessed tiles
 T59	5 AI	Encoders RGB/VID/TXT code + smoke test	agent	Done	100	T51	RGBEncoder (ResNet-18-class, no torchvision), VideoEncoder (shared frames + masked attention pooling), TextEncoder (frozen embedder + projection; offline HashingTextEmbedder, SentenceTransformerEmbedder on Colab); tests
 T60	5 AI	Fusion transformer with temporal decay + smoke test	agent	Done	100	T58	ai/fusion.py: CLS + obs tokens (modality + sinusoidal time emb), DecayAttention bias -softplus(lambda_m)*|ti-tj| per key modality, CLS key undecayed, padding mask, decay=False ablation, modality_weights for API; 6 tests
-T61	5 AI	Incident/severity/uncertainty heads + calibration	agent	Todo	0	T60	
+T61	5 AI	Incident/severity/uncertainty heads + calibration	agent	Done	100	T60	ai/heads.py: type head, CORAL ordinal severity, heteroscedastic aleatoric (log-variance), MC dropout (T=20) with total=aleatoric+epistemic (MI) normalised 0..1, temperature scaling (LBFGS on val NLL), ECE 15 bins; 7 tests
 T62	5 AI	Evaluation: F1, ROC-AUC, ECE, latency, ablations	agent	Todo	0	T61	
 T63	5 AI	Model registry + versioning	agent	Todo	0	T62	
 T37	5 AI	Colab job: encoder pre-training	colab	Todo	0	T58,T52	
