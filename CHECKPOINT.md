@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after T62 evaluation)_
+_Last updated: 2026-12-12 (after T63 registry)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 113 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 120 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -43,6 +43,8 @@ _Last updated: 2026-12-12 (after T62 evaluation)_
   temporal-decay fusion; T61 ai/heads.py heads, MC dropout, temperature scaling, ECE.
 - T62 ai/evaluate.py (+ ai/model.py FusionClassifier on cached embeddings, ai/synthetic.py):
   metrics, latency, ablations, CLI. Smoke: `python -m ai.evaluate --smoke --out results/evaluate_smoke_metrics.json`.
+- T63 ai/registry.py: results/registry.json, `python -m ai.registry list|register|promote|show|verify`;
+  `Registry().resolve(name)` gives the hash-verified production checkpoint (for T65).
 
 ## In progress
 - Nothing.
@@ -55,12 +57,11 @@ _Last updated: 2026-12-12 (after T62 evaluation)_
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- T63 model registry: results/registry.json (name, version, config hash, git commit,
-  manifest hash, metrics file) + helper to register/look up; used by T65.
-- Then Colab packages: T37 encoder pre-training (`python -m ai.train --config ... --resume`,
-  checkpoint every N steps: model/opt/sched/epoch/RNG), which also caches observation
-  embeddings for T38; T38 fusion + heads on cached embeddings (FusionClassifier); T39 eval
-  via `python -m ai.evaluate`.
+- Colab package T37 encoder pre-training: `ai/train.py` (`python -m ai.train --config
+  configs/<job>.yaml --resume`), checkpoint every N steps (model/opt/sched/epoch/RNG) to Drive,
+  final metrics JSON, plus caching of per-observation embeddings for T38; notebook, runbook
+  section, CPU smoke test. Then T38 (fusion + heads on cached embeddings), T39 (evaluate +
+  register).
 - Phase 2 docs leftovers (T75, T77, T78, T76) any time.
 
 ## Gotchas
