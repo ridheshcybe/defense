@@ -12,7 +12,7 @@ T77	2 Docs	Query->SQL mappings docs/QUERY_SQL_MAPPINGS.md	agent	Todo	0	T78
 T78	2 Docs	Ontology->warehouse mapping docs/ONTOLOGY_WAREHOUSE.md	agent	Todo	0	T72	
 T76	2 Docs	Experiment/hypothesis table docs/EXPERIMENTS.md (merges T47)	agent	Todo	0	T72	
 T71	2 Docs	Dataset register docs/DATASETS.md (licence, access, size)	agent	Todo	0	T72	
-T01	3 Backend	Schemas + in-memory repository + seed data (AOIs, incidents, demo users)	agent	Todo	0	T73	
+T01	3 Backend	Schemas + in-memory repository + seed data (AOIs, incidents, demo users)	agent	Done	100	T73	api/schemas.py, api/store.py; seed is DEMO data
 T02	3 Backend	Auth (login, HMAC token) + RBAC dependency	agent	Todo	0	T01	
 T03	3 Backend	AOI + incident routes	agent	Todo	0	T02	
 T04	3 Backend	Mock /api/inference/predict per contract	agent	Todo	0	T02	

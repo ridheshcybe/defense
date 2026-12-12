@@ -51,7 +51,7 @@ def kanban(rows):
             note = f" — {r['Notes']}" if r["Notes"] else ""
             lines.append(f"- [{'x' if c == 'Done' else ' '}] **{r['ID']}** [{r['Phase']}] {r['Task']} ({r['Owner']}){note}")
         lines.append("")
-    KANBAN.write_text("\n".join(lines), encoding="utf-8")
+    KANBAN.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def main(argv):
