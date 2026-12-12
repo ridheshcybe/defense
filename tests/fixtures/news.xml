@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FIXTURE feed for tests. Invented headlines, not real news. -->
+<rss version="2.0">
+  <channel>
+    <title>Fixture News</title>
+    <item>
+      <title>Algal bloom spreads along Maggiore shoreline</title>
+      <link>https://example.invalid/news/1</link>
+      <description>&lt;p&gt;Residents near Lake Maggiore report green water and a strong smell.&lt;/p&gt;</description>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Football club wins derby near the lake</title>
+      <link>https://example.invalid/news/2</link>
+      <description>Sports story mentioning Maggiore but no incident.</description>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Flood warning lifted in a distant region</title>
+      <link>https://example.invalid/news/3</link>
+      <description>Incident word but a different place.</description>
+      <pubDate>Thu, 10 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Old smoke report from Maggiore</title>
+      <link>https://example.invalid/news/4</link>
+      <description>Outside the time window.</description>
+      <pubDate>Mon, 01 Jan 2024 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

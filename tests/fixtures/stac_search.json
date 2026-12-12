@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "_comment": "Hand-written FIXTURE in Earth Search STAC item format. Not real scenes.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "S2B_32TMR_20261210_0_L2A",
+      "bbox": [8.1, 45.5, 9.5, 46.5],
+      "properties": {
+        "datetime": "2026-12-10T10:27:19Z",
+        "platform": "sentinel-2b",
+        "eo:cloud_cover": 12.4,
+        "s2:mgrs_tile": "32TMR"
+      },
+      "links": [{"rel": "self", "href": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_32TMR_20261210_0_L2A"}],
+      "assets": {
+        "blue": {"href": "https://example.invalid/S2B_32TMR/B02.tif"},
+        "green": {"href": "https://example.invalid/S2B_32TMR/B03.tif"},
+        "red": {"href": "https://example.invalid/S2B_32TMR/B04.tif"},
+        "nir": {"href": "https://example.invalid/S2B_32TMR/B08.tif"},
+        "scl": {"href": "https://example.invalid/S2B_32TMR/SCL.tif"},
+        "thumbnail": {"href": "https://example.invalid/S2B_32TMR/thumb.jpg"}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S2A_32TMR_20261205_0_L2A",
+      "bbox": [8.1, 45.5, 9.5, 46.5],
+      "properties": {
+        "datetime": "2026-12-05T10:27:21Z",
+        "platform": "sentinel-2a",
+        "eo:cloud_cover": 91.7,
+        "s2:mgrs_tile": "32TMR"
+      },
+      "links": [{"rel": "self", "href": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32TMR_20261205_0_L2A"}],
+      "assets": {
+        "red": {"href": "https://example.invalid/S2A_32TMR/B04.tif"},
+        "nir": {"href": "https://example.invalid/S2A_32TMR/B08.tif"}
+      }
+    }
+  ]
+}
