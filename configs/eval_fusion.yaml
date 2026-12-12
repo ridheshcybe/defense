@@ -1,0 +1,14 @@
+# T39 Colab job: evaluate the T38 model on the test events, then register + promote it.
+job: eval_fusion
+name: fusion
+checkpoint: /content/drive/MyDrive/sentinelfusion/checkpoints/train_fusion/fusion_final.pt
+test_data: /content/drive/MyDrive/sentinelfusion/data/events/train_fusion/test.pt
+val_data: /content/drive/MyDrive/sentinelfusion/data/events/train_fusion/val.pt   # temperature only
+metrics_out: /content/drive/MyDrive/sentinelfusion/results/fusion_eval_metrics.json
+registry: /content/drive/MyDrive/sentinelfusion/results/registry.json
+companions:
+  encoder: /content/drive/MyDrive/sentinelfusion/checkpoints/train_encoder/encoder_final.pt
+passes: 20          # MC dropout passes (as served by the API)
+latency_runs: 100
+promote: true       # real runs only; synthetic runs are never promoted
+allow_synthetic: false

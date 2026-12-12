@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-12 after T38 (fusion training Colab package)._
+_Rewritten 2026-12-12 after T39 (evaluation + registry Colab package); Phase 5 code complete._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -14,11 +14,12 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 - Phase 3 Backend: DONE (T01-T06). Frontend: DONE (T10-T15, T68, T70). Verified in browser.
 - Phase 4 Data: DONE in code (T53-T57, T50, T51). T52 Colab package ready, status
   "Waiting on user (Colab)" (needs GitHub remote, then Run all).
-- Phase 5: T58-T63 DONE. T37 + T38 packages ready (Waiting on user (Colab): T52 -> T37 -> T38). TODO T39.
+- Phase 5: code DONE (T58-T63). Colab packages T37, T38, T39 ready; user runs the chain
+  T52 -> T37 -> T38 -> T39 (all "Waiting on user (Colab)").
 - Phase 6-7: not started.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
-- Tests: backend+pipeline+ai 135 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Tests: backend+pipeline+ai 140 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -75,6 +76,9 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
     timestamps). MARIDA sargassum (ids 1,2 after -1 shift; checked vs Zenodo) = algal_bloom proxy.
 27. Resume guard: checkpoints store a config fingerprint; mismatch -> RuntimeError (new
     checkpoint_dir needed). Events cache rebuilds automatically when its config changes.
+28. T39 registers `fusion` with companion `encoder` (paths relative to results/, so the repo
+    layout results/ + checkpoints/ mirrors Drive). Only real runs are promoted; checkpoints
+    stay git-ignored, metrics + registry.json are committed.
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -98,8 +102,8 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-T39 Colab package (evaluation + registry): notebook running `python -m ai.evaluate
---checkpoint <Drive>/checkpoints/train_fusion/fusion_final.pt --data <Drive>/data/events/train_fusion/test.pt
---val .../val.pt --out <Drive>/results/fusion_eval_metrics.json`, then
-`python -m ai.registry --registry <Drive>/results/registry.json register --name fusion ... --promote`;
-configs, runbook, CPU smoke chaining T37/T38 smokes; then Phase 6 (T65).
+Phase 6 T65: `api/real_predictor.py` (or ai/serve.py) loading `Registry().resolve("fusion")`
++ encoder companion, encoding HS/MS observations from the request, MC-dropout inference,
+mapping to the existing API_CONTRACT response (model.mock=false, version from registry);
+FallbackPredictor -> mock when no production entry. Test with a registry built from the
+T39 smoke (allow_synthetic, promote disabled -> use a test-only promoted non-synthetic fixture).

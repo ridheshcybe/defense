@@ -143,3 +143,27 @@ What to know about the labels (also in the metrics JSON):
 - Changing the label map, events, model or training settings and resuming into the same
   checkpoint folder is refused; use a new `checkpoint_dir` (or delete the old one).
 Local CPU smoke test: `python -m ai.train_fusion --config configs/train_fusion_smoke.yaml --resume`.
+
+## Job T39: evaluation + model registry (`notebooks/eval_fusion.ipynb`)
+
+| | |
+|---|---|
+| Needs | Job T38 finished (`checkpoints/train_fusion/fusion_final.pt`) and T37's `encoder_final.pt`. |
+| GPU | Any. Latency is reported for GPU and CPU (20 MC-dropout passes, as the API serves it). |
+| Time | Estimate under 15 min (not yet measured). |
+| Reads | fusion + encoder checkpoints, `data/events/train_fusion/{val,test}.pt` |
+| Writes | `results/fusion_eval_metrics.json`, `results/registry.json` (fusion v1, promoted to production) |
+
+Copy back into the repo, keeping the same relative layout (registry paths are relative to `results/`):
+
+| From `MyDrive/sentinelfusion/` | To repo |
+|---|---|
+| `results/fusion_eval_metrics.json` | `results/fusion_eval_metrics.json` (commit) |
+| `results/registry.json` | `results/registry.json` (commit) |
+| `checkpoints/train_fusion/fusion_final.pt` | `checkpoints/train_fusion/fusion_final.pt` (git-ignored) |
+| `checkpoints/train_encoder/encoder_final.pt` | `checkpoints/train_encoder/encoder_final.pt` (git-ignored) |
+
+Then run `python -m ai.registry verify` locally: it must print `registry OK`. The API (T65) serves
+the production entry and refuses checkpoints whose bytes differ from the registered hashes.
+The test set is used only here; the temperature is fitted on val. Paper tables are filled from
+`fusion_eval_metrics.json` only. Local CPU smoke: `python -m ai.eval_job --config configs/eval_fusion_smoke.yaml`.

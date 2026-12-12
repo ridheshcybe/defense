@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after T38 Colab package)_
+_Last updated: 2026-12-12 (after T39 Colab package; Phase 5 code complete)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 135 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 140 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -50,6 +50,9 @@ _Last updated: 2026-12-12 (after T38 Colab package)_
 - T38 package: ai/events.py, ai/train_fusion.py, configs/train_fusion{,_smoke}.yaml,
   notebooks/train_fusion.ipynb, runbook. Smoke: `python -m ai.train_fusion --config configs/train_fusion_smoke.yaml --resume`.
   Both training jobs refuse to resume a checkpoint made with a different config.
+- T39 package: ai/eval_job.py, configs/eval_fusion{,_smoke}.yaml, notebooks/eval_fusion.ipynb,
+  runbook. Smoke: `python -m ai.eval_job --config configs/eval_fusion_smoke.yaml` (chains
+  T38 + T37 smokes). Registry entries carry companion files (encoder) with hashes.
 
 ## In progress
 - Nothing.
@@ -62,15 +65,22 @@ _Last updated: 2026-12-12 (after T38 Colab package)_
   copy `results/train_encoder_metrics.json` back.
 - T38 Colab run (after T37): notebooks/train_fusion.ipynb until `finished: True`; copy
   `results/train_fusion_metrics.json` back.
+- T39 Colab run (after T38): notebooks/eval_fusion.ipynb; copy back fusion_eval_metrics.json,
+  registry.json and the two checkpoints (table in COLAB_RUNBOOK.md), then
+  `python -m ai.registry verify` must print `registry OK`.
 - Optional manual downloads: Indian Pines + Salinas (EHU blocks scripts, 403).
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- T39 Colab package: `python -m ai.evaluate` on fusion_final.pt + events test.pt (val for
-  temperature), ablations, latency on GPU+CPU, then `python -m ai.registry register --promote`
-  (non-synthetic only); notebook + runbook; CPU smoke chaining the T37/T38 smokes.
-- Then Phase 6 (T65 real model behind the API via Registry.resolve; needs a real checkpoint)
-  and Phase 2 docs leftovers (T75, T77, T78, T76).
+- Phase 6 T65: real model behind /api/inference/predict with the same contract: a
+  `RealPredictor` that loads the production entry via `Registry().resolve("fusion")`
+  (fusion + encoder companion), encodes request observations (HS/MS cubes; RGB/VID/TXT
+  encoders are untrained -> treat as unsupported/ignored and say so in the response), runs
+  MC dropout (20 passes), maps to the API response; wrap in the existing FallbackPredictor
+  so the mock serves when no production model exists. Can be built and tested now with the
+  smoke registry; real numbers need the Colab chain.
+- T66 wire role views end to end, T67 latency check.
+- Phase 2 docs leftovers (T75, T77, T78, T76) any time; Phase 7 Paper 1 after real results.
 
 ## Gotchas
 - Toy embeddings for tests must not put the signal along the all-ones direction: LayerNorm

@@ -117,3 +117,17 @@ def test_cli(tmp_path, capsys):
     assert json.loads(capsys.readouterr().out)["version"] == 1
     assert main(["--registry", r, "verify"]) == 0
     assert main(["--registry", r, "promote", "--name", "fusion", "--version", "9"]) == 1
+
+
+def test_companions_recorded_and_verified(reg, tmp_path):
+    enc = ckpt(tmp_path, b"encoder", "enc.pt")
+    e = reg.register("fusion", ckpt(tmp_path), metrics(tmp_path), promote=True, companions={"encoder": enc})
+    assert e["companions"]["encoder"]["path"] == "../checkpoints/enc.pt"
+    assert reg.companion_path(e, "encoder").read_bytes() == b"encoder"
+    reg.resolve("fusion")
+    enc.write_bytes(b"other")
+    with pytest.raises(RegistryError, match="companion"):
+        reg.resolve("fusion")
+    assert any("companion" in p for p in reg.verify())
+    with pytest.raises(RegistryError):
+        reg.register("fusion", ckpt(tmp_path, b"w3", "c3.pt"), metrics(tmp_path), companions={"x": tmp_path / "no"})

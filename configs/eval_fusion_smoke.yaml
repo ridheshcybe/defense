@@ -1,0 +1,15 @@
+# CPU smoke test of the T39 job (chains the T38 and T37 smokes). NOT a result.
+job: eval_fusion_smoke
+smoke_prereq: configs/train_fusion_smoke.yaml
+name: fusion_smoke
+checkpoint: data/checkpoints_smoke/train_fusion/fusion_final.pt
+test_data: data/events_smoke/train_fusion/test.pt
+val_data: data/events_smoke/train_fusion/val.pt
+metrics_out: results/eval_fusion_smoke_metrics.json
+registry: data/registry_smoke/registry.json
+companions:
+  encoder: data/checkpoints_smoke/train_encoder/encoder_final.pt
+passes: 5
+latency_runs: 10
+promote: true          # ignored: synthetic
+allow_synthetic: true  # smoke only

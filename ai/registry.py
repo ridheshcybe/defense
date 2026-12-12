@@ -75,7 +75,11 @@ class Registry:
 
     # ------------------------------------------------------------ write
     def register(self, name: str, checkpoint: Path | str, metrics_file: Path | str, *,
-                 allow_synthetic: bool = False, promote: bool = False, notes: str = "") -> dict:
+                 allow_synthetic: bool = False, promote: bool = False, notes: str = "",
+                 companions: dict[str, Path | str] | None = None) -> dict:
+        """`companions`: other files the model needs at serving time (e.g. the encoder
+        checkpoint for a fusion model); stored with their sha256 and verified like the
+        checkpoint itself."""
         checkpoint, metrics_file = Path(checkpoint), Path(metrics_file)
         if not checkpoint.exists():
             raise RegistryError(f"checkpoint not found: {checkpoint}")
@@ -101,6 +105,12 @@ class Registry:
                     return self.promote(name, e["version"])
                 return e
 
+        comp = {}
+        for role, cp in (companions or {}).items():
+            cp = Path(cp)
+            if not cp.exists():
+                raise RegistryError(f"companion {role} not found: {cp}")
+            comp[role] = {"path": _rel(cp, self.base), "sha256": sha256_file(cp)}
         mine = [e["version"] for e in data["models"] if e["name"] == name]
         data_info = metrics.get("data", {}) or {}
         entry = {
@@ -119,6 +129,7 @@ class Registry:
             "metrics": {k: metrics["metrics"].get(k) for k in HEADLINE},
             "latency": metrics.get("latency", []),
             "synthetic": synthetic,
+            "companions": comp,
             "notes": notes,
         }
         data["models"].append(entry)
@@ -162,7 +173,8 @@ class Registry:
         return p if p.is_absolute() else self.base / p
 
     def resolve(self, name: str, version: int | str = "production", verify: bool = True) -> tuple[Path, dict]:
-        """Checkpoint path for serving (T65). Verifies the bytes match the registered hash."""
+        """Checkpoint path for serving (T65). Verifies the bytes (checkpoint and companions)
+        match the registered hashes."""
         e = self.get(name, version)
         p = self.checkpoint_path(e)
         if verify:
@@ -170,7 +182,15 @@ class Registry:
                 raise RegistryError(f"checkpoint missing: {p}")
             if sha256_file(p) != e["checkpoint_sha256"]:
                 raise RegistryError(f"checkpoint changed since registration: {p}")
+            for role, c in e.get("companions", {}).items():
+                cp = self.companion_path(e, role)
+                if not cp.exists() or sha256_file(cp) != c["sha256"]:
+                    raise RegistryError(f"companion {role} missing or changed: {cp}")
         return p, e
+
+    def companion_path(self, entry: dict, role: str) -> Path:
+        p = Path(entry["companions"][role]["path"])
+        return p if p.is_absolute() else self.base / p
 
     def verify(self) -> list[str]:
         problems = []
@@ -181,6 +201,10 @@ class Registry:
                 problems.append(f"{tag}: checkpoint missing ({p})")
             elif sha256_file(p) != e["checkpoint_sha256"]:
                 problems.append(f"{tag}: checkpoint hash mismatch")
+            for role, c in e.get("companions", {}).items():
+                cp = self.companion_path(e, role)
+                if not cp.exists() or sha256_file(cp) != c["sha256"]:
+                    problems.append(f"{tag}: companion {role} missing or changed")
             m = self.base / e["metrics_file"]
             if not m.exists():
                 problems.append(f"{tag}: metrics file missing ({m})")
