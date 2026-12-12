@@ -3,6 +3,7 @@ import { ROLE_LABEL, type Role } from './api/types'
 import { AuthProvider, can, useAuth } from './auth/AuthContext'
 import Login from './pages/Login'
 import Onboarding, { needsOnboarding } from './components/Onboarding'
+import { ModelStatusBadge } from './components/ModelStatus'
 import AnalystView from './views/AnalystView'
 import ResponderView from './views/ResponderView'
 import DecisionView from './views/DecisionView'
@@ -30,6 +31,7 @@ export function Shell() {
       <header className="topbar">
         <strong>SentinelFusion</strong>
         <span className="muted">{ROLE_LABEL[role]} view</span>
+        <ModelStatusBadge />
         <span className="spacer" />
         {can.switchView(user.role) && (
           <label className="small">

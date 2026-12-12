@@ -54,6 +54,17 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: 'Acknowledge' })).not.toBeInTheDocument()
   })
 
+  it('every role view shows which model is answering', async () => {
+    for (const role of ['analyst', 'responder', 'decision_maker', 'admin'] as Role[]) {
+      const { unmount } = render(<></>)
+      unmount()
+      sessionStorage.clear()
+      document.body.innerHTML = ''
+      await loginAs(role)
+      expect(await screen.findByText('Model: Placeholder model')).toBeInTheDocument()
+    }
+  })
+
   it('admin can switch views', async () => {
     await loginAs('admin')
     const sel = await screen.findByLabelText('View as role')

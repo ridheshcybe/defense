@@ -31,7 +31,7 @@ data/raw/
 data/processed/
 
 # Whole data dir lives on Drive / local only
-data/
+/data/
 frontend/dist/
 *.egg-info/
 # Model checkpoints

@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-12 after T65 (real model behind the API)._
+_Rewritten 2026-12-12 after T66 (model status in the UI)._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -16,7 +16,7 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
   "Waiting on user (Colab)" (needs GitHub remote, then Run all).
 - Phase 5: code DONE (T58-T63). Colab packages T37, T38, T39 ready; user runs the chain
   T52 -> T37 -> T38 -> T39 (all "Waiting on user (Colab)").
-- Phase 6: T65 DONE (real predictor + fallback). TODO T66, T67.
+- Phase 6: T65, T66 DONE. TODO T67.
 - Phase 7: not started.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
@@ -85,6 +85,10 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
     SENTINEL_DATA_ROOT (traversal refused); TXT/RGB/VID ignored until trained; no usable
     observation -> mock with fallback=true. Severity = documented rule (no labels exist).
     A lock serialises inference (MC dropout toggles module state).
+30. UI model status (T66) comes only from /api/models + each Prediction.model/fallback.
+    Browser check of the real path: build a small promoted registry + one .npz tile in the
+    scratchpad, run uvicorn with SENTINEL_REGISTRY / SENTINEL_DATA_ROOT set (temporary
+    launch config, removed afterwards). Root .gitignore must keep `/data/` anchored.
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -108,7 +112,6 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-T66: frontend shows model name/version + mock/real badge + fallback notice + synthetic-data
-warning (from /api/models and each Prediction); verify in the browser via .claude/launch.json
-(`api`, `web`) with the mock and with a smoke registry (SENTINEL_REGISTRY pointing at a
-promoted test registry). Then T67 latency check through the API.
+T67: measure live inference latency through POST /api/inference/predict with the real
+predictor (scratch registry, d=256 model, 20 MC passes, CPU): p50/p95 over ~50 requests,
+write results/latency_api.json, document in docs; target < 1.5 s.

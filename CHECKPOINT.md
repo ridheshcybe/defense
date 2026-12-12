@@ -1,6 +1,6 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after T65 real model behind the API)_
+_Last updated: 2026-12-12 (after T66 model status in the UI)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
@@ -57,6 +57,9 @@ _Last updated: 2026-12-12 (after T65 real model behind the API)_
   `fusion` model via FallbackPredictor, else the mock; `create_app()` still defaults to the
   mock (tests). Env: SENTINEL_MODEL=mock, SENTINEL_REGISTRY, SENTINEL_MODEL_NAME,
   SENTINEL_DATA_ROOT. Rules in API_CONTRACT.md "Real model rules".
+- T66 frontend: ModelStatusBadge in the top bar (all roles), PredictionModelNote under
+  predictions, tile-path field (HS/MS uri). lib/model.ts holds the wording rules.
+  .gitignore `data/` was hiding frontend/src/data: now `/data/`.
 
 ## In progress
 - Nothing.
@@ -76,11 +79,8 @@ _Last updated: 2026-12-12 (after T65 real model behind the API)_
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- T66 wire the 4 role views to the live API end to end: show model name/version, mock vs
-  real badge, fallback notice, `data: synthetic` warning from /api/models; verify in the
-  browser with the api + web launch configs (mock, and real with a smoke registry via
-  SENTINEL_REGISTRY).
-- T67 latency check of live inference (p50/p95 through the API; target < 1.5 s CPU).
+- T67 latency check of live inference (p50/p95 through the API with the real predictor;
+  target < 1.5 s CPU). Use a scratch registry like T66's browser check (see HANDOFF #30).
 - Phase 2 docs leftovers (T75, T77, T78, T76); Phase 7 Paper 1 after real results.
 
 ## Gotchas

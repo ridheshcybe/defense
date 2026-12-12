@@ -24,7 +24,9 @@ export function UncertaintyBadge({ u }: { u: U }) {
 }
 
 export function MockBadge({ model }: { model: ModelRef }) {
-  if (!model.mock) return null
+  if (!model.mock) {
+    return <span className="badge ok" title="Produced by the trained model">{model.name} v{model.version}</span>
+  }
   return <span className="badge mock" title="Produced by the placeholder model, not a trained one">MOCK model</span>
 }
 
