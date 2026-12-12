@@ -64,6 +64,8 @@ export class ApiClient {
   models() { return this.req<ModelInfo[]>('GET', '/api/models') }
   health() { return this.req<{ status: string; version: string; model: ModelInfo }>('GET', '/api/health') }
 
+  setToken(token: string | null) { this.token = token }
+
   wsUrl(): string {
     const loc = typeof window !== 'undefined' ? window.location : { protocol: 'http:', host: 'localhost' }
     const proto = loc.protocol === 'https:' ? 'wss:' : 'ws:'
