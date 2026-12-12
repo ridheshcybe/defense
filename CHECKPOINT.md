@@ -1,11 +1,13 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 14:20 (after T53-T57; precautionary checkpoint, see HANDOFF.md)_
+_Last updated: 2026-12-12 (after T71, T50, T51, T52; Phase 4 code complete)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend: `.venv\Scripts\python -m pytest -q` (repo root)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 80 tests)
+- Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
+- Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
 - Update a task: `.venv\Scripts\python scripts/task.py set <ID> <Status> <pct> "<notes>"`
   (also regenerates docs/KANBAN.md)
@@ -24,6 +26,16 @@ _Last updated: 2026-12-12 14:20 (after T53-T57; precautionary checkpoint, see HA
   predict -> incident appears live over WebSocket; no console errors.
 - Data (41 backend tests total): T53 Sentinel-2 STAC collector (live search verified), T54 webcam,
   T55 RSS news, T56 quality rules, T57 append-only manifest + `python -m pipeline.collect`.
+- T71 docs/DATASETS.md: 14 datasets; licences checked via host APIs where possible
+  (Sen2Fire, MARIDA, Wyvern = CC-BY-4.0; CaBuAr = CDLA-Permissive-2.0; others flagged Unconfirmed).
+- T50 pipeline/datasets.py: Zenodo/HF/GCS/STAC resolvers, resume, checksums, write-once,
+  SOURCE.jsonl provenance. Auto: sen1floods11, sen2fire, cabuar, marida, wyvern_open. Live
+  download verified (sen1floods11 subset).
+- T51 pipeline/preprocess.py: readers synthetic/npy/mat/sen1floods11/sen2fire/marida; tiling,
+  spatial block splits + overlap leakage guard, train-only normalisation, manifest.csv,
+  stats.json. Verified on real Sen1Floods11 chips. configs/preprocess/*.yaml.
+- T52 package: pipeline/prepare.py (resumable, atomic per dataset), notebooks/preprocess.ipynb,
+  configs/colab/preprocess*.yaml, runbook section. CPU smoke passes.
 
 ## In progress
 - Nothing.
@@ -31,14 +43,24 @@ _Last updated: 2026-12-12 14:20 (after T53-T57; precautionary checkpoint, see HA
 ## Waiting on user
 - Push to a GitHub remote so CI runs (no remote configured).
 - Fill configs/collectors.yaml with licensed webcams + RSS feeds (copy the .example).
-- HySpecNet-11k (gated) manual download, when Phase 4 T50 reaches it.
+- T52 Colab run: needs the GitHub remote (REPO_URL in notebook cell 3), then Run all; copy
+  `results/preprocess_metrics.json` back. Steps in docs/COLAB_RUNBOOK.md.
+- Optional manual downloads: Indian Pines + Salinas (EHU blocks scripts, 403).
+- HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- T71 DATASETS.md -> T50 dataset downloads (public only) -> T51 preprocessing + CPU smoke test
-  -> T52 Colab preprocessing package -> Phase 5 AI (T58-T63 code, T37-T39 Colab jobs).
-- Phase 2 docs leftovers (T75, T77, T78, T76, T71) can be done any time; they don't block code.
+- Phase 5: install CPU torch into .venv
+  (`pip install torch --index-url https://download.pytorch.org/whl/cpu`), then T58 HS/MS
+  encoders -> T59 RGB/VID/TXT -> T60 fusion (temporal decay) -> T61 heads + calibration ->
+  T62 evaluation -> T63 registry; then Colab packages T37-T39.
+- Phase 2 docs leftovers (T75, T77, T78, T76) can be done any time.
 
 ## Gotchas
+- Preprocessed tiles are already normalised (float16, train-split mean/std in stats.json);
+  model loaders must NOT normalise again. Labels: -1 = ignore everywhere.
+- Sen1Floods11 Bolivia chips are in a separate held-out CSV; not in train/val/test by default.
+- Sen2Fire/MARIDA are read straight from their zips; never extract into data/raw.
+- results/*smoke* is git-ignored: smoke metrics are never results.
 - When editing files from Python on this machine ALWAYS pass `encoding="utf-8"`
   (default is cp1252 and corrupts non-ASCII characters).
 - Predictions with type != none and confidence >= 0.5 create an incident (contract updated).
