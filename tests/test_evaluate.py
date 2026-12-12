@@ -65,6 +65,9 @@ def test_smoke_model_learns_and_ablations_make_sense(trained):
     assert abs(abl["without_TXT"]["delta_macro_f1"]) < 0.05            # noise modality
     assert "decay_off" in abl and model.fusion.decay                   # restored afterwards
     assert m["uncertainty"]["total"]["error_auroc"] > 0.6              # uncertainty flags errors
+    assert set(m["uncalibrated"]) == {"ece_15", "nll", "brier", "macro_f1"}
+    assert m["nll"] <= m["uncalibrated"]["nll"] + 0.05                 # T fitted to lower val NLL
+    assert "uncalibrated" not in ev.evaluate(model, test, 1.0, passes=2, ablations=False, latency_runs=0)["metrics"]
     lat = r["latency"][0]
     assert lat["device"] == "cpu" and 0 < lat["p50_ms"] <= lat["p95_ms"]
 

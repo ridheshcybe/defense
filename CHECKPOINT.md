@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-13 (after T67 latency check; Phase 6 done)_
+_Last updated: 2026-12-13 (after Phase 2 docs T75-T78)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 154 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 162 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -62,6 +62,10 @@ _Last updated: 2026-12-13 (after T67 latency check; Phase 6 done)_
   .gitignore `data/` was hiding frontend/src/data: now `/data/`.
 - T67 api/bench.py + docs/LATENCY.md: all latency targets met (worst real p95 307 ms at
   16 threads, 802 ms at 1 thread). Re-run with --registry after the Colab chain.
+- Phase 2 docs done: OVERVIEW (T75), EXPERIMENTS (T76, 9 hypotheses, H6/H7 not testable
+  on public data), QUERY_SQL_MAPPINGS (T77, 12 queries) and ONTOLOGY_WAREHOUSE (T78) with
+  api/warehouse_schema.sql + api/warehouse.py; queries are run in tests/test_warehouse.py.
+  ai/evaluate.py also writes metrics.uncalibrated (for H3).
 
 ## In progress
 - Nothing.
@@ -81,9 +85,10 @@ _Last updated: 2026-12-13 (after T67 latency check; Phase 6 done)_
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- Phase 2 docs leftovers (T75, T77, T78, T76).
-- Phase 7 Paper 1 support: writable now with [DATA] placeholders; numbers only from
-  results/*.json after the Colab chain (T52 -> T37 -> T38 -> T39).
+- Phase 7 Paper 1 support: LaTeX skeleton in docs/research/, literature matrix, methods
+  from the code, results tables wired to the keys in EXPERIMENTS.md with [DATA] until
+  results/*.json exist. Claims limited by EXPERIMENTS.md "Limits of the public data".
+- Colab chain T52 -> T37 -> T38 -> T39 still waiting on the user.
 
 ## Gotchas
 - Toy embeddings for tests must not put the signal along the all-ones direction: LayerNorm

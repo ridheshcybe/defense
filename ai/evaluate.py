@@ -147,6 +147,9 @@ def evaluate(model: FusionClassifier, test: dict, temperature: float = 1.0, pass
     sev_t = test["severity"]
     known = sev_t >= 0
     m["severity_mae"] = float((out["severity"][known] - sev_t[known].float()).abs().mean()) if known.any() else None
+    if temperature != 1.0:      # before temperature scaling, to show what calibration bought (EXPERIMENTS.md H3)
+        raw = classification_metrics(predict(model, test, 1.0, passes)["probs"], test["type"])
+        m["uncalibrated"] = {k: raw[k] for k in ("ece_15", "nll", "brier", "macro_f1")}
     correct = out["probs"].argmax(1) == test["type"]
     m["uncertainty"] = {k: {"mean": float(out[k].mean()),
                             "mean_correct": float(out[k][correct].mean()) if correct.any() else None,

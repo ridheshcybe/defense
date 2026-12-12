@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-13 after T67 (latency check); Phase 6 done._
+_Rewritten 2026-12-13 after Phase 2 docs (T75-T78)._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -10,7 +10,7 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 ## Current state (last commit: see `git log -1`)
 - Phase 1 Foundation: DONE (git, `._*` excludes, CI workflow, docs skeleton, Kanban export).
 - Phase 2 Bootstrap docs: spec v0.1, API contract v0.1, TSV, T71 DATASETS.md DONE. Leftovers
-  TODO: T75 overview, T77 query->SQL, T78 ontology->warehouse, T76 experiments table.
+  T75, T76, T77, T78 DONE (2026-12-13).
 - Phase 3 Backend: DONE (T01-T06). Frontend: DONE (T10-T15, T68, T70). Verified in browser.
 - Phase 4 Data: DONE in code (T53-T57, T50, T51). T52 Colab package ready, status
   "Waiting on user (Colab)" (needs GitHub remote, then Run all).
@@ -20,7 +20,7 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 - Phase 7: not started.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
-- Tests: backend+pipeline+ai 154 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Tests: backend+pipeline+ai 162 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -93,6 +93,12 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
     output says weights "untrained" and is latency only. After training re-run with
     `--registry results/registry.json --data-root data/processed`. Exceptions with
     `expected = True` (UnsupportedInput) fall back with an INFO line, no traceback.
+32. Warehouse: api/warehouse_schema.sql is the source; docs/ONTOLOGY_WAREHOUSE.md embeds it
+    verbatim (test). Portable SQL only (no date functions; :since params). Seeded incident
+    ids are inc_0004.. (counter shared with AOIs).
+33. EXPERIMENTS.md is pre-registered: do not change criteria after results arrive. Real
+    events are single-modality with age 0: never report without_X ablations as fusion
+    gain, never claim temporal-decay benefits from real data.
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -116,6 +122,5 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-Ask the user which to do next: Phase 2 docs leftovers (T75, T77, T78, T76) or Phase 7
-Paper 1 support with [DATA] placeholders. Colab chain T52 -> T37 -> T38 -> T39 is still
-waiting on the user; when results come back, verify them and re-run api.bench --registry.
+Phase 7, Paper 1 support (ask the user first): docs/research/ LaTeX skeleton + literature
+matrix + methods from code + tables keyed to EXPERIMENTS.md with [DATA].

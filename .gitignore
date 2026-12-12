@@ -41,3 +41,6 @@ checkpoints/
 
 # CPU smoke-test metrics are never results
 results/*smoke*
+
+# Warehouse demo export (python -m api.warehouse)
+*.db

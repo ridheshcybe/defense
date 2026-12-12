@@ -7,10 +7,10 @@ T79	1 Foundation	Kanban export docs/KANBAN.md (board created by user)	agent	Done
 T72	2 Docs	SENTINELFUSION_SPEC.md v0.1	agent	Done	100		written from scratch
 T73	2 Docs	API_CONTRACT.md v0.1	agent	Done	100	T72	
 T74	2 Docs	Regenerate SENTINELFUSION_TASKS.tsv	agent	Done	100	T72	scripts/make_tasks_tsv.py
-T75	2 Docs	Plain-language overview docs/OVERVIEW.md	agent	Todo	0	T72	
-T77	2 Docs	Query->SQL mappings docs/QUERY_SQL_MAPPINGS.md	agent	Todo	0	T78	
-T78	2 Docs	Ontology->warehouse mapping docs/ONTOLOGY_WAREHOUSE.md	agent	Todo	0	T72	
-T76	2 Docs	Experiment/hypothesis table docs/EXPERIMENTS.md (merges T47)	agent	Todo	0	T72	
+T75	2 Docs	Plain-language overview docs/OVERVIEW.md	agent	Done	100	T72	docs/OVERVIEW.md: plain-language what/why/how, who sees what, reading uncertainty, honest status (placeholder until Colab, labelled types only flood/wildfire/sargassum proxy, severity rule, RGB/VID/TXT untrained), glossary
+T77	2 Docs	Query->SQL mappings docs/QUERY_SQL_MAPPINGS.md	agent	Done	100	T78	docs/QUERY_SQL_MAPPINGS.md: 12 role questions -> portable SQL with :params (analyst 5, responder 1, decision maker 3, admin 3), screen/API equivalents, access rule; every query run and checked on SQLite in tests/test_warehouse.py (8 tests)
+T78	2 Docs	Ontology->warehouse mapping docs/ONTOLOGY_WAREHOUSE.md	agent	Done	100	T72	docs/ONTOLOGY_WAREHOUSE.md + api/warehouse_schema.sql (portable PostgreSQL/SQLite star schema: dims for the closed vocabularies, prediction/incident facts, evidence, probabilities, status history) + api/warehouse.py loader/CLI; field and API-object mappings, v0.1 gaps, PostGIS migration; doc DDL == file (test)
+T76	2 Docs	Experiment/hypothesis table docs/EXPERIMENTS.md (merges T47)	agent	Done	100	T72	docs/EXPERIMENTS.md: 9 pre-registered hypotheses with job, metric key, success criterion, status, [DATA] cells; data limits stated (single-modality events, ages 0, no severity, sargassum proxy) -> H6 fusion gain and H7 decay not testable on public data; how to read ablations. ai/evaluate.py now also reports uncalibrated ece/nll/brier/F1 for H3
 T71	2 Docs	Dataset register docs/DATASETS.md (licence, access, size)	agent	Done	100	T72	docs/DATASETS.md: 14 datasets, licence confirmed/unconfirmed flagged; HySpecNet-11k gated/retracted
 T01	3 Backend	Schemas + in-memory repository + seed data (AOIs, incidents, demo users)	agent	Done	100	T73	api/schemas.py, api/store.py; seed is DEMO data
 T02	3 Backend	Auth (login, HMAC token) + RBAC dependency	agent	Done	100	T01	api/auth.py HMAC tokens, require_roles; api/errors.py envelope
