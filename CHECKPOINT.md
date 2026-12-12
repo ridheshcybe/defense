@@ -1,24 +1,32 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after T80)_
+_Last updated: 2026-12-12 (after bootstrap docs: T72, T73, T74, T79)_
+
+## How to test
+- Backend: `.venv\Scripts\python -m pytest -q` (repo root)
+- Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
+- Update a task: `.venv\Scripts\python scripts/task.py set <ID> <Status> <pct> "<notes>"`
+  (also regenerates docs/KANBAN.md)
 
 ## Done
-- Setup: CLAUDE.md, GOAL.md, CHECKPOINT.md, HANDOFF.md (template).
-- T80: `git init -b main`; `.gitignore` (incl. `**/._*`, `data/raw/`, `.env*`); `.gitattributes`
-  (LF line endings). Verified `git check-ignore` matches `._foo`. Committed.
+- T80 git init; T82 vitest `**/._*` exclude (verified with decoy); T83 CI workflow;
+  T81 docs skeleton; T72 spec v0.1; T73 API contract v0.1; T74 regenerated TSV; T79 KANBAN.md.
 
 ## In progress
-- Nothing. BLOCKED on missing inputs (stop-and-ask fired).
+- Nothing.
+
+## Waiting on user
+- Push to a GitHub remote so CI runs (no remote configured).
 
 ## Next
-- T82 (vitest `._*` exclude): needs the frontend code / vitest config.
-- T83 (CI): needs to know the test commands for frontend + backend.
-- T79 (`docs/KANBAN.md`): needs `docs/SENTINELFUSION_TASKS.tsv`.
-- When inputs arrive: copy them in, commit as "chore: import existing project files", then T82.
-- TSV row for T80 must be marked Done (100%) once the TSV exists.
+- Phase 3 backend: T01 schemas + repository + seed → T02 auth/RBAC → T03 routes →
+  T04 mock predict → T05 error/logging/ratelimit/cache/fallback → T06 WebSocket.
+- Phase 2 docs leftovers (T75, T77, T78, T76, T71) can be done any time; they don't block code.
 
 ## Gotchas
-- Missing from repo: `docs/SENTINELFUSION_TASKS.tsv`, `docs/SENTINELFUSION_SPEC.md`,
-  `docs/AI_PIPELINE_ARCH.md`, frontend/backend source, seed papers.
-- `data/raw/` and `data/processed/` are git-ignored by design.
-- No remote configured yet; CI (T83) only runs once pushed to GitHub (user action).
+- Layout: Python packages `api/`, `pipeline/`, `ai/` at repo root (one pyproject); tests in
+  `tests/`. Frontend in `frontend/` (Vite 8, React 19, TS 7, vitest 5).
+- `.venv` uses Python 3.12 (3.14 also installed; don't use it — torch wheels).
+- `data/` entirely git-ignored; big data lives on Drive.
+- Old task IDs kept where their meaning was known (T53–T57, T68, T70, T75–T88, T37–T41
+  repurposed as Colab jobs, T58–T67 AI/integration).

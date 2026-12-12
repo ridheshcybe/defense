@@ -1,0 +1,97 @@
+# API contract v0.1
+
+Base path `/api`. JSON everywhere. Times are ISO-8601 UTC. The frontend types in
+`frontend/src/api/types.ts` and the backend models in `api/schemas.py` must match this file.
+
+## Conventions
+- **Auth**: `Authorization: Bearer <token>` on every route except `/api/health` and
+  `/api/auth/login`. Missing or invalid → `401`. Role not allowed → `403`.
+- **Errors**: `{"error": {"code": "<snake_case>", "message": "<human text>"}}`.
+- **Rate limit**: 120 requests / minute / token (or IP if anonymous). Over → `429` with
+  `Retry-After` header.
+
+## Endpoints
+
+| Method | Path | Roles | Description |
+|---|---|---|---|
+| GET | `/api/health` | public | `{status, version, model: {name, version, mock}}` |
+| POST | `/api/auth/login` | public | body `{username, password}` → `{token, user}` |
+| GET | `/api/me` | any | current `User` |
+| GET | `/api/aois` | any | list `AOI` (responders: assigned only) |
+| POST | `/api/aois` | analyst, admin | body `AOICreate` → `AOI` (201) |
+| GET | `/api/aois/{id}` | any | `AOI` or 404 |
+| GET | `/api/incidents` | any | query `aoi_id?, status?, min_severity?` → `Incident[]` (newest first) |
+| GET | `/api/incidents/{id}` | any | `Incident` or 404 |
+| PATCH | `/api/incidents/{id}` | analyst, responder, admin | body `{status}` → `Incident` |
+| POST | `/api/inference/predict` | analyst, admin | body `PredictRequest` → `Prediction` |
+| GET | `/api/models` | any | `ModelInfo[]` (registry) |
+| WS | `/ws/incidents?token=…` | any | server → client `IncidentEvent` stream |
+
+## Types
+
+```ts
+type Role = 'analyst' | 'responder' | 'decision_maker' | 'admin'
+type Modality = 'HS' | 'MS' | 'RGB' | 'VID' | 'TXT'
+type IncidentType = 'none' | 'wildfire' | 'flood' | 'oil_spill' | 'algal_bloom'
+                  | 'industrial_plume' | 'landslide'
+type IncidentStatus = 'open' | 'acknowledged' | 'resolved' | 'dismissed'
+
+interface User { id: string; username: string; name: string; role: Role; aoi_ids: string[] }
+
+interface AOI {
+  id: string; name: string
+  bbox: [number, number, number, number]   // [min_lon, min_lat, max_lon, max_lat]
+  created_at: string
+}
+interface AOICreate { name: string; bbox: [number, number, number, number] }
+
+interface Uncertainty { epistemic: number; aleatoric: number; total: number }  // 0..1
+
+interface Incident {
+  id: string; aoi_id: string
+  incident_type: IncidentType
+  severity: 0 | 1 | 2 | 3 | 4
+  status: IncidentStatus
+  confidence: number                       // 0..1, calibrated
+  uncertainty: Uncertainty
+  evidence: Partial<Record<Modality, number>>   // contribution weights, sum 1
+  location: [number, number]               // [lon, lat]
+  detected_at: string; updated_at: string
+  summary: string
+  model: { name: string; version: string; mock: boolean }
+}
+
+interface Observation {
+  modality: Modality
+  captured_at: string
+  uri?: string                             // pointer to raw data
+  features?: number[]                      // optional precomputed embedding
+  text?: string                            // TXT only
+}
+interface PredictRequest { aoi_id: string; observations: Observation[] }  // 1..64 obs
+
+interface Prediction {
+  aoi_id: string
+  incident_type: IncidentType
+  probabilities: Record<IncidentType, number>   // sums to 1
+  severity: 0 | 1 | 2 | 3 | 4
+  confidence: number
+  uncertainty: Uncertainty
+  evidence: Partial<Record<Modality, number>>
+  model: { name: string; version: string; mock: boolean }
+  fallback: boolean                        // true if the real model failed and mock answered
+  latency_ms: number
+}
+
+interface ModelInfo {
+  name: string; version: string; mock: boolean
+  created_at: string; metrics_file?: string; data: 'real' | 'synthetic' | 'none'
+}
+
+interface IncidentEvent { type: 'incident.created' | 'incident.updated'; data: Incident }
+```
+
+## Mock inference rules (v0.1)
+Deterministic from a hash of the request (same input → same output). Uncertainty is
+higher with fewer observations, fewer distinct modalities, and older observations.
+Always returns `model.mock = true`.
