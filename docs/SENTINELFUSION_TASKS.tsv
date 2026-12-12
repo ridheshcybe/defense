@@ -11,7 +11,7 @@ T75	2 Docs	Plain-language overview docs/OVERVIEW.md	agent	Todo	0	T72
 T77	2 Docs	Query->SQL mappings docs/QUERY_SQL_MAPPINGS.md	agent	Todo	0	T78	
 T78	2 Docs	Ontology->warehouse mapping docs/ONTOLOGY_WAREHOUSE.md	agent	Todo	0	T72	
 T76	2 Docs	Experiment/hypothesis table docs/EXPERIMENTS.md (merges T47)	agent	Todo	0	T72	
-T71	2 Docs	Dataset register docs/DATASETS.md (licence, access, size)	agent	Todo	0	T72	
+T71	2 Docs	Dataset register docs/DATASETS.md (licence, access, size)	agent	Done	100	T72	docs/DATASETS.md: 14 datasets, licence confirmed/unconfirmed flagged; HySpecNet-11k gated/retracted
 T01	3 Backend	Schemas + in-memory repository + seed data (AOIs, incidents, demo users)	agent	Done	100	T73	api/schemas.py, api/store.py; seed is DEMO data
 T02	3 Backend	Auth (login, HMAC token) + RBAC dependency	agent	Done	100	T01	api/auth.py HMAC tokens, require_roles; api/errors.py envelope
 T03	3 Backend	AOI + incident routes	agent	Done	100	T02	AOI + incident routes, responder scoping (404 on unassigned)
