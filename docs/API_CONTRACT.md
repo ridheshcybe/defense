@@ -103,3 +103,23 @@ Always returns `model.mock = true`.
 If a prediction's `incident_type` is not `none` and `confidence >= 0.5`, the backend
 records an `Incident` (status `open`, location = AOI centre), returns its id as
 `incident_id`, and broadcasts `incident.created` on `/ws/incidents`.
+
+## Real model rules (v0.2, T65)
+When `results/registry.json` has a production `fusion` entry (job T39), the served app
+answers with it (`model.mock = false`, `model.version` = registry version); otherwise the mock
+answers. Environment: `SENTINEL_MODEL=mock` forces the mock; `SENTINEL_REGISTRY` (default
+`results/registry.json`), `SENTINEL_MODEL_NAME` (default `fusion`) and `SENTINEL_DATA_ROOT`
+(default `data/processed`) configure it. Checkpoints whose bytes differ from the registry are
+never served.
+- Usable observations: `features` with length = model embedding dim (256), any modality; or
+  `uri` for HS/MS pointing to a preprocessed tile (`.npz` with key `x`) relative to
+  `SENTINEL_DATA_ROOT` (paths outside it are refused). TXT/RGB/VID without `features` are
+  ignored (their encoders are not trained yet).
+- No usable observation: the mock answers with `fallback = true` (not cached).
+- `probabilities`: temperature-calibrated mean of 20 MC-dropout passes; `confidence` = top
+  probability; `uncertainty`: epistemic (mutual information), aleatoric (expected entropy),
+  total (predictive entropy), each divided by log(7).
+- `evidence`: CLS attention per modality (last fusion layer), over the used observations.
+- `severity`: no severity labels exist in the public training data, so it is a rule:
+  0 for `none`, else `1 + floor(4 * confidence * (1 - uncertainty.total))`, max 4.
+- `GET /api/models` returns the registry entry (`data` = `real` or `synthetic`).

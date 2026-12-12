@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after T39 Colab package; Phase 5 code complete)_
+_Last updated: 2026-12-12 (after T65 real model behind the API)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 140 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 151 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -53,6 +53,10 @@ _Last updated: 2026-12-12 (after T39 Colab package; Phase 5 code complete)_
 - T39 package: ai/eval_job.py, configs/eval_fusion{,_smoke}.yaml, notebooks/eval_fusion.ipynb,
   runbook. Smoke: `python -m ai.eval_job --config configs/eval_fusion_smoke.yaml` (chains
   T38 + T37 smokes). Registry entries carry companion files (encoder) with hashes.
+- T65 api/real_predictor.py: served app (`api.main:app`) uses the registry's production
+  `fusion` model via FallbackPredictor, else the mock; `create_app()` still defaults to the
+  mock (tests). Env: SENTINEL_MODEL=mock, SENTINEL_REGISTRY, SENTINEL_MODEL_NAME,
+  SENTINEL_DATA_ROOT. Rules in API_CONTRACT.md "Real model rules".
 
 ## In progress
 - Nothing.
@@ -72,15 +76,12 @@ _Last updated: 2026-12-12 (after T39 Colab package; Phase 5 code complete)_
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- Phase 6 T65: real model behind /api/inference/predict with the same contract: a
-  `RealPredictor` that loads the production entry via `Registry().resolve("fusion")`
-  (fusion + encoder companion), encodes request observations (HS/MS cubes; RGB/VID/TXT
-  encoders are untrained -> treat as unsupported/ignored and say so in the response), runs
-  MC dropout (20 passes), maps to the API response; wrap in the existing FallbackPredictor
-  so the mock serves when no production model exists. Can be built and tested now with the
-  smoke registry; real numbers need the Colab chain.
-- T66 wire role views end to end, T67 latency check.
-- Phase 2 docs leftovers (T75, T77, T78, T76) any time; Phase 7 Paper 1 after real results.
+- T66 wire the 4 role views to the live API end to end: show model name/version, mock vs
+  real badge, fallback notice, `data: synthetic` warning from /api/models; verify in the
+  browser with the api + web launch configs (mock, and real with a smoke registry via
+  SENTINEL_REGISTRY).
+- T67 latency check of live inference (p50/p95 through the API; target < 1.5 s CPU).
+- Phase 2 docs leftovers (T75, T77, T78, T76); Phase 7 Paper 1 after real results.
 
 ## Gotchas
 - Toy embeddings for tests must not put the signal along the all-ones direction: LayerNorm

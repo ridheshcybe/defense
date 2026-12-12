@@ -146,7 +146,20 @@ def create_app(
 
     @app.get("/api/models", response_model=list[ModelInfo])
     def models(request: Request, _: User = Depends(current_user)):
-        info = request.app.state.predictor.info
+        pred = request.app.state.predictor
+        info = pred.info
+        entry = getattr(getattr(pred, "primary", pred), "entry", None)   # RealPredictor registry entry
+        if entry is not None:
+            return [
+                ModelInfo(
+                    name=entry["name"],
+                    version=str(entry["version"]),
+                    mock=False,
+                    created_at=datetime.fromisoformat(entry["created_at"]),
+                    metrics_file=entry["metrics_file"],
+                    data="synthetic" if entry["synthetic"] else "real",
+                )
+            ]
         return [
             ModelInfo(
                 name=info.name,
@@ -190,4 +203,11 @@ async def _publish(request: Request, event_type: str, inc: Incident) -> None:
         await hub.publish({"type": event_type, "data": inc.model_dump(mode="json")})
 
 
-app = create_app()
+def _served_app() -> FastAPI:
+    # Only the served app loads the registry model; create_app() defaults to the mock so
+    # tests and embedders never pick up a model by accident.
+    from api.real_predictor import default_predictor
+    return create_app(predictor=default_predictor())
+
+
+app = _served_app()

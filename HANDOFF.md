@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-12 after T39 (evaluation + registry Colab package); Phase 5 code complete._
+_Rewritten 2026-12-12 after T65 (real model behind the API)._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -16,10 +16,11 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
   "Waiting on user (Colab)" (needs GitHub remote, then Run all).
 - Phase 5: code DONE (T58-T63). Colab packages T37, T38, T39 ready; user runs the chain
   T52 -> T37 -> T38 -> T39 (all "Waiting on user (Colab)").
-- Phase 6-7: not started.
+- Phase 6: T65 DONE (real predictor + fallback). TODO T66, T67.
+- Phase 7: not started.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
-- Tests: backend+pipeline+ai 140 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Tests: backend+pipeline+ai 151 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -79,6 +80,11 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 28. T39 registers `fusion` with companion `encoder` (paths relative to results/, so the repo
     layout results/ + checkpoints/ mirrors Drive). Only real runs are promoted; checkpoints
     stay git-ignored, metrics + registry.json are committed.
+29. Serving: only `api.main:app` loads the registry model (default_predictor); create_app()
+    defaults to the mock. Real predictor uses `features` (dim 256) or HS/MS tile uris under
+    SENTINEL_DATA_ROOT (traversal refused); TXT/RGB/VID ignored until trained; no usable
+    observation -> mock with fallback=true. Severity = documented rule (no labels exist).
+    A lock serialises inference (MC dropout toggles module state).
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -102,8 +108,7 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-Phase 6 T65: `api/real_predictor.py` (or ai/serve.py) loading `Registry().resolve("fusion")`
-+ encoder companion, encoding HS/MS observations from the request, MC-dropout inference,
-mapping to the existing API_CONTRACT response (model.mock=false, version from registry);
-FallbackPredictor -> mock when no production entry. Test with a registry built from the
-T39 smoke (allow_synthetic, promote disabled -> use a test-only promoted non-synthetic fixture).
+T66: frontend shows model name/version + mock/real badge + fallback notice + synthetic-data
+warning (from /api/models and each Prediction); verify in the browser via .claude/launch.json
+(`api`, `web`) with the mock and with a smoke registry (SENTINEL_REGISTRY pointing at a
+promoted test registry). Then T67 latency check through the API.
