@@ -1,0 +1,21 @@
+# Copy to configs/collectors.yaml and edit. Used by `python -m pipeline.collect`.
+limit: 20          # satellite: max scenes per search
+max_cloud: 80      # satellite: STAC query filter (quality rule rejects > 60 later)
+
+# Public webcams ONLY where the licence allows storing frames. Fill in yourself.
+webcams: []
+#  - id: example-cam
+#    aoi_id: aoi_0001
+#    url: https://example.org/latest.jpg
+#    lat: 45.95
+#    lon: 8.60
+#    licence: "CC BY 4.0"
+
+# RSS feeds (public). Example structure; choose feeds relevant to your AOIs.
+news_feeds: []
+#  - id: example-feed
+#    url: https://example.org/rss.xml
+
+# Extra words that identify an AOI in news text.
+aoi_terms:
+  aoi_0001: [maggiore, verbania, stresa]
