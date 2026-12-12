@@ -4,7 +4,9 @@ from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, Request
 
-from api import __version__, errors
+import logging
+
+from api import __version__, errors, middleware
 from api.auth import current_user, issue_token, require_roles
 from api.errors import ApiError
 from api.inference import FallbackPredictor, MockPredictor, Predictor, run_prediction
@@ -21,17 +23,26 @@ from api.schemas import (
     Uncertainty,
     User,
 )
+from api.middleware import RateLimiter, TTLCache
 from api.store import Store, seeded_store
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
 # Incidents are recorded from predictions at or above this confidence.
 RECORD_MIN_CONFIDENCE = 0.5
 
 
-def create_app(store: Store | None = None, predictor: Predictor | FallbackPredictor | None = None) -> FastAPI:
+def create_app(
+    store: Store | None = None,
+    predictor: Predictor | FallbackPredictor | None = None,
+    limiter: RateLimiter | None = None,
+) -> FastAPI:
     app = FastAPI(title="SentinelFusion API", version=__version__)
     app.state.store = store or seeded_store()
     app.state.predictor = predictor or MockPredictor()
+    app.state.predict_cache = TTLCache(maxsize=512, ttl_s=300)
     errors.install(app)
+    middleware.install(app, limiter)
 
     def _store(request: Request) -> Store:
         return request.app.state.store
@@ -118,11 +129,18 @@ def create_app(store: Store | None = None, predictor: Predictor | FallbackPredic
         store: Store = Depends(_store),
     ):
         aoi = _visible_aoi(body.aoi_id, user, store)
+        cache: TTLCache = request.app.state.predict_cache
+        key = cache.key(body.model_dump(mode="json"))
+        cached = cache.get(key)
+        if cached is not None:  # identical request: same answer, no duplicate incident
+            return cached
         out = run_prediction(request.app.state.predictor, body)
         if out["incident_type"] != "none" and out["confidence"] >= RECORD_MIN_CONFIDENCE:
             inc = _record_incident(store, aoi, body, out)
             out["incident_id"] = inc.id
             await _publish(request, "incident.created", inc)
+        if not out["fallback"]:
+            cache.set(key, out)
         return out
 
     @app.get("/api/models", response_model=list[ModelInfo])
