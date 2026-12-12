@@ -1,43 +1,29 @@
-# SentinelFusion — Goal and build order
+# Goal: build all of SentinelFusion, in this order
 
-## End goal
-Finish all in-scope SentinelFusion tasks (process, spec/docs, frontend, data collectors)
-and Year-1 paper writing support, as tracked in `docs/SENTINELFUSION_TASKS.tsv`.
-Model training (T37-T40, T58-T64) and live AI wiring (T41, T65-T67) stay out of scope
-until the user says "/resume-ai". See CLAUDE.md for rules.
+Task IDs refer to rows in `docs/SENTINELFUSION_TASKS.tsv`.
 
-Work the phases in order. Within a phase, work the tasks in the order listed.
-Keep each task small (roughly 10–15 minutes) so context does not fill mid-task.
+1. Foundation: T80 git init (DONE), vitest `._*` exclude, CI, `docs/` skeleton.
+2. Bootstrap docs: spec v0.1, `API_CONTRACT.md`, regenerated TSV.
+3. Backend and frontend: FastAPI, plus React with four role views, RBAC, Leaflet map,
+   onboarding wizard, confidence UI, and PDF export. The mock `/api/inference/predict`
+   is built first.
+4. Data pipeline:
+   - Collectors for satellite, webcam and news, with data-quality rules and a manifest.
+   - Dataset download and preprocessing scripts (tiling, normalization,
+     train/val/test split) with a CPU smoke test.
+5. AI pipeline (Colab jobs):
+   - Per-modality encoders.
+   - Fusion transformer.
+   - Incident and uncertainty heads.
+   - Evaluation (F1, ECE, latency).
+6. Live wiring: replace the mock with the trained model, behind the same API contract.
+   Starts once real checkpoints exist in `results/`.
+7. Paper 1: literature matrix, `main.tex`, and tables filled only from `results/*.json`.
 
-## Phase 1 — Foundation
-- [x] T80 — git init (+ `.gitignore` with `**/._*`)
-- [ ] T82 — vitest exclude for `**/._*`
-- [ ] T83 — CI (GitHub Actions workflow running frontend + backend tests)
-- [ ] T79 — Kanban export file `docs/KANBAN.md` (the agent cannot create the GitHub Projects board)
+Record the test commands for backend and frontend in CHECKPOINT.md.
 
-## Phase 2 — Spec and docs
-- [ ] T77 — query → SQL mappings
-- [ ] T78 — ontology → warehouse mapping
-- [ ] T75 — plain-language overview
-- [ ] T47 / T76 — experiment table
-
-## Phase 3 — Frontend
-- [ ] T68 — full uncertainty UI
-- [ ] T70 — WebSocket updates (mock-backed for now)
-
-## Phase 4 — Data collectors (dry-run mode; the agent has no keys)
-- [ ] T53 — satellite collector
-- [ ] T54 — webcam collector
-- [ ] T55 — news collector
-- [ ] T56 — data-quality rules
-- [ ] T57 — manifest
-
-## Phase 5 — Paper support
-- [ ] T84–T85 — literature matrix scaffold
-- [ ] T88 — Related Work draft from the saved seed papers
-- [ ] `.tex` skeleton with `[DATA]` placeholders
-
-## Manual tasks (user / T, not the agent)
-- Create the GitHub Projects board (import from `docs/KANBAN.md`).
-- Download gated datasets (e.g. HySpecNet-11k).
-- Provide any API keys for live collector runs.
+## Done by the user (not automatable)
+- Run Colab notebooks ("Run all"), confirm the GPU cell shows a GPU.
+- Copy `results/<job>_metrics.json` from Drive back into the repo.
+- Manual download of gated datasets (HySpecNet-11k).
+- GitHub remote, Projects board, read-only token for Colab clones, any API keys.
