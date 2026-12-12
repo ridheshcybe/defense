@@ -162,3 +162,12 @@ def test_tampered_checkpoint_not_served(setup, tmp_path):
     (copy / "checkpoints/encoder_final.pt").write_bytes(b"tampered")
     with pytest.raises(RegistryError):
         RealPredictor(copy / "results/registry.json")
+
+
+def test_declined_input_logs_without_traceback(setup, caplog):
+    import logging
+    _, p = setup
+    with caplog.at_level(logging.INFO, logger="sentinelfusion.inference"):
+        FallbackPredictor(p).predict_with_meta(req({"modality": "TXT", "captured_at": NOW.isoformat(), "text": "x"}))
+    rec = [r for r in caplog.records if r.name == "sentinelfusion.inference"]
+    assert len(rec) == 1 and rec[0].levelno == logging.INFO and rec[0].exc_info is None

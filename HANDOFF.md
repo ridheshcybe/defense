@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-12 after T66 (model status in the UI)._
+_Rewritten 2026-12-13 after T67 (latency check); Phase 6 done._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -16,11 +16,11 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
   "Waiting on user (Colab)" (needs GitHub remote, then Run all).
 - Phase 5: code DONE (T58-T63). Colab packages T37, T38, T39 ready; user runs the chain
   T52 -> T37 -> T38 -> T39 (all "Waiting on user (Colab)").
-- Phase 6: T65, T66 DONE. TODO T67.
+- Phase 6: T65, T66, T67 DONE.
 - Phase 7: not started.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
-- Tests: backend+pipeline+ai 151 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Tests: backend+pipeline+ai 154 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -89,6 +89,10 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
     Browser check of the real path: build a small promoted registry + one .npz tile in the
     scratchpad, run uvicorn with SENTINEL_REGISTRY / SENTINEL_DATA_ROOT set (temporary
     launch config, removed afterwards). Root .gitignore must keep `/data/` anchored.
+31. Latency (T67): `python -m api.bench` = production architecture, random weights, so the
+    output says weights "untrained" and is latency only. After training re-run with
+    `--registry results/registry.json --data-root data/processed`. Exceptions with
+    `expected = True` (UnsupportedInput) fall back with an INFO line, no traceback.
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -112,6 +116,6 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-T67: measure live inference latency through POST /api/inference/predict with the real
-predictor (scratch registry, d=256 model, 20 MC passes, CPU): p50/p95 over ~50 requests,
-write results/latency_api.json, document in docs; target < 1.5 s.
+Ask the user which to do next: Phase 2 docs leftovers (T75, T77, T78, T76) or Phase 7
+Paper 1 support with [DATA] placeholders. Colab chain T52 -> T37 -> T38 -> T39 is still
+waiting on the user; when results come back, verify them and re-run api.bench --registry.

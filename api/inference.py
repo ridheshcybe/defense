@@ -97,8 +97,11 @@ class FallbackPredictor:
     def predict_with_meta(self, req: PredictRequest) -> tuple[dict, ModelRef, bool]:
         try:
             return self.primary.predict(req), self.primary.info, False
-        except Exception:  # noqa: BLE001 - any model failure falls back
-            log.exception("primary model %s failed; using fallback", self.primary.info.name)
+        except Exception as e:  # noqa: BLE001 - any model failure falls back
+            if getattr(e, "expected", False):   # e.g. inputs the model cannot use: no traceback
+                log.info("model %s declined the request (%s); using fallback", self.primary.info.name, e)
+            else:
+                log.exception("primary model %s failed; using fallback", self.primary.info.name)
             return self.fallback.predict(req), self.fallback.info, True
 
 

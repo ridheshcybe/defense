@@ -36,7 +36,8 @@ PIXEL_MODALITIES = ("HS", "MS")
 
 
 class UnsupportedInput(ValueError):
-    pass
+    """The request has nothing this model can use; an expected case, logged without a traceback."""
+    expected = True
 
 
 def severity_rule(incident_type: str, confidence: float, total_uncertainty: float) -> int:

@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after T66 model status in the UI)_
+_Last updated: 2026-12-13 (after T67 latency check; Phase 6 done)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 151 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 154 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -60,6 +60,8 @@ _Last updated: 2026-12-12 (after T66 model status in the UI)_
 - T66 frontend: ModelStatusBadge in the top bar (all roles), PredictionModelNote under
   predictions, tile-path field (HS/MS uri). lib/model.ts holds the wording rules.
   .gitignore `data/` was hiding frontend/src/data: now `/data/`.
+- T67 api/bench.py + docs/LATENCY.md: all latency targets met (worst real p95 307 ms at
+  16 threads, 802 ms at 1 thread). Re-run with --registry after the Colab chain.
 
 ## In progress
 - Nothing.
@@ -79,9 +81,9 @@ _Last updated: 2026-12-12 (after T66 model status in the UI)_
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- T67 latency check of live inference (p50/p95 through the API with the real predictor;
-  target < 1.5 s CPU). Use a scratch registry like T66's browser check (see HANDOFF #30).
-- Phase 2 docs leftovers (T75, T77, T78, T76); Phase 7 Paper 1 after real results.
+- Phase 2 docs leftovers (T75, T77, T78, T76).
+- Phase 7 Paper 1 support: writable now with [DATA] placeholders; numbers only from
+  results/*.json after the Colab chain (T52 -> T37 -> T38 -> T39).
 
 ## Gotchas
 - Toy embeddings for tests must not put the signal along the all-ones direction: LayerNorm

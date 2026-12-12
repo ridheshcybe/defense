@@ -1,0 +1,161 @@
+{
+  "job": "latency_api",
+  "smoke": false,
+  "weights": "untrained",
+  "note": "Latency only. Weights are random; accuracy is not measured here.",
+  "tiles": {
+    "MS": [
+      13,
+      128,
+      128
+    ],
+    "HS": [
+      200,
+      16,
+      16
+    ]
+  },
+  "scenarios": {
+    "mock_3obs": {
+      "request_ms": {
+        "n": 50,
+        "p50": 3.07,
+        "p95": 3.6,
+        "mean": 3.14,
+        "max": 3.9
+      },
+      "predictor_ms": {
+        "n": 50,
+        "p50": 0.17,
+        "p95": 0.18,
+        "mean": 0.17,
+        "max": 0.29
+      },
+      "fallback_rate": 0.0,
+      "target_p95_ms": 500.0,
+      "meets_target": true
+    },
+    "real_features_8": {
+      "request_ms": {
+        "n": 50,
+        "p50": 104.76,
+        "p95": 121.06,
+        "mean": 108.65,
+        "max": 126.3
+      },
+      "predictor_ms": {
+        "n": 50,
+        "p50": 98.47,
+        "p95": 114.06,
+        "mean": 102.26,
+        "max": 118.99
+      },
+      "fallback_rate": 0.0,
+      "target_p95_ms": 1500.0,
+      "meets_target": true
+    },
+    "real_ms_tile_1": {
+      "request_ms": {
+        "n": 50,
+        "p50": 128.65,
+        "p95": 148.88,
+        "mean": 130.52,
+        "max": 156.11
+      },
+      "predictor_ms": {
+        "n": 50,
+        "p50": 118.74,
+        "p95": 137.87,
+        "mean": 122.21,
+        "max": 147.59
+      },
+      "fallback_rate": 0.0,
+      "target_p95_ms": 1500.0,
+      "meets_target": true
+    },
+    "real_hs_tile_1": {
+      "request_ms": {
+        "n": 50,
+        "p50": 92.88,
+        "p95": 105.62,
+        "mean": 95.54,
+        "max": 108.82
+      },
+      "predictor_ms": {
+        "n": 50,
+        "p50": 87.56,
+        "p95": 100.02,
+        "mean": 90.39,
+        "max": 102.81
+      },
+      "fallback_rate": 0.0,
+      "target_p95_ms": 1500.0,
+      "meets_target": true
+    },
+    "real_tiles_8": {
+      "request_ms": {
+        "n": 50,
+        "p50": 273.0,
+        "p95": 306.59,
+        "mean": 279.16,
+        "max": 381.34
+      },
+      "predictor_ms": {
+        "n": 50,
+        "p50": 263.9,
+        "p95": 293.35,
+        "mean": 268.02,
+        "max": 367.36
+      },
+      "fallback_rate": 0.0,
+      "target_p95_ms": 1500.0,
+      "meets_target": true
+    },
+    "fallback_text": {
+      "request_ms": {
+        "n": 50,
+        "p50": 4.09,
+        "p95": 5.22,
+        "mean": 4.09,
+        "max": 5.35
+      },
+      "predictor_ms": {
+        "n": 50,
+        "p50": 0.28,
+        "p95": 0.36,
+        "mean": 0.28,
+        "max": 0.39
+      },
+      "fallback_rate": 1.0,
+      "target_p95_ms": 500.0,
+      "meets_target": true
+    }
+  },
+  "model": {
+    "name": "fusion",
+    "version": "1",
+    "mock": false,
+    "config": {
+      "dim": 256,
+      "depth": 4,
+      "heads": 8,
+      "dropout": 0.1,
+      "decay": true,
+      "num_types": 7,
+      "num_severity": 5
+    },
+    "encoder": true,
+    "mc_passes": 20
+  },
+  "all_meet_target": true,
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 24,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 16,
+    "device": "cpu"
+  },
+  "seconds": 34.4,
+  "created_at": "2026-12-12T21:22:31+00:00"
+}
