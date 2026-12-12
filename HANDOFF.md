@@ -1,7 +1,6 @@
 # HANDOFF
 
-_Written 2026-12-12 ~14:20 at a precautionary checkpoint (context meter not readable by the
-agent; session was long and the next phase is large)._
+_Rewritten 2026-12-12 after Phase 4 code completion (T71, T50, T51, T52)._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -10,13 +9,13 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 
 ## Current state (last commit: see `git log -1`)
 - Phase 1 Foundation: DONE (git, `._*` excludes, CI workflow, docs skeleton, Kanban export).
-- Phase 2 Bootstrap docs: spec v0.1, API contract v0.1, TSV DONE. Leftovers TODO: T75 overview,
-  T77 query->SQL, T78 ontology->warehouse, T76 experiments table, T71 DATASETS.md.
+- Phase 2 Bootstrap docs: spec v0.1, API contract v0.1, TSV, T71 DATASETS.md DONE. Leftovers
+  TODO: T75 overview, T77 query->SQL, T78 ontology->warehouse, T76 experiments table.
 - Phase 3 Backend: DONE (T01-T06). Frontend: DONE (T10-T15, T68, T70). Verified in browser.
-- Phase 4 Data: collectors + quality + manifest DONE (T53-T57). TODO: T71, T50 downloads,
-  T51 preprocessing + CPU smoke test, T52 Colab preprocessing package.
+- Phase 4 Data: DONE in code (T53-T57, T50, T51). T52 Colab package ready, status
+  "Waiting on user (Colab)" (needs GitHub remote, then Run all).
 - Phase 5-7: not started.
-- Tests: backend 41 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Tests: backend+pipeline 80 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -40,12 +39,21 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 10. `data/raw/` is write-once (`RawStore` refuses overwrite). Whole `data/` is git-ignored.
 11. Old task IDs kept where meaning was known; new ones added (see TSV).
 12. Commits batched per coherent group for the frontend (T11-T15, T68, T70 in one commit).
+13. Downloader uses stdlib urllib (no new deps); readers need `tifffile` + `scipy` (extras
+    `data` and `dev`). Raw zips (Sen2Fire, MARIDA) are read in place, never extracted.
+14. Splits: official splits where a dataset has them (Sen1Floods11 CSVs, MARIDA txt, Sen2Fire
+    paper scenes 1-2/3/4); otherwise spatial blocks of `block` x `block` tiles, hashed.
+15. Tiles are stored normalised (float16) with train-only stats; labels -1 = ignore.
+16. MARIDA has no oil-spill class: used as algal_bloom proxy (sargassum) only.
+17. EHU (Indian Pines/Salinas) returns 403 to scripts: manual download, not automated.
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
   ALWAYS pass `encoding="utf-8"`.
 - `git commit` warns about CRLF->LF: harmless (`.gitattributes` enforces LF).
-- starlette TestClient emits an anyio DeprecationWarning: third-party, ignore.
+- starlette TestClient emits an anyio DeprecationWarning: third-party, ignore. tifffile emits
+  a NumPy 2.5 DeprecationWarning: third-party, ignore.
+- Listing the whole sen1floods11 GCS bucket takes ~1-3 min (pagination); be patient.
 
 ## How to run / test
 ```
@@ -55,12 +63,13 @@ cd frontend; npm test; npm run typecheck; npm run lint; npm run build
 npm --prefix frontend run dev                               # web on :5173 (proxies /api, /ws)
 .venv\Scripts\python -m pipeline.collect --source satellite --aoi-id aoi_0001 --bbox 8.45 45.80 8.75 46.10 --dry-run
 .venv\Scripts\python scripts/task.py set <ID> <Status> <pct> "<notes>"   # also rebuilds KANBAN.md
+.venv\Scripts\python -m pipeline.datasets list                       # dataset registry
+.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml   # T52 smoke
 ```
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-T71: write `docs/DATASETS.md` (MDAS, Ticino, HYPSO-1, Wyvern open data, Indian Pines, Salinas,
-Sentinel-2, plus incident-label candidates; licence, access URL, size, gated?). Then T50
-`pipeline/datasets.py` download scripts (public only; HySpecNet-11k = manual steps in
-`docs/COLAB_RUNBOOK.md`), then T51 preprocessing with a CPU smoke test on a synthetic cube.
-Install CPU torch into .venv before Phase 5: `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+Install CPU torch into .venv: `.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+Then T58: `ai/encoders.py` HS/MS encoder (spectral 1-D conv + spatial 2-D conv stem, patch
+tokens, small transformer, d=256; spec section 5) + `ai/data.py` loader for manifest.csv tiles
+(already normalised) + CPU smoke test on `configs/colab/preprocess_smoke.yaml` output.
