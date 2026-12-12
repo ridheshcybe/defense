@@ -125,7 +125,7 @@ def pretrain_loss(out: dict, x: torch.Tensor, y: torch.Tensor | None, bins: int,
         loss = loss + parts["seg"]
     parts["recon"] = F.mse_loss(out["recon"], recon_target(x, bins))
     loss = loss + recon_weight * parts["recon"]
-    return loss, {k: float(v) for k, v in parts.items()}
+    return loss, {k: float(v.detach()) for k, v in parts.items()}
 
 
 # ------------------------------------------------------------------ RGB / VID (T59)

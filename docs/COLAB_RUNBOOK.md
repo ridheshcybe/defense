@@ -84,3 +84,13 @@ Datasets in this job (edit `configs/colab/preprocess.yaml` to change): sen1flood
 S2, official splits), marida (official splits), sen2fire (paper scene splits), indian_pines and
 salinas (spatial block splits). Local CPU smoke test of the same code path:
 `python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`.
+
+## Evaluation CLI (T62; used by job T39)
+
+```
+python -m ai.evaluate --checkpoint <ckpt.pt> --data <test.pt> --val <val.pt> --out results/<job>_metrics.json
+python -m ai.evaluate --smoke --out results/evaluate_smoke_metrics.json   # CPU, synthetic, git-ignored
+```
+Reports macro-F1, one-vs-rest ROC-AUC, ECE (15 bins), NLL, Brier, severity MAE, uncertainty
+(mean, and how well it flags errors), p50/p95 latency on CPU (and GPU when present), and
+ablations (each modality removed, temporal decay off). Temperature is fitted on `--val` only.

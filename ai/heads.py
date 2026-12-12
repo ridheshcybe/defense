@@ -66,7 +66,7 @@ def heads_loss(out: dict, type_t: torch.Tensor, sev_t: torch.Tensor | None = Non
             parts["severity"] = F.binary_cross_entropy_with_logits(
                 out["sev_logits"][valid], coral_targets(sev_t[valid], k))
             loss = loss + sev_weight * parts["severity"]
-    return loss, {k: float(v) for k, v in parts.items()}
+    return loss, {k: float(v.detach()) for k, v in parts.items()}
 
 
 # ---------------------------------------------------------------- MC dropout
@@ -131,7 +131,7 @@ def fit_temperature(logits: torch.Tensor, labels: torch.Tensor, max_iter: int = 
         loss.backward()
         return loss
     opt.step(closure)
-    return float(log_t.exp().clamp(0.05, 20.0))
+    return float(log_t.detach().exp().clamp(0.05, 20.0))
 
 
 def ece(probs: torch.Tensor, labels: torch.Tensor, bins: int = 15) -> float:
