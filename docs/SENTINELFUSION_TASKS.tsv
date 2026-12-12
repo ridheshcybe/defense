@@ -14,7 +14,7 @@ T76	2 Docs	Experiment/hypothesis table docs/EXPERIMENTS.md (merges T47)	agent	To
 T71	2 Docs	Dataset register docs/DATASETS.md (licence, access, size)	agent	Todo	0	T72	
 T01	3 Backend	Schemas + in-memory repository + seed data (AOIs, incidents, demo users)	agent	Done	100	T73	api/schemas.py, api/store.py; seed is DEMO data
 T02	3 Backend	Auth (login, HMAC token) + RBAC dependency	agent	Done	100	T01	api/auth.py HMAC tokens, require_roles; api/errors.py envelope
-T03	3 Backend	AOI + incident routes	agent	Todo	0	T02	
+T03	3 Backend	AOI + incident routes	agent	Done	100	T02	AOI + incident routes, responder scoping (404 on unassigned)
 T04	3 Backend	Mock /api/inference/predict per contract	agent	Todo	0	T02	
 T05	3 Backend	Error envelope, logging, rate limiting, caching, model fallback	agent	Todo	0	T03	
 T06	3 Backend	WebSocket /ws/incidents	agent	Todo	0	T03	
