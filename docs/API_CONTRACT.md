@@ -90,6 +90,8 @@ interface ModelInfo {
 }
 
 interface IncidentEvent { type: 'incident.created' | 'incident.updated'; data: Incident }
+// On connect the server first sends { type: 'hello', data: { user: string } }.
+// Bad/missing token: socket closed with code 4401. Responders only get events for their AOIs.
 ```
 
 ## Mock inference rules (v0.1)

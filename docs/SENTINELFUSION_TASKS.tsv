@@ -17,7 +17,7 @@ T02	3 Backend	Auth (login, HMAC token) + RBAC dependency	agent	Done	100	T01	api/
 T03	3 Backend	AOI + incident routes	agent	Done	100	T02	AOI + incident routes, responder scoping (404 on unassigned)
 T04	3 Backend	Mock /api/inference/predict per contract	agent	Done	100	T02	api/inference.py MockPredictor (deterministic), FallbackPredictor; incidents recorded at conf>=0.5
 T05	3 Backend	Error envelope, logging, rate limiting, caching, model fallback	agent	Done	100	T03	api/middleware.py: request-id logging, 120/min limiter (429+Retry-After), predict TTL cache; fallback in T04
-T06	3 Backend	WebSocket /ws/incidents	agent	Todo	0	T03	
+T06	3 Backend	WebSocket /ws/incidents	agent	Done	100	T03	api/realtime.py Hub; hello msg, 4401 on bad token, responder AOI filter
 T10	3 Frontend	API client + types matching contract	agent	Todo	0	T73	
 T11	3 Frontend	Login + auth context + RBAC routing	agent	Todo	0	T10	
 T12	3 Frontend	Leaflet map component (AOIs, incidents)	agent	Todo	0	T10	

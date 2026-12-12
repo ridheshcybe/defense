@@ -6,7 +6,7 @@ from fastapi import Depends, FastAPI, Request
 
 import logging
 
-from api import __version__, errors, middleware
+from api import __version__, errors, middleware, realtime
 from api.auth import current_user, issue_token, require_roles
 from api.errors import ApiError
 from api.inference import FallbackPredictor, MockPredictor, Predictor, run_prediction
@@ -43,6 +43,7 @@ def create_app(
     app.state.predict_cache = TTLCache(maxsize=512, ttl_s=300)
     errors.install(app)
     middleware.install(app, limiter)
+    realtime.install(app)
 
     def _store(request: Request) -> Store:
         return request.app.state.store

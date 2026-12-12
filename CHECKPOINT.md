@@ -1,6 +1,6 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after bootstrap docs: T72, T73, T74, T79)_
+_Last updated: 2026-12-12 13:42 (after backend T01–T06)_
 
 ## How to test
 - Backend: `.venv\Scripts\python -m pytest -q` (repo root)
@@ -11,6 +11,11 @@ _Last updated: 2026-12-12 (after bootstrap docs: T72, T73, T74, T79)_
 ## Done
 - T80 git init; T82 vitest `**/._*` exclude (verified with decoy); T83 CI workflow;
   T81 docs skeleton; T72 spec v0.1; T73 API contract v0.1; T74 regenerated TSV; T79 KANBAN.md.
+- Backend complete for v0.1 (27 tests): T01 schemas/store/demo seed, T02 HMAC auth + RBAC,
+  T03 AOI/incident routes, T04 mock predict + FallbackPredictor, T05 logging/rate-limit/cache,
+  T06 WebSocket /ws/incidents.
+- Run API: `.venv\Scripts\python -m uvicorn api.main:app --reload` (demo users: analyst,
+  responder, manager, admin; password in api/store.py DEMO_PASSWORD).
 
 ## In progress
 - Nothing.
@@ -24,6 +29,8 @@ _Last updated: 2026-12-12 (after bootstrap docs: T72, T73, T74, T79)_
 - Phase 2 docs leftovers (T75, T77, T78, T76, T71) can be done any time; they don't block code.
 
 ## Gotchas
+- Predictions with type != none and confidence >= 0.5 create an incident (contract updated).
+- Identical predict requests are served from a 5-min cache (no duplicate incidents).
 - Layout: Python packages `api/`, `pipeline/`, `ai/` at repo root (one pyproject); tests in
   `tests/`. Frontend in `frontend/` (Vite 8, React 19, TS 7, vitest 5).
 - `.venv` uses Python 3.12 (3.14 also installed; don't use it â€” torch wheels).
