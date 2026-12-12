@@ -1,0 +1,52 @@
+% Methodology overview (Figure 1). Dashed = implemented but not trained on public data.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize, >={Stealth[length=2.2mm]},
+  box/.style={draw, rounded corners=3pt, align=center, text width=34mm, minimum height=19mm,
+              inner sep=3pt, fill=white},
+  data/.style={box, fill=blue!6}, model/.style={box, fill=orange!10},
+  result/.style={box, fill=green!8}, serve/.style={box, fill=black!4},
+  small/.style={draw, dashed, rounded corners=2pt, align=center, text width=34mm, inner sep=2pt,
+                fill=gray!8, text=black!70, font=\sffamily\scriptsize},
+  stepno/.style={font=\sffamily\scriptsize\bfseries, text=black!55, anchor=south west},
+  arr/.style={->, thick, black!70},
+]
+\def\dx{42mm}\def\dy{36mm}
+% ---- row 1: from data to fused representation (left to right)
+\node[data]  (data) at (0,0)      {\textbf{Public data}\\[2pt] HS: Indian Pines, Salinas\\ MS: Sen1Floods11, Sen2Fire, MARIDA\\[2pt]{\scriptsize labels: flood, fire, sargassum}};
+\node[box]   (prep) at (\dx,0)    {\textbf{Preprocessing}\\[2pt] tiles + quality rules\\ spatially blocked splits\\ train-only normalisation};
+\node[model] (enc)  at (2*\dx,0)  {\textbf{Encoder} (shared HS/MS)\\[2pt] 1-D spectral conv, pool\\ to 16 bins (any band count)\\ patch transformer, $d{=}256$};
+\node[model] (fus)  at (3*\dx,0)  {\textbf{Fusion transformer}\\[2pt] tokens: embedding\\ + modality + age\\ bias $-\lambda_{m_j}|t_i-t_j|$};
+% ---- row 2: prediction and serving (right to left)
+\node[model]  (heads) at (3*\dx,-\dy) {\textbf{Heads} on [CLS]\\[2pt] incident type (7)\\ severity (CORAL)\\ log-variance};
+\node[model]  (mc)    at (2*\dx,-\dy) {\textbf{Uncertainty}\\[2pt] MC dropout $\times 20$\\ temperature $\tau$ (val)\\ epistemic + aleatoric};
+\node[result] (outp)  at (\dx,-\dy)   {\textbf{Prediction}\\[2pt] calibrated probabilities\\ severity, uncertainty\\ evidence per modality};
+\node[serve]  (ui)    at (0,-\dy)     {\textbf{Served system}\\[2pt] registry (SHA-256) $\to$ API\\ alerts, fallback\\ 4 role views};
+% ---- untrained parts
+\node[small, below=2mm of data] (other) {RGB, video, news: collected,\\ no public incident labels};
+\node[small, below=2mm of enc]  (oenc)  {RGB / video / text encoders\\ (implemented, not trained)};
+% ---- step numbers
+\foreach \n/\l in {data/1, prep/2, enc/3, fus/4} \node[stepno] at (\n.north west) {\l};
+\foreach \n/\l in {heads/5, mc/6, outp/7, ui/8} \node[stepno] at (\n.north west) {\l};
+% ---- arrows
+\draw[arr] (data) -- (prep);
+\draw[arr] (prep) -- (enc);
+\draw[arr] (enc) -- (fus);
+\draw[arr] (fus) -- (heads);
+\draw[arr] (heads) -- (mc);
+\draw[arr] (mc) -- (outp);
+\draw[arr] (outp) -- (ui);
+\draw[arr, dashed, black!50] (other.east) -- (oenc.west);
+\draw[arr, dashed, black!50] (oenc.east) -| ([xshift=-6mm]fus.south);
+\end{tikzpicture}
+\caption{SentinelFusion methodology. (1--4) Public HS and MS imagery is tiled and split by
+spatial blocks, encoded by one band-count-agnostic encoder (pre-trained with segmentation
+and masked band reconstruction), and fused by a transformer whose attention decays with the
+time between observations at a learned rate per modality. (5--7) Heads give the incident
+type, an ordinal severity and a variance; 20 MC-dropout passes and temperature scaling give
+calibrated probabilities with epistemic and aleatoric uncertainty and per-modality evidence.
+(8) The registered, hash-checked model is served to four role-specific views. Dashed:
+implemented but not trained, because no suitable public labels exist.}
+\label{fig:method}
+\end{figure*}

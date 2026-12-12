@@ -6,9 +6,12 @@
 \documentclass[10pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,array}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\DATA}{\textcolor{red}{\textbf{[DATA]}}}
@@ -167,6 +170,8 @@ measured here, and severity is reported by a documented rule, not a learned mode
 % ---------------------------------------------------------------------------
 \section{Method}
 \label{sec:method}
+\input{fig_method}
+Figure~\ref{fig:method} gives an overview.
 
 \subsection{Band-count-agnostic encoder}
 \label{sec:encoder}
