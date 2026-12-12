@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-12 after T63 (model registry)._
+_Rewritten 2026-12-12 after T37 (encoder pre-training Colab package)._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -14,11 +14,11 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 - Phase 3 Backend: DONE (T01-T06). Frontend: DONE (T10-T15, T68, T70). Verified in browser.
 - Phase 4 Data: DONE in code (T53-T57, T50, T51). T52 Colab package ready, status
   "Waiting on user (Colab)" (needs GitHub remote, then Run all).
-- Phase 5: T58-T63 DONE (encoders, fusion, heads/calibration, evaluation, registry). TODO Colab T37-T39.
+- Phase 5: T58-T63 DONE. T37 package ready (Waiting on user (Colab), after T52). TODO T38, T39.
 - Phase 6-7: not started.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
-- Tests: backend+pipeline+ai 120 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Tests: backend+pipeline+ai 127 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -63,6 +63,12 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
     need allow_synthetic and can never be promoted; resolve() re-hashes the checkpoint.
     T39 must put `manifest_sha256` and `datasets` into the checkpoint's `data` dict so they
     flow into the metrics JSON and the registry.
+24. Training jobs: batch for step s = f(seed, s) (StepBatchSampler); checkpoints hold
+    model/opt/sched/scaler/step/RNG; atomic writes; latest.pt + last `keep` step files;
+    `max_hours` session cap < 12 h. Augmentation happens in the loop with a per-step
+    generator (TileDataset augment=False) so resume stays exact.
+25. Pre-training = one shared encoder, per-dataset seg heads (label spaces differ), shared
+    masked-band recon head; one dataset per batch, sampled by train size.
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -86,8 +92,7 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-T37 Colab Job Package (encoder pre-training): `ai/train.py` CLI with `--config` and `--resume`
-(checkpoint every N steps: model, optimizer, scheduler, epoch, step, RNG states; latest
-checkpoint auto-detected on Drive), training EncoderPretrainModel on processed tiles from
-T52, embedding cache export for T38, `configs/train_encoder*.yaml`, `notebooks/train_encoder.ipynb`
-(same rules as notebooks/preprocess.ipynb), runbook section, CPU smoke test on synthetic tiles.
+T38 Colab package (fusion + heads): event builder from T37 embedding files (label mapping to
+INCIDENT_TYPES; group by scene/AOI+time where possible, otherwise single-observation events),
+`ai/train_fusion.py` (or a task in ai.train) reusing the resume/checkpoint helpers, config,
+notebook, runbook, CPU smoke on configs/train_encoder_smoke.yaml embeddings.

@@ -1,0 +1,27 @@
+# T37 Colab job: encoder pre-training on all processed datasets (output of T52).
+# Re-run with --resume after any disconnect; sessions stop cleanly after max_hours.
+job: train_encoder
+data:
+  processed_root: /content/drive/MyDrive/sentinelfusion/data/processed
+  datasets: [sen1floods11, marida, sen2fire, indian_pines, salinas]   # missing ones are skipped
+encoder: {dim: 256, patch: 8, depth: 4, heads: 8, dropout: 0.1, spectral_channels: 8, spectral_bins: 16}
+train:
+  epochs: 30
+  batch_size: 32
+  lr: 3.0e-4
+  weight_decay: 0.05
+  warmup_steps: 500
+  mask_ratio: 0.3
+  recon_weight: 1.0
+  num_workers: 2
+  amp: true
+  ckpt_every: 500
+  keep: 2
+  eval_every: 1000
+  eval_batches: 50
+  seed: 0
+  max_hours: 10.0
+out:
+  checkpoint_dir: /content/drive/MyDrive/sentinelfusion/checkpoints/train_encoder
+  metrics: /content/drive/MyDrive/sentinelfusion/results/train_encoder_metrics.json
+  embeddings_dir: /content/drive/MyDrive/sentinelfusion/data/embeddings/train_encoder

@@ -94,3 +94,27 @@ python -m ai.evaluate --smoke --out results/evaluate_smoke_metrics.json   # CPU,
 Reports macro-F1, one-vs-rest ROC-AUC, ECE (15 bins), NLL, Brier, severity MAE, uncertainty
 (mean, and how well it flags errors), p50/p95 latency on CPU (and GPU when present), and
 ablations (each modality removed, temporal decay off). Temperature is fitted on `--val` only.
+
+## Job T37: encoder pre-training (`notebooks/train_encoder.ipynb`)
+
+| | |
+|---|---|
+| Needs | Job T52 finished (processed tiles on Drive). Datasets without tiles are skipped and listed in the metrics. |
+| GPU | T4 or better. AMP is on (bf16 where supported, else fp16). |
+| Time | Estimate ~3-8 h on a T4 for 30 epochs over the T52 datasets (not yet measured). Each session stops cleanly after `max_hours: 10`; Run all again to continue. |
+| Reads | `MyDrive/sentinelfusion/data/processed/<dataset>/` |
+| Writes | `MyDrive/sentinelfusion/checkpoints/train_encoder/{latest.pt, step_*.pt, encoder_final.pt}`, `MyDrive/sentinelfusion/data/embeddings/train_encoder/<dataset>_<split>.pt` (input to T38) |
+| Copy back | `MyDrive/sentinelfusion/results/train_encoder_metrics.json` → repo `results/train_encoder_metrics.json` |
+
+Steps:
+1. Open `notebooks/train_encoder.ipynb` in Colab. Runtime → Change runtime type → GPU. Run all.
+2. Cell 1 must print a GPU name. Cell 5 prints `resumed from step N` on every run after the first.
+3. When cell 6 shows `finished: True`, copy the metrics JSON back and tell the agent.
+   If it shows `finished: False`, the session limit was reached: Run all again.
+
+What it trains: one shared hyperspectral/multispectral encoder (band-count agnostic) with a
+segmentation head per dataset plus a shared masked-band reconstruction head. Checkpoints every
+500 steps hold model, optimizer, scheduler, AMP scaler, step and RNG states, and the batch for
+each step is fixed by (seed, step), so a resumed run continues exactly where it stopped.
+Local CPU smoke test of the same code path:
+`python -m ai.train --config configs/train_encoder_smoke.yaml --resume`.

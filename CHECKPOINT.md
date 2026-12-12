@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after T63 registry)_
+_Last updated: 2026-12-12 (after T37 Colab package)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 120 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 127 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -45,6 +45,8 @@ _Last updated: 2026-12-12 (after T63 registry)_
   metrics, latency, ablations, CLI. Smoke: `python -m ai.evaluate --smoke --out results/evaluate_smoke_metrics.json`.
 - T63 ai/registry.py: results/registry.json, `python -m ai.registry list|register|promote|show|verify`;
   `Registry().resolve(name)` gives the hash-verified production checkpoint (for T65).
+- T37 package: ai/train.py, configs/train_encoder{,_smoke}.yaml, notebooks/train_encoder.ipynb,
+  runbook section. Smoke: `python -m ai.train --config configs/train_encoder_smoke.yaml --resume`.
 
 ## In progress
 - Nothing.
@@ -53,18 +55,23 @@ _Last updated: 2026-12-12 (after T63 registry)_
 - Fill configs/collectors.yaml with licensed webcams + RSS feeds (copy the .example).
 - T52 Colab run: notebook already points at the GitHub repo; Run all, then copy
   `results/preprocess_metrics.json` back. Steps in docs/COLAB_RUNBOOK.md.
+- T37 Colab run (after T52): notebooks/train_encoder.ipynb, Run all until `finished: True`;
+  copy `results/train_encoder_metrics.json` back.
 - Optional manual downloads: Indian Pines + Salinas (EHU blocks scripts, 403).
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- Colab package T37 encoder pre-training: `ai/train.py` (`python -m ai.train --config
-  configs/<job>.yaml --resume`), checkpoint every N steps (model/opt/sched/epoch/RNG) to Drive,
-  final metrics JSON, plus caching of per-observation embeddings for T38; notebook, runbook
-  section, CPU smoke test. Then T38 (fusion + heads on cached embeddings), T39 (evaluate +
-  register).
+- T38 Colab package: fusion + heads (ai.model.FusionClassifier) trained on the T37 embedding
+  files `<ds>_<split>.pt`. Needs an event builder: group observations into events (public sets
+  are mostly single-observation; scene_id / AOI + time give multi-observation events where
+  available), map dataset labels to INCIDENT_TYPES (sen1floods11 water -> flood, sen2fire
+  fire -> wildfire, marida sargassum -> algal_bloom, else none). Reuse ai.train checkpoint /
+  resume helpers. Then T39 (evaluate + register; put manifest hashes in checkpoint `data`).
 - Phase 2 docs leftovers (T75, T77, T78, T76) any time.
 
 ## Gotchas
+- DataLoaders in resumable jobs need their own `generator=`; otherwise creating the iterator
+  consumes the global RNG and resume is no longer exact (caught by test_train).
 - ai.synthetic.make_events: `seed` draws events, `task_seed` fixes class prototypes. Splits
   must share task_seed or the task differs per split (this bug once gave chance accuracy).
 - Don't name nn.Module attributes `type` (shadows Module.type()): heads use `type_head`.
