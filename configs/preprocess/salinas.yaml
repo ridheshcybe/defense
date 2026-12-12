@@ -1,0 +1,9 @@
+# Salinas (manual download, see COLAB_RUNBOOK.md). 512x217 scene.
+dataset: salinas
+reader: mat
+modality: HS
+reader_args: {cube_file: Salinas_corrected.mat, cube_key: salinas_corrected,
+              gt_file: Salinas_gt.mat, gt_key: salinas_gt}
+tile: 16
+block: 2
+min_label_frac: 0.1

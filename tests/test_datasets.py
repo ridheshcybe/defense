@@ -176,5 +176,7 @@ def test_cli_download_writes_source_and_files(tmp_path, monkeypatch):
     assert ds.main(["download", "toy", "--root", str(tmp_path)], opener=opener_for(data)) == 0
     assert (tmp_path / "toy" / "a.bin").read_bytes() == data
     assert not (tmp_path / "toy" / "skip").exists()
-    src = json.loads((tmp_path / "toy" / "SOURCE.json").read_text(encoding="utf-8"))
+    lines = (tmp_path / "toy" / "SOURCE.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1
+    src = json.loads(lines[0])
     assert src["licence"] == "CC-BY-4.0" and [f["rel"] for f in src["files"]] == ["a.bin"]

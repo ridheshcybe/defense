@@ -1,0 +1,9 @@
+# CPU smoke test: synthetic cubes, runs in seconds. Output is NOT a result.
+dataset: smoke_synthetic
+reader: synthetic
+modality: HS
+reader_args: {scenes: 2, bands: 8, height: 96, width: 96, classes: 3, seed: 0}
+tile: 16
+block: 2
+fractions: [0.6, 0.2, 0.2]
+seed: 0

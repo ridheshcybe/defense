@@ -1,0 +1,10 @@
+# Sen1Floods11 v1.1 hand-labelled S2 chips (13 bands, 512x512) with the official splits.
+# Download first: python -m pipeline.datasets download sen1floods11
+dataset: sen1floods11
+reader: sen1floods11
+modality: MS
+reader_args: {modality_dir: S2Hand}
+tile: 128
+ignore_label: -1
+max_nan_frac: 0.05
+min_label_frac: 0.5

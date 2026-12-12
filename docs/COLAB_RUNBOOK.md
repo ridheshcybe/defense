@@ -28,7 +28,7 @@ python -m pipeline.datasets download sen2fire --root /content/drive/MyDrive/sent
 - Downloads resume (`.part` files) and are checksum-verified; re-running skips finished files.
 - Existing files are never overwritten (data/raw is write-once).
 - Large sets have a default subset (`--all` for everything, `--include "<glob>"` to choose).
-- Each dataset folder gets a `SOURCE.json` (URLs, sizes, checksums, licence).
+- Each dataset folder gets an append-only `SOURCE.jsonl` (one line per run: URLs, sizes, checksums, licence).
 
 ## Manual downloads (gated, retracted or script-blocked data)
 

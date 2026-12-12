@@ -259,16 +259,14 @@ def download_file(f: RemoteFile, base: Path, opener: Opener | None = None) -> tu
 
 
 def write_source(base: Path, spec: DatasetSpec, files: list[RemoteFile]) -> None:
-    """Record provenance once per dataset dir (write-once like the rest of data/raw)."""
-    p = base / "SOURCE.json"
-    if p.exists():
-        return
+    """Append one provenance line per download run (append-only, like the manifest)."""
     base.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps({
-        "dataset_id": spec.id, "name": spec.name, "licence": spec.licence,
-        "downloaded_at": datetime.now(timezone.utc).isoformat(),
-        "files": [{"rel": f.rel, "url": f.url, "size": f.size, "checksum": f.checksum} for f in files],
-    }, indent=2), encoding="utf-8")
+    with (base / "SOURCE.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({
+            "dataset_id": spec.id, "name": spec.name, "licence": spec.licence,
+            "downloaded_at": datetime.now(timezone.utc).isoformat(),
+            "files": [{"rel": f.rel, "url": f.url, "size": f.size, "checksum": f.checksum} for f in files],
+        }) + "\n")
 
 
 def _fmt_size(n: int | None) -> str:
