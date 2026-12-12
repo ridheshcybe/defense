@@ -111,6 +111,7 @@ class Prediction(BaseModel):
     model: ModelRef
     fallback: bool = False
     latency_ms: float
+    incident_id: str | None = None
 
 
 class ModelInfo(BaseModel):

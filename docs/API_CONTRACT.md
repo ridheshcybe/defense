@@ -81,6 +81,7 @@ interface Prediction {
   model: { name: string; version: string; mock: boolean }
   fallback: boolean                        // true if the real model failed and mock answered
   latency_ms: number
+  incident_id?: string                     // set when an incident was recorded
 }
 
 interface ModelInfo {
@@ -95,3 +96,8 @@ interface IncidentEvent { type: 'incident.created' | 'incident.updated'; data: I
 Deterministic from a hash of the request (same input → same output). Uncertainty is
 higher with fewer observations, fewer distinct modalities, and older observations.
 Always returns `model.mock = true`.
+
+## Recording incidents
+If a prediction's `incident_type` is not `none` and `confidence >= 0.5`, the backend
+records an `Incident` (status `open`, location = AOI centre), returns its id as
+`incident_id`, and broadcasts `incident.created` on `/ws/incidents`.
