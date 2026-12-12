@@ -228,6 +228,9 @@ def evaluate(model, sets: dict[str, TileDataset], num_classes, cfg, device, amp_
         res[name] = {"tiles": n, "recon_mse": rec_sum / max(n, 1),
                      "pixel_acc": float(tp.sum() / conf.sum().clamp_min(1)),
                      "miou": float(iou[present].mean()) if present.any() else None,
+                     # predict the most frequent class everywhere (EXPERIMENTS.md H1 baseline)
+                     "majority_miou": (float(conf.sum(1).max() / conf.sum().clamp_min(1)) / int(present.sum())
+                                       if present.any() else None),
                      "iou_per_class": [float(v) if p else None for v, p in zip(iou, present)]}
     model.train()
     return res

@@ -1,0 +1,1291 @@
+{
+  "bonafilia2020sen1floods11": {
+    "key": "bonafilia2020sen1floods11",
+    "doi": "10.1109/CVPRW50498.2020.00113",
+    "topic": "dataset",
+    "why": "flood labels (Sen1Floods11)",
+    "confirmed": false,
+    "fetched": {
+      "title": "Sen1Floods11: a georeferenced dataset to train and test deep learning flood algorithms for Sentinel-1",
+      "authors": [
+        [
+          "Bonafilia",
+          "Derrick"
+        ],
+        [
+          "Tellman",
+          "Beth"
+        ],
+        [
+          "Anderson",
+          "Tyler"
+        ],
+        [
+          "Issenberg",
+          "Erica"
+        ]
+      ],
+      "year": 2020,
+      "venue": "2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+      "volume": null,
+      "pages": "835-845",
+      "doi": "10.1109/cvprw50498.2020.00113",
+      "type": "proceedings-article",
+      "publisher": "IEEE",
+      "abstract": null
+    }
+  },
+  "xu2024sen2fire": {
+    "key": "xu2024sen2fire",
+    "arxiv": "2403.17884",
+    "topic": "dataset",
+    "why": "wildfire labels (Sen2Fire)",
+    "confirmed": false,
+    "fetched": {
+      "title": "Sen2Fire: A Challenging Benchmark Dataset for Wildfire Detection using Sentinel Data",
+      "authors": [
+        [
+          "Xu",
+          "Yonghao"
+        ],
+        [
+          "Berg",
+          "Amanda"
+        ],
+        [
+          "Haglund",
+          "Leif"
+        ]
+      ],
+      "year": 2024,
+      "venue": "arXiv:2403.17884",
+      "journal_ref": "IGARSS 2024",
+      "doi": "10.1109/IGARSS53475.2024.10641441",
+      "arxiv": "2403.17884",
+      "type": "preprint",
+      "abstract": "Utilizing satellite imagery for wildfire detection presents substantial potential for practical applications. To advance the development of machine learning algorithms in this domain, our study introduces the \\textit{Sen2Fire} dataset--a challenging satellite remote sensing dataset tailored for wildfire detection. This dataset is curated from Sentinel-2 multi-spectral data and Sentinel-5P aerosol product, comprising a total of 2466 image patches. Each patch has a size of 512$\\times$512 pixels with 13 bands. Given the distinctive sensitivities of various wavebands to wildfire responses, our research focuses on optimizing wildfire detection by evaluating different wavebands and employing a combination of spectral indices, such as normalized burn ratio (NBR) and normalized difference vegetation index (NDVI). The results suggest that, in contrast to using all bands for wildfire detection, selecting specific band combinations yields superior performance. Additionally, our study underscores the positive impact of integrating Sentinel-5 aerosol data for wildfire detection. The code and dataset are available online (https://zenodo.org/records/10881058)."
+    }
+  },
+  "cambrin2024cabuar": {
+    "key": "cambrin2024cabuar",
+    "arxiv": "2401.11519",
+    "topic": "dataset",
+    "why": "burned-area labels (CaBuAr)",
+    "confirmed": false,
+    "fetched": {
+      "title": "CaBuAr: California Burned Areas dataset for delineation",
+      "authors": [
+        [
+          "Cambrin",
+          "Daniele Rege"
+        ],
+        [
+          "Colomba",
+          "Luca"
+        ],
+        [
+          "Garza",
+          "Paolo"
+        ]
+      ],
+      "year": 2024,
+      "venue": "arXiv:2401.11519",
+      "journal_ref": null,
+      "doi": "10.1109/MGRS.2023.3292467",
+      "arxiv": "2401.11519",
+      "type": "preprint",
+      "abstract": "Forest wildfires represent one of the catastrophic events that, over the last decades, caused huge environmental and humanitarian damages. In addition to a significant amount of carbon dioxide emission, they are a source of risk to society in both short-term (e.g., temporary city evacuation due to fire) and long-term (e.g., higher risks of landslides) cases. Consequently, the availability of tools to support local authorities in automatically identifying burned areas plays an important role in the continuous monitoring requirement to alleviate the aftereffects of such catastrophic events. The great availability of satellite acquisitions coupled with computer vision techniques represents an important step in developing such tools. This paper introduces a novel open dataset that tackles the burned area delineation problem, a binary segmentation problem applied to satellite imagery. The presented resource consists of pre- and post-fire Sentinel-2 L2A acquisitions of California forest fires that took place starting in 2015. Raster annotations were generated from the data released by California's Department of Forestry and Fire Protection. Moreover, in conjunction with the dataset, we release three different baselines based on spectral indexes analyses, SegFormer, and U-Net models."
+    }
+  },
+  "kikaki2022marida": {
+    "key": "kikaki2022marida",
+    "doi": "10.1371/journal.pone.0262247",
+    "topic": "dataset",
+    "why": "sargassum labels (MARIDA, algal-bloom proxy)",
+    "confirmed": false,
+    "fetched": {
+      "title": "MARIDA: A benchmark for Marine Debris detection from Sentinel-2 remote sensing data",
+      "authors": [
+        [
+          "Kikaki",
+          "Katerina"
+        ],
+        [
+          "Kakogeorgiou",
+          "Ioannis"
+        ],
+        [
+          "Mikeli",
+          "Paraskevi"
+        ],
+        [
+          "Raitsos",
+          "Dionysios E."
+        ],
+        [
+          "Karantzalos",
+          "Konstantinos"
+        ]
+      ],
+      "year": 2022,
+      "venue": "PLOS ONE",
+      "volume": "17",
+      "pages": "e0262247",
+      "doi": "10.1371/journal.pone.0262247",
+      "type": "journal-article",
+      "publisher": "Public Library of Science (PLoS)",
+      "abstract": "Currently, a significant amount of research is focused on detecting Marine Debris and assessing its spectral behaviour via remote sensing, ultimately aiming at new operational monitoring solutions. Here, we introduce a Marine Debris Archive (MARIDA), as a benchmark dataset for developing and evaluating Machine Learning (ML) algorithms capable of detecting Marine Debris. MARIDA is the first dataset based on the multispectral Sentinel-2 (S2) satellite data, which distinguishes Marine Debris from various marine features that co-exist, including Sargassum macroalgae , Ships , Natural Organic Material , Waves , Wakes , Foam , dissimilar water types (i.e., Clear , Turbid Water , Sediment-Laden Water , Shallow Water ), and Clouds . We provide annotations (georeferenced polygons/ pixels) from verified plastic debris events in several geographical regions globally, during different seasons, years and sea state conditions. A detailed spectral and statistical analysis of the MARIDA dataset is presented along with well-established ML baselines for weakly supervised semantic segmentation and multi-label classification tasks. MARIDA is an open-access dataset which enables the research community to explore the spectral behaviour of certain floating materials, sea state features and water types, to develop and evaluate Marine Debris detection solutions based on artificial intelligence and deep learning architectures, as well as satellite pre-processing pipelines."
+    }
+  },
+  "baumgardner2015indianpines": {
+    "key": "baumgardner2015indianpines",
+    "doi": "10.4231/R7RX991C",
+    "topic": "dataset",
+    "why": "HS land-cover pre-training (Indian Pines)",
+    "confirmed": false,
+    "fetched": {
+      "title": "220 Band AVIRIS Hyperspectral Image Data Set: June 12, 1992 Indian Pine Test Site 3",
+      "authors": [
+        [
+          "Baumgardner",
+          "Marion F."
+        ],
+        [
+          "Biehl",
+          "Larry"
+        ],
+        [
+          "Landgrebe",
+          "David A."
+        ]
+      ],
+      "year": 2015,
+      "venue": "Purdue University Research Repository",
+      "volume": null,
+      "pages": null,
+      "doi": "10.4231/r7rx991c",
+      "type": "dataset",
+      "publisher": "Purdue University Research Repository",
+      "abstract": "lt;pgt;Airborne Visible / Infrared Imaging Spectrometer (AVIRIS) amp;nbsp;hyperspectral sensor data (lt;a href=quot;http://aviris.jpl.nasa.gov/quot;gt;aviris.jpl.nasa.gov/lt;/agt;) were acquired on June 12, 1992 over the Purdue University Agronomy farm northwest of West Lafayette and the surrounding area. The data were acquired to support soils research being conducted by Prof. Marion Baumgardner and his students.The area included major portions of the Indian Creek and Pine Creek watersheds and thereforeamp;nbsp;became known as the Indian Pine data set. The AVIRIS data set include twoamp;nbsp;flight lines ... one flownamp;nbsp;East-West and the other flown North - South. There were three approximately 2 mile by 2 mileamp;nbsp;amp;#39;intensiveamp;#39; test sites with the area that the AVIRIS data were acquired over. One in the northern portion (site 1) of the North-South flight line, one near the center (site 3)amp;nbsp;and oneamp;nbsp;in the southern portion (site 2). The fields notes amp;amp;amp;nbsp;photosamp;nbsp;and AVIRIS data in this publication are for site 3.amp;nbsp;Residue was a focus for the research; therefore the notes and photos document the residue condition for the fields.lt;/pgt;\n\nlt;pgt;This publication includes:lt;/pgt;\n\nlt;ulgt;\n lt;ligt;Indian Pine Site 3 AVIRISamp;nbsp;hyperspectral data image file (19920612_AVIRIS_IndianPine_Site3.tif)lt;/ligt;\n lt;ligt;Documentation (reference data)\n lt;ulgt;\n lt;ligt;pdf file with field notes (1992_06_12_IndianPines_Site3_Reference.pdf)lt;/ligt;\n lt;ligt;ground photos of several of the fields in tif format.amp;nbsp;The names of the photos such as 3-10, 3-11, etc refers to site 3 and the field number given in the notes for each field that was observed.lt;/ligt;\n lt;ligt;text file with description of the wavelengths for the AVIRIS bands (Calibration_Information_for_220_Channel_Data_Band_Set.txt)lt;/ligt;\n lt;ligt;example color infrared image of the AVIRIS image (19920612_AVIRIS_IndianPine_Site3_ch50-27-17.png)lt;/ligt;\n lt;ligt;example graph of the AVIRIS data for a single pixel in the image (19920612_AVIRIS_IndianPine_Site3_selection_graph.png)lt;/ligt;\n lt;ligt;zip file with reference image which summarizes the categories from the field notes and a project file with field outlines that can be used with the MultiSpec freeware software application (Site3_Project_and_Ground_Reference_Files.zip)lt;/ligt;\n lt;/ulgt;\n lt;/ligt;\n lt;ligt;Other related AVIRIS Data\n lt;ulgt;\n lt;ligt;Full North-South AVIRIS flight line; site 3 image was extracted from this image file. (19920612_AVIRIS_IndianPine_NS-line.tif [725 MB])lt;/ligt;\n lt;ligt;zip file with reference image which summarizes the categories for a significant portion of the flight line and a project file with field outlines that can be used with the MultiSpec freeware software application.amp;nbsp;This information comes from notes taken during a wind-shield survey of the area. (19920612_AVIRIS_IndianPine_NS-line_gr.zip)lt;/ligt;\n lt;ligt;Full East-West AVIRIS flight line; the image has been rotated so that North is at the top. There is no reference image to go with this image. A portion of the area overlaps with the North-South flight line. This image does includes Site 3. (19920612_AVIRIS_IndianPine_EW-line_R.tif [500 MB])lt;/ligt;\n lt;/ulgt;\n lt;/ligt;\nlt;/ulgt;"
+    }
+  },
+  "fuchs2023hyspecnet": {
+    "key": "fuchs2023hyspecnet",
+    "arxiv": "2306.00385",
+    "topic": "dataset",
+    "why": "large HS benchmark (gated; manual)",
+    "confirmed": false,
+    "fetched": {
+      "title": "HySpecNet-11k: A Large-Scale Hyperspectral Dataset for Benchmarking Learning-Based Hyperspectral Image Compression Methods",
+      "authors": [
+        [
+          "Fuchs",
+          "Martin Hermann Paul"
+        ],
+        [
+          "Demir",
+          "Begüm"
+        ]
+      ],
+      "year": 2023,
+      "venue": "arXiv:2306.00385",
+      "journal_ref": null,
+      "doi": "10.1109/IGARSS52108.2023.10283385",
+      "arxiv": "2306.00385",
+      "type": "preprint",
+      "abstract": "The development of learning-based hyperspectral image compression methods has recently attracted great attention in remote sensing. Such methods require a high number of hyperspectral images to be used during training to optimize all parameters and reach a high compression performance. However, existing hyperspectral datasets are not sufficient to train and evaluate learning-based compression methods, which hinders the research in this field. To address this problem, in this paper we present HySpecNet-11k that is a large-scale hyperspectral benchmark dataset made up of 11,483 nonoverlapping image patches. Each patch is a portion of 128 $\\times$ 128 pixels with 224 spectral bands and a ground sample distance of 30 m. We exploit HySpecNet-11k to benchmark the current state of the art in learning-based hyperspectral image compression by focussing our attention on various 1D, 2D and 3D convolutional autoencoder architectures. Nevertheless, HySpecNet-11k can be used for any unsupervised learning task in the framework of hyperspectral image analysis. The dataset, our code and the pre-trained weights are publicly available at https://hyspecnet.rsim.berlin"
+    }
+  },
+  "hu2023mdas": {
+    "key": "hu2023mdas",
+    "doi": "10.5194/essd-15-113-2023",
+    "topic": "dataset",
+    "why": "multimodal HS/MS/SAR benchmark (no incident labels)",
+    "confirmed": false,
+    "fetched": {
+      "title": "MDAS: a new multimodal benchmark dataset for remote sensing",
+      "authors": [
+        [
+          "Hu",
+          "Jingliang"
+        ],
+        [
+          "Liu",
+          "Rong"
+        ],
+        [
+          "Hong",
+          "Danfeng"
+        ],
+        [
+          "Camero",
+          "Andrés"
+        ],
+        [
+          "Yao",
+          "Jing"
+        ],
+        [
+          "Schneider",
+          "Mathias"
+        ],
+        [
+          "Kurz",
+          "Franz"
+        ],
+        [
+          "Segl",
+          "Karl"
+        ],
+        [
+          "Zhu",
+          "Xiao Xiang"
+        ]
+      ],
+      "year": 2023,
+      "venue": "Earth System Science Data",
+      "volume": "15",
+      "pages": "113-131",
+      "doi": "10.5194/essd-15-113-2023",
+      "type": "journal-article",
+      "publisher": "Copernicus GmbH",
+      "abstract": "In Earth observation, multimodal data fusion is an intuitive strategy to break the limitation of individual data. Complementary physical contents of data sources allow comprehensive and precise information retrieval. With current satellite missions, such as ESA Copernicus programme, various data will be accessible at an affordable cost. Future applications will have many options for data sources. Such a privilege can be beneficial only if algorithms are ready to work with various data sources. However, current data fusion studies mostly focus on the fusion of two data sources. There are two reasons; first, different combinations of data sources face different scientific challenges. For example, the fusion of synthetic aperture radar (SAR) data and optical images needs to handle the geometric difference, while the fusion of hyperspectral and multispectral images deals with different resolutions on spatial and spectral domains. Second, nowadays, it is still both financially and labour expensive to acquire multiple data sources for the same region at the same time. In this paper, we provide the community with a benchmark multimodal data set, MDAS, for the city of Augsburg, Germany. MDAS includes synthetic aperture radar data, multispectral image, hyperspectral image, digital surface model (DSM), and geographic information system (GIS) data. All these data are collected on the same date, 7 May 2018. MDAS is a new benchmark data set that provides researchers rich options on data selections. In this paper, we run experiments for three typical remote sensing applications, namely, resolution enhancement, spectral unmixing, and land cover classification, on MDAS data set. Our experiments demonstrate the performance of representative state-of-the-art algorithms whose outcomes can serve as baselines for further studies. The dataset is publicly available at https://doi.org/10.14459/2022mp1657312 (Hu et al., 2022a) and the code (including the pre-trained models) at https://doi.org/10.5281/zenodo.7428215 (Hu et al., 2022b)."
+    }
+  },
+  "drusch2012sentinel2": {
+    "key": "drusch2012sentinel2",
+    "doi": "10.1016/j.rse.2011.11.026",
+    "topic": "dataset",
+    "why": "MS sensor",
+    "confirmed": false,
+    "fetched": {
+      "title": "Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services",
+      "authors": [
+        [
+          "Drusch",
+          "M."
+        ],
+        [
+          "Del Bello",
+          "U."
+        ],
+        [
+          "Carlier",
+          "S."
+        ],
+        [
+          "Colin",
+          "O."
+        ],
+        [
+          "Fernandez",
+          "V."
+        ],
+        [
+          "Gascon",
+          "F."
+        ],
+        [
+          "Hoersch",
+          "B."
+        ],
+        [
+          "Isola",
+          "C."
+        ],
+        [
+          "Laberinti",
+          "P."
+        ],
+        [
+          "Martimort",
+          "P."
+        ],
+        [
+          "Meygret",
+          "A."
+        ],
+        [
+          "Spoto",
+          "F."
+        ],
+        [
+          "Sy",
+          "O."
+        ],
+        [
+          "Marchese",
+          "F."
+        ],
+        [
+          "Bargellini",
+          "P."
+        ]
+      ],
+      "year": 2012,
+      "venue": "Remote Sensing of Environment",
+      "volume": "120",
+      "pages": "25-36",
+      "doi": "10.1016/j.rse.2011.11.026",
+      "type": "journal-article",
+      "publisher": "Elsevier BV",
+      "abstract": null
+    }
+  },
+  "hong2022spectralformer": {
+    "key": "hong2022spectralformer",
+    "doi": "10.1109/TGRS.2021.3130716",
+    "topic": "hs-encoder",
+    "why": "transformer for HS classification",
+    "confirmed": false,
+    "fetched": {
+      "title": "SpectralFormer: Rethinking Hyperspectral Image Classification With Transformers",
+      "authors": [
+        [
+          "Hong",
+          "Danfeng"
+        ],
+        [
+          "Han",
+          "Zhu"
+        ],
+        [
+          "Yao",
+          "Jing"
+        ],
+        [
+          "Gao",
+          "Lianru"
+        ],
+        [
+          "Zhang",
+          "Bing"
+        ],
+        [
+          "Plaza",
+          "Antonio"
+        ],
+        [
+          "Chanussot",
+          "Jocelyn"
+        ]
+      ],
+      "year": 2022,
+      "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+      "volume": "60",
+      "pages": "1-15",
+      "doi": "10.1109/tgrs.2021.3130716",
+      "type": "journal-article",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "abstract": null
+    }
+  },
+  "cong2022satmae": {
+    "key": "cong2022satmae",
+    "arxiv": "2207.08051",
+    "topic": "rs-pretraining",
+    "why": "masked pre-training for multispectral / temporal imagery",
+    "confirmed": false,
+    "fetched": {
+      "title": "SatMAE: Pre-training Transformers for Temporal and Multi-Spectral Satellite Imagery",
+      "authors": [
+        [
+          "Cong",
+          "Yezhen"
+        ],
+        [
+          "Khanna",
+          "Samar"
+        ],
+        [
+          "Meng",
+          "Chenlin"
+        ],
+        [
+          "Liu",
+          "Patrick"
+        ],
+        [
+          "Rozi",
+          "Erik"
+        ],
+        [
+          "He",
+          "Yutong"
+        ],
+        [
+          "Burke",
+          "Marshall"
+        ],
+        [
+          "Lobell",
+          "David B."
+        ],
+        [
+          "Ermon",
+          "Stefano"
+        ]
+      ],
+      "year": 2022,
+      "venue": "arXiv:2207.08051",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "2207.08051",
+      "type": "preprint",
+      "abstract": "Unsupervised pre-training methods for large vision models have shown to enhance performance on downstream supervised tasks. Developing similar techniques for satellite imagery presents significant opportunities as unlabelled data is plentiful and the inherent temporal and multi-spectral structure provides avenues to further improve existing pre-training strategies. In this paper, we present SatMAE, a pre-training framework for temporal or multi-spectral satellite imagery based on Masked Autoencoder (MAE). To leverage temporal information, we include a temporal embedding along with independently masking image patches across time. In addition, we demonstrate that encoding multi-spectral data as groups of bands with distinct spectral positional encodings is beneficial. Our approach yields strong improvements over previous state-of-the-art techniques, both in terms of supervised learning performance on benchmark datasets (up to $\\uparrow$ 7%), and transfer learning performance on downstream remote sensing tasks, including land cover classification (up to $\\uparrow$ 14%) and semantic segmentation. Code and data are available on the project website: https://sustainlab-group.github.io/SatMAE/"
+    }
+  },
+  "tseng2023presto": {
+    "key": "tseng2023presto",
+    "arxiv": "2304.14065",
+    "topic": "rs-pretraining",
+    "why": "band- and time-aware RS transformer",
+    "confirmed": false,
+    "fetched": {
+      "title": "Lightweight, Pre-trained Transformers for Remote Sensing Timeseries",
+      "authors": [
+        [
+          "Tseng",
+          "Gabriel"
+        ],
+        [
+          "Cartuyvels",
+          "Ruben"
+        ],
+        [
+          "Zvonkov",
+          "Ivan"
+        ],
+        [
+          "Purohit",
+          "Mirali"
+        ],
+        [
+          "Rolnick",
+          "David"
+        ],
+        [
+          "Kerner",
+          "Hannah"
+        ]
+      ],
+      "year": 2023,
+      "venue": "arXiv:2304.14065",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "2304.14065",
+      "type": "preprint",
+      "abstract": "Machine learning methods for satellite data have a range of societally relevant applications, but labels used to train models can be difficult or impossible to acquire. Self-supervision is a natural solution in settings with limited labeled data, but current self-supervised models for satellite data fail to take advantage of the characteristics of that data, including the temporal dimension (which is critical for many applications, such as monitoring crop growth) and availability of data from many complementary sensors (which can significantly improve a model's predictive performance). We present Presto (the Pretrained Remote Sensing Transformer), a model pre-trained on remote sensing pixel-timeseries data. By designing Presto specifically for remote sensing data, we can create a significantly smaller but performant model. Presto excels at a wide variety of globally distributed remote sensing tasks and performs competitively with much larger models while requiring far less compute. Presto can be used for transfer learning or as a feature extractor for simple models, enabling efficient deployment at scale."
+    }
+  },
+  "jakubik2023prithvi": {
+    "key": "jakubik2023prithvi",
+    "arxiv": "2310.18660",
+    "topic": "rs-pretraining",
+    "why": "geospatial foundation model (HLS)",
+    "confirmed": false,
+    "fetched": {
+      "title": "Foundation Models for Generalist Geospatial Artificial Intelligence",
+      "authors": [
+        [
+          "Jakubik",
+          "Johannes"
+        ],
+        [
+          "Roy",
+          "Sujit"
+        ],
+        [
+          "Phillips",
+          "C. E."
+        ],
+        [
+          "Fraccaro",
+          "Paolo"
+        ],
+        [
+          "Godwin",
+          "Denys"
+        ],
+        [
+          "Zadrozny",
+          "Bianca"
+        ],
+        [
+          "Szwarcman",
+          "Daniela"
+        ],
+        [
+          "Gomes",
+          "Carlos"
+        ],
+        [
+          "Nyirjesy",
+          "Gabby"
+        ],
+        [
+          "Edwards",
+          "Blair"
+        ],
+        [
+          "Kimura",
+          "Daiki"
+        ],
+        [
+          "Simumba",
+          "Naomi"
+        ],
+        [
+          "Chu",
+          "Linsong"
+        ],
+        [
+          "Mukkavilli",
+          "S. Karthik"
+        ],
+        [
+          "Lambhate",
+          "Devyani"
+        ],
+        [
+          "Das",
+          "Kamal"
+        ],
+        [
+          "Bangalore",
+          "Ranjini"
+        ],
+        [
+          "Oliveira",
+          "Dario"
+        ],
+        [
+          "Muszynski",
+          "Michal"
+        ],
+        [
+          "Ankur",
+          "Kumar"
+        ],
+        [
+          "Ramasubramanian",
+          "Muthukumaran"
+        ],
+        [
+          "Gurung",
+          "Iksha"
+        ],
+        [
+          "Khallaghi",
+          "Sam"
+        ],
+        [
+          "Hanxi",
+          ""
+        ],
+        [
+          "Li",
+          ""
+        ],
+        [
+          "Cecil",
+          "Michael"
+        ],
+        [
+          "Ahmadi",
+          "Maryam"
+        ],
+        [
+          "Kordi",
+          "Fatemeh"
+        ],
+        [
+          "Alemohammad",
+          "Hamed"
+        ],
+        [
+          "Maskey",
+          "Manil"
+        ],
+        [
+          "Ganti",
+          "Raghu"
+        ],
+        [
+          "Weldemariam",
+          "Kommy"
+        ],
+        [
+          "Ramachandran",
+          "Rahul"
+        ]
+      ],
+      "year": 2023,
+      "venue": "arXiv:2310.18660",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "2310.18660",
+      "type": "preprint",
+      "abstract": "Significant progress in the development of highly adaptable and reusable Artificial Intelligence (AI) models is expected to have a significant impact on Earth science and remote sensing. Foundation models are pre-trained on large unlabeled datasets through self-supervision, and then fine-tuned for various downstream tasks with small labeled datasets. This paper introduces a first-of-a-kind framework for the efficient pre-training and fine-tuning of foundational models on extensive geospatial data. We have utilized this framework to create Prithvi, a transformer-based geospatial foundational model pre-trained on more than 1TB of multispectral satellite imagery from the Harmonized Landsat-Sentinel 2 (HLS) dataset. Our study demonstrates the efficacy of our framework in successfully fine-tuning Prithvi to a range of Earth observation tasks that have not been tackled by previous work on foundation models involving multi-temporal cloud gap imputation, flood mapping, wildfire scar segmentation, and multi-temporal crop segmentation. Our experiments show that the pre-trained model accelerates the fine-tuning process compared to leveraging randomly initialized weights. In addition, pre-trained Prithvi compares well against the state-of-the-art, e.g., outperforming a conditional GAN model in multi-temporal cloud imputation by up to 5pp (or 5.7%) in the structural similarity index. Finally, due to the limited availability of labeled data in the field of Earth observation, we gradually reduce the quantity of available labeled data for refining the model to evaluate data efficiency and demonstrate that data can be decreased significantly without affecting the model's accuracy. The pre-trained 100 million parameter model and corresponding fine-tuning workflows have been released publicly as open source contributions to the global Earth sciences community through Hugging Face."
+    }
+  },
+  "li2022mmfusionreview": {
+    "key": "li2022mmfusionreview",
+    "doi": "10.1016/j.jag.2022.102926",
+    "topic": "fusion",
+    "why": "survey of multimodal RS fusion",
+    "confirmed": false,
+    "fetched": {
+      "title": "Deep learning in multimodal remote sensing data fusion: A comprehensive review",
+      "authors": [
+        [
+          "Li",
+          "Jiaxin"
+        ],
+        [
+          "Hong",
+          "Danfeng"
+        ],
+        [
+          "Gao",
+          "Lianru"
+        ],
+        [
+          "Yao",
+          "Jing"
+        ],
+        [
+          "Zheng",
+          "Ke"
+        ],
+        [
+          "Zhang",
+          "Bing"
+        ],
+        [
+          "Chanussot",
+          "Jocelyn"
+        ]
+      ],
+      "year": 2022,
+      "venue": "International Journal of Applied Earth Observation and Geoinformation",
+      "volume": "112",
+      "pages": "102926",
+      "doi": "10.1016/j.jag.2022.102926",
+      "type": "journal-article",
+      "publisher": "Elsevier BV",
+      "abstract": null
+    }
+  },
+  "vaswani2017attention": {
+    "key": "vaswani2017attention",
+    "arxiv": "1706.03762",
+    "topic": "architecture",
+    "why": "transformer",
+    "confirmed": false,
+    "fetched": {
+      "title": "Attention Is All You Need",
+      "authors": [
+        [
+          "Vaswani",
+          "Ashish"
+        ],
+        [
+          "Shazeer",
+          "Noam"
+        ],
+        [
+          "Parmar",
+          "Niki"
+        ],
+        [
+          "Uszkoreit",
+          "Jakob"
+        ],
+        [
+          "Jones",
+          "Llion"
+        ],
+        [
+          "Gomez",
+          "Aidan N."
+        ],
+        [
+          "Kaiser",
+          "Lukasz"
+        ],
+        [
+          "Polosukhin",
+          "Illia"
+        ]
+      ],
+      "year": 2017,
+      "venue": "arXiv:1706.03762",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1706.03762",
+      "type": "preprint",
+      "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data."
+    }
+  },
+  "dosovitskiy2021vit": {
+    "key": "dosovitskiy2021vit",
+    "arxiv": "2010.11929",
+    "topic": "architecture",
+    "why": "patch tokens",
+    "confirmed": false,
+    "fetched": {
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "authors": [
+        [
+          "Dosovitskiy",
+          "Alexey"
+        ],
+        [
+          "Beyer",
+          "Lucas"
+        ],
+        [
+          "Kolesnikov",
+          "Alexander"
+        ],
+        [
+          "Weissenborn",
+          "Dirk"
+        ],
+        [
+          "Zhai",
+          "Xiaohua"
+        ],
+        [
+          "Unterthiner",
+          "Thomas"
+        ],
+        [
+          "Dehghani",
+          "Mostafa"
+        ],
+        [
+          "Minderer",
+          "Matthias"
+        ],
+        [
+          "Heigold",
+          "Georg"
+        ],
+        [
+          "Gelly",
+          "Sylvain"
+        ],
+        [
+          "Uszkoreit",
+          "Jakob"
+        ],
+        [
+          "Houlsby",
+          "Neil"
+        ]
+      ],
+      "year": 2020,
+      "venue": "arXiv:2010.11929",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "2010.11929",
+      "type": "preprint",
+      "abstract": "While the Transformer architecture has become the de-facto standard for natural language processing tasks, its applications to computer vision remain limited. In vision, attention is either applied in conjunction with convolutional networks, or used to replace certain components of convolutional networks while keeping their overall structure in place. We show that this reliance on CNNs is not necessary and a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks. When pre-trained on large amounts of data and transferred to multiple mid-sized or small image recognition benchmarks (ImageNet, CIFAR-100, VTAB, etc.), Vision Transformer (ViT) attains excellent results compared to state-of-the-art convolutional networks while requiring substantially fewer computational resources to train."
+    }
+  },
+  "press2022alibi": {
+    "key": "press2022alibi",
+    "arxiv": "2108.12409",
+    "topic": "architecture",
+    "why": "linear attention bias (our temporal decay is ALiBi-like in time)",
+    "confirmed": false,
+    "fetched": {
+      "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+      "authors": [
+        [
+          "Press",
+          "Ofir"
+        ],
+        [
+          "Smith",
+          "Noah A."
+        ],
+        [
+          "Lewis",
+          "Mike"
+        ]
+      ],
+      "year": 2021,
+      "venue": "arXiv:2108.12409",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "2108.12409",
+      "type": "preprint",
+      "abstract": "Since the introduction of the transformer model by Vaswani et al. (2017), a fundamental question has yet to be answered: how does a model achieve extrapolation at inference time for sequences that are longer than it saw during training? We first show that extrapolation can be enabled by simply changing the position representation method, though we find that current methods do not allow for efficient extrapolation. We therefore introduce a simpler and more efficient position method, Attention with Linear Biases (ALiBi). ALiBi does not add positional embeddings to word embeddings; instead, it biases query-key attention scores with a penalty that is proportional to their distance. We show that this method trains a 1.3 billion parameter model on input sequences of length 1024 that extrapolates to input sequences of length 2048, achieving the same perplexity as a sinusoidal position embedding model trained on inputs of length 2048 but training 11% faster and using 11% less memory. ALiBi's inductive bias towards recency also leads it to outperform multiple strong position methods on the WikiText-103 benchmark."
+    }
+  },
+  "he2016resnet": {
+    "key": "he2016resnet",
+    "arxiv": "1512.03385",
+    "topic": "architecture",
+    "why": "RGB encoder class",
+    "confirmed": false,
+    "fetched": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": [
+        [
+          "He",
+          "Kaiming"
+        ],
+        [
+          "Zhang",
+          "Xiangyu"
+        ],
+        [
+          "Ren",
+          "Shaoqing"
+        ],
+        [
+          "Sun",
+          "Jian"
+        ]
+      ],
+      "year": 2015,
+      "venue": "arXiv:1512.03385",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1512.03385",
+      "type": "preprint",
+      "abstract": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth. On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers---8x deeper than VGG nets but still having lower complexity. An ensemble of these residual nets achieves 3.57% error on the ImageNet test set. This result won the 1st place on the ILSVRC 2015 classification task. We also present analysis on CIFAR-10 with 100 and 1000 layers. The depth of representations is of central importance for many visual recognition tasks. Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset. Deep residual nets are foundations of our submissions to ILSVRC & COCO 2015 competitions, where we also won the 1st places on the tasks of ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation."
+    }
+  },
+  "reimers2019sbert": {
+    "key": "reimers2019sbert",
+    "arxiv": "1908.10084",
+    "topic": "architecture",
+    "why": "text encoder",
+    "confirmed": false,
+    "fetched": {
+      "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+      "authors": [
+        [
+          "Reimers",
+          "Nils"
+        ],
+        [
+          "Gurevych",
+          "Iryna"
+        ]
+      ],
+      "year": 2019,
+      "venue": "arXiv:1908.10084",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1908.10084",
+      "type": "preprint",
+      "abstract": "BERT (Devlin et al., 2018) and RoBERTa (Liu et al., 2019) has set a new state-of-the-art performance on sentence-pair regression tasks like semantic textual similarity (STS). However, it requires that both sentences are fed into the network, which causes a massive computational overhead: Finding the most similar pair in a collection of 10,000 sentences requires about 50 million inference computations (~65 hours) with BERT. The construction of BERT makes it unsuitable for semantic similarity search as well as for unsupervised tasks like clustering. In this publication, we present Sentence-BERT (SBERT), a modification of the pretrained BERT network that use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. This reduces the effort for finding the most similar pair from 65 hours with BERT / RoBERTa to about 5 seconds with SBERT, while maintaining the accuracy from BERT. We evaluate SBERT and SRoBERTa on common STS tasks and transfer learning tasks, where it outperforms other state-of-the-art sentence embeddings methods."
+    }
+  },
+  "gal2016dropout": {
+    "key": "gal2016dropout",
+    "arxiv": "1506.02142",
+    "topic": "uncertainty",
+    "why": "MC dropout",
+    "confirmed": false,
+    "fetched": {
+      "title": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning",
+      "authors": [
+        [
+          "Gal",
+          "Yarin"
+        ],
+        [
+          "Ghahramani",
+          "Zoubin"
+        ]
+      ],
+      "year": 2015,
+      "venue": "arXiv:1506.02142",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1506.02142",
+      "type": "preprint",
+      "abstract": "Deep learning tools have gained tremendous attention in applied machine learning. However such tools for regression and classification do not capture model uncertainty. In comparison, Bayesian models offer a mathematically grounded framework to reason about model uncertainty, but usually come with a prohibitive computational cost. In this paper we develop a new theoretical framework casting dropout training in deep neural networks (NNs) as approximate Bayesian inference in deep Gaussian processes. A direct result of this theory gives us tools to model uncertainty with dropout NNs -- extracting information from existing models that has been thrown away so far. This mitigates the problem of representing uncertainty in deep learning without sacrificing either computational complexity or test accuracy. We perform an extensive study of the properties of dropout's uncertainty. Various network architectures and non-linearities are assessed on tasks of regression and classification, using MNIST as an example. We show a considerable improvement in predictive log-likelihood and RMSE compared to existing state-of-the-art methods, and finish by using dropout's uncertainty in deep reinforcement learning."
+    }
+  },
+  "kendall2017uncertainties": {
+    "key": "kendall2017uncertainties",
+    "arxiv": "1703.04977",
+    "topic": "uncertainty",
+    "why": "aleatoric vs epistemic, heteroscedastic loss",
+    "confirmed": false,
+    "fetched": {
+      "title": "What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?",
+      "authors": [
+        [
+          "Kendall",
+          "Alex"
+        ],
+        [
+          "Gal",
+          "Yarin"
+        ]
+      ],
+      "year": 2017,
+      "venue": "arXiv:1703.04977",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1703.04977",
+      "type": "preprint",
+      "abstract": "There are two major types of uncertainty one can model. Aleatoric uncertainty captures noise inherent in the observations. On the other hand, epistemic uncertainty accounts for uncertainty in the model -- uncertainty which can be explained away given enough data. Traditionally it has been difficult to model epistemic uncertainty in computer vision, but with new Bayesian deep learning tools this is now possible. We study the benefits of modeling epistemic vs. aleatoric uncertainty in Bayesian deep learning models for vision tasks. For this we present a Bayesian deep learning framework combining input-dependent aleatoric uncertainty together with epistemic uncertainty. We study models under the framework with per-pixel semantic segmentation and depth regression tasks. Further, our explicit uncertainty formulation leads to new loss functions for these tasks, which can be interpreted as learned attenuation. This makes the loss more robust to noisy data, also giving new state-of-the-art results on segmentation and depth regression benchmarks."
+    }
+  },
+  "depeweg2018decomposition": {
+    "key": "depeweg2018decomposition",
+    "arxiv": "1710.07283",
+    "topic": "uncertainty",
+    "why": "mutual-information split of predictive entropy",
+    "confirmed": false,
+    "fetched": {
+      "title": "Decomposition of Uncertainty in Bayesian Deep Learning for Efficient and Risk-sensitive Learning",
+      "authors": [
+        [
+          "Depeweg",
+          "Stefan"
+        ],
+        [
+          "Hernández-Lobato",
+          "José Miguel"
+        ],
+        [
+          "Doshi-Velez",
+          "Finale"
+        ],
+        [
+          "Udluft",
+          "Steffen"
+        ]
+      ],
+      "year": 2017,
+      "venue": "arXiv:1710.07283",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1710.07283",
+      "type": "preprint",
+      "abstract": "Bayesian neural networks with latent variables are scalable and flexible probabilistic models: They account for uncertainty in the estimation of the network weights and, by making use of latent variables, can capture complex noise patterns in the data. We show how to extract and decompose uncertainty into epistemic and aleatoric components for decision-making purposes. This allows us to successfully identify informative points for active learning of functions with heteroscedastic and bimodal noise. Using the decomposition we further define a novel risk-sensitive criterion for reinforcement learning to identify policies that balance expected cost, model-bias and noise aversion."
+    }
+  },
+  "lakshminarayanan2017ensembles": {
+    "key": "lakshminarayanan2017ensembles",
+    "arxiv": "1612.01474",
+    "topic": "uncertainty",
+    "why": "deep ensembles (alternative to MC dropout)",
+    "confirmed": false,
+    "fetched": {
+      "title": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles",
+      "authors": [
+        [
+          "Lakshminarayanan",
+          "Balaji"
+        ],
+        [
+          "Pritzel",
+          "Alexander"
+        ],
+        [
+          "Blundell",
+          "Charles"
+        ]
+      ],
+      "year": 2016,
+      "venue": "arXiv:1612.01474",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1612.01474",
+      "type": "preprint",
+      "abstract": "Deep neural networks (NNs) are powerful black box predictors that have recently achieved impressive performance on a wide spectrum of tasks. Quantifying predictive uncertainty in NNs is a challenging and yet unsolved problem. Bayesian NNs, which learn a distribution over weights, are currently the state-of-the-art for estimating predictive uncertainty; however these require significant modifications to the training procedure and are computationally expensive compared to standard (non-Bayesian) NNs. We propose an alternative to Bayesian NNs that is simple to implement, readily parallelizable, requires very little hyperparameter tuning, and yields high quality predictive uncertainty estimates. Through a series of experiments on classification and regression benchmarks, we demonstrate that our method produces well-calibrated uncertainty estimates which are as good or better than approximate Bayesian NNs. To assess robustness to dataset shift, we evaluate the predictive uncertainty on test examples from known and unknown distributions, and show that our method is able to express higher uncertainty on out-of-distribution examples. We demonstrate the scalability of our method by evaluating predictive uncertainty estimates on ImageNet."
+    }
+  },
+  "gawlikowski2023survey": {
+    "key": "gawlikowski2023survey",
+    "arxiv": "2107.03342",
+    "topic": "uncertainty",
+    "why": "UQ survey",
+    "confirmed": false,
+    "fetched": {
+      "title": "A Survey of Uncertainty in Deep Neural Networks",
+      "authors": [
+        [
+          "Gawlikowski",
+          "Jakob"
+        ],
+        [
+          "Tassi",
+          "Cedrique Rovile Njieutcheu"
+        ],
+        [
+          "Ali",
+          "Mohsin"
+        ],
+        [
+          "Lee",
+          "Jongseok"
+        ],
+        [
+          "Humt",
+          "Matthias"
+        ],
+        [
+          "Feng",
+          "Jianxiang"
+        ],
+        [
+          "Kruspe",
+          "Anna"
+        ],
+        [
+          "Triebel",
+          "Rudolph"
+        ],
+        [
+          "Jung",
+          "Peter"
+        ],
+        [
+          "Roscher",
+          "Ribana"
+        ],
+        [
+          "Shahzad",
+          "Muhammad"
+        ],
+        [
+          "Yang",
+          "Wen"
+        ],
+        [
+          "Bamler",
+          "Richard"
+        ],
+        [
+          "Zhu",
+          "Xiao Xiang"
+        ]
+      ],
+      "year": 2021,
+      "venue": "arXiv:2107.03342",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "2107.03342",
+      "type": "preprint",
+      "abstract": "Due to their increasing spread, confidence in neural network predictions became more and more important. However, basic neural networks do not deliver certainty estimates or suffer from over or under confidence. Many researchers have been working on understanding and quantifying uncertainty in a neural network's prediction. As a result, different types and sources of uncertainty have been identified and a variety of approaches to measure and quantify uncertainty in neural networks have been proposed. This work gives a comprehensive overview of uncertainty estimation in neural networks, reviews recent advances in the field, highlights current challenges, and identifies potential research opportunities. It is intended to give anyone interested in uncertainty estimation in neural networks a broad overview and introduction, without presupposing prior knowledge in this field. A comprehensive introduction to the most crucial sources of uncertainty is given and their separation into reducible model uncertainty and not reducible data uncertainty is presented. The modeling of these uncertainties based on deterministic neural networks, Bayesian neural networks, ensemble of neural networks, and test-time data augmentation approaches is introduced and different branches of these fields as well as the latest developments are discussed. For a practical application, we discuss different measures of uncertainty, approaches for the calibration of neural networks and give an overview of existing baselines and implementations. Different examples from the wide spectrum of challenges in different fields give an idea of the needs and challenges regarding uncertainties in practical applications. Additionally, the practical limitations of current methods for mission- and safety-critical real world applications are discussed and an outlook on the next steps towards a broader usage of such methods is given."
+    }
+  },
+  "guo2017calibration": {
+    "key": "guo2017calibration",
+    "arxiv": "1706.04599",
+    "topic": "calibration",
+    "why": "temperature scaling",
+    "confirmed": false,
+    "fetched": {
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": [
+        [
+          "Guo",
+          "Chuan"
+        ],
+        [
+          "Pleiss",
+          "Geoff"
+        ],
+        [
+          "Sun",
+          "Yu"
+        ],
+        [
+          "Weinberger",
+          "Kilian Q."
+        ]
+      ],
+      "year": 2017,
+      "venue": "arXiv:1706.04599",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1706.04599",
+      "type": "preprint",
+      "abstract": "Confidence calibration -- the problem of predicting probability estimates representative of the true correctness likelihood -- is important for classification models in many applications. We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated. Through extensive experiments, we observe that depth, width, weight decay, and Batch Normalization are important factors influencing calibration. We evaluate the performance of various post-processing calibration methods on state-of-the-art architectures with image and document classification datasets. Our analysis and experiments not only offer insights into neural network learning, but also provide a simple and straightforward recipe for practical settings: on most datasets, temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions."
+    }
+  },
+  "naeini2015ece": {
+    "key": "naeini2015ece",
+    "doi": "10.1609/aaai.v29i1.9602",
+    "topic": "calibration",
+    "why": "expected calibration error",
+    "confirmed": false,
+    "fetched": {
+      "title": "Obtaining Well Calibrated Probabilities Using Bayesian Binning",
+      "authors": [
+        [
+          "Pakdaman Naeini",
+          "Mahdi"
+        ],
+        [
+          "Cooper",
+          "Gregory"
+        ],
+        [
+          "Hauskrecht",
+          "Milos"
+        ]
+      ],
+      "year": 2015,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "volume": "29",
+      "pages": null,
+      "doi": "10.1609/aaai.v29i1.9602",
+      "type": "journal-article",
+      "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+      "abstract": "Learning probabilistic predictive models that are well calibrated is critical for many prediction and decision-making tasks in artificial intelligence. In this paper we present a new non-parametric calibration method called Bayesian Binning into Quantiles (BBQ) which addresses key limitations of existing calibration methods. The method post processes the output of a binary classification algorithm; thus, it can be readily combined with many existing classification algorithms. The method is computationally tractable, and empirically accurate, as evidenced by the set of experiments reported here on both real and simulated datasets."
+    }
+  },
+  "cao2020coral": {
+    "key": "cao2020coral",
+    "arxiv": "1901.07884",
+    "topic": "ordinal",
+    "why": "CORAL severity head",
+    "confirmed": false,
+    "fetched": {
+      "title": "Rank consistent ordinal regression for neural networks with application to age estimation",
+      "authors": [
+        [
+          "Cao",
+          "Wenzhi"
+        ],
+        [
+          "Mirjalili",
+          "Vahid"
+        ],
+        [
+          "Raschka",
+          "Sebastian"
+        ]
+      ],
+      "year": 2019,
+      "venue": "arXiv:1901.07884",
+      "journal_ref": "Pattern Recognition Letters 140 (2020) 325-331",
+      "doi": "10.1016/j.patrec.2020.11.008",
+      "arxiv": "1901.07884",
+      "type": "preprint",
+      "abstract": "In many real-world prediction tasks, class labels include information about the relative ordering between labels, which is not captured by commonly-used loss functions such as multi-category cross-entropy. Recently, the deep learning community adopted ordinal regression frameworks to take such ordering information into account. Neural networks were equipped with ordinal regression capabilities by transforming ordinal targets into binary classification subtasks. However, this method suffers from inconsistencies among the different binary classifiers. To resolve these inconsistencies, we propose the COnsistent RAnk Logits (CORAL) framework with strong theoretical guarantees for rank-monotonicity and consistent confidence scores. Moreover, the proposed method is architecture-agnostic and can extend arbitrary state-of-the-art deep neural network classifiers for ordinal regression tasks. The empirical evaluation of the proposed rank-consistent method on a range of face-image datasets for age prediction shows a substantial reduction of the prediction error compared to the reference ordinal regression network."
+    }
+  },
+  "roberts2017blockcv": {
+    "key": "roberts2017blockcv",
+    "doi": "10.1111/ecog.02881",
+    "topic": "evaluation",
+    "why": "spatially blocked splits against leakage",
+    "confirmed": false,
+    "fetched": {
+      "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+      "authors": [
+        [
+          "Roberts",
+          "David R."
+        ],
+        [
+          "Bahn",
+          "Volker"
+        ],
+        [
+          "Ciuti",
+          "Simone"
+        ],
+        [
+          "Boyce",
+          "Mark S."
+        ],
+        [
+          "Elith",
+          "Jane"
+        ],
+        [
+          "Guillera‐Arroita",
+          "Gurutzeta"
+        ],
+        [
+          "Hauenstein",
+          "Severin"
+        ],
+        [
+          "Lahoz‐Monfort",
+          "José J."
+        ],
+        [
+          "Schröder",
+          "Boris"
+        ],
+        [
+          "Thuiller",
+          "Wilfried"
+        ],
+        [
+          "Warton",
+          "David I."
+        ],
+        [
+          "Wintle",
+          "Brendan A."
+        ],
+        [
+          "Hartig",
+          "Florian"
+        ],
+        [
+          "Dormann",
+          "Carsten F."
+        ]
+      ],
+      "year": 2017,
+      "venue": "Ecography",
+      "volume": "40",
+      "pages": "913-929",
+      "doi": "10.1111/ecog.02881",
+      "type": "journal-article",
+      "publisher": "Wiley",
+      "abstract": "Ecological data often show temporal, spatial, hierarchical (random effects), or phylogenetic structure. Modern statistical approaches are increasingly accounting for such dependencies. However, when performing cross‐validation, these structures are regularly ignored, resulting in serious underestimation of predictive error. One cause for the poor performance of uncorrected (random) cross‐validation, noted often by modellers, are dependence structures in the data that persist as dependence structures in model residuals, violating the assumption of independence. Even more concerning, because often overlooked, is that structured data also provides ample opportunity for overfitting with non‐causal predictors. This problem can persist even if remedies such as autoregressive models, generalized least squares, or mixed models are used. Block cross‐validation, where data are split strategically rather than randomly, can address these issues. However, the blocking strategy must be carefully considered. Blocking in space, time, random effects or phylogenetic distance, while accounting for dependencies in the data, may also unwittingly induce extrapolations by restricting the ranges or combinations of predictor variables available for model training, thus overestimating interpolation errors. On the other hand, deliberate blocking in predictor space may also improve error estimates when extrapolation is the modelling goal. Here, we review the ecological literature on non‐random and blocked cross‐validation approaches. We also provide a series of simulations and case studies, in which we show that, for all instances tested, block cross‐validation is nearly universally more appropriate than random cross‐validation if the goal is predicting to new data or predictor space, or for selecting causal predictors. We recommend that block cross‐validation be used wherever dependence structures exist in a dataset, even if no correlation structure is visible in the fitted model residuals, or if the fitted models account for such correlations."
+    }
+  },
+  "alam2018crisismmd": {
+    "key": "alam2018crisismmd",
+    "arxiv": "1805.00713",
+    "topic": "crisis-text",
+    "why": "multimodal crisis text+image data",
+    "confirmed": false,
+    "fetched": {
+      "title": "CrisisMMD: Multimodal Twitter Datasets from Natural Disasters",
+      "authors": [
+        [
+          "Alam",
+          "Firoj"
+        ],
+        [
+          "Ofli",
+          "Ferda"
+        ],
+        [
+          "Imran",
+          "Muhammad"
+        ]
+      ],
+      "year": 2018,
+      "venue": "arXiv:1805.00713",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1805.00713",
+      "type": "preprint",
+      "abstract": "During natural and man-made disasters, people use social media platforms such as Twitter to post textual and multime- dia content to report updates about injured or dead people, infrastructure damage, and missing or found people among other information types. Studies have revealed that this on- line information, if processed timely and effectively, is ex- tremely useful for humanitarian organizations to gain situational awareness and plan relief operations. In addition to the analysis of textual content, recent studies have shown that imagery content on social media can boost disaster response significantly. Despite extensive research that mainly focuses on textual content to extract useful information, limited work has focused on the use of imagery content or the combination of both content types. One of the reasons is the lack of labeled imagery data in this domain. Therefore, in this paper, we aim to tackle this limitation by releasing a large multi-modal dataset collected from Twitter during different natural disasters. We provide three types of annotations, which are useful to address a number of crisis response and management tasks for different humanitarian organizations."
+    }
+  }
+}

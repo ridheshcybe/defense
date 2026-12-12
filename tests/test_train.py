@@ -40,6 +40,8 @@ def test_full_run_outputs(tiles, tmp_path):
     assert r["finished"] and r["step"] == 12 and r["synthetic"]
     assert set(r["num_classes"]) == {"smoke_synthetic", "smoke_b"}
     assert set(r["test"]) == {"smoke_synthetic", "smoke_b"} and r["test"]["smoke_b"]["miou"] is not None
+    for d in r["test"].values():                                     # H1 baseline beside every mIoU
+        assert 0 < d["majority_miou"] <= 1
     assert set(r["data"]["manifest_sha256"]) == {"smoke_synthetic", "smoke_b"}
     ck = tmp_path / "ck"
     assert sorted(p.name for p in ck.glob("step_*.pt")) == ["step_00000008.pt", "step_00000012.pt"]  # keep=2

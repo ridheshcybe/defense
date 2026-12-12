@@ -1,0 +1,39 @@
+# Paper 1 seed papers (T84). CANDIDATES chosen by the agent: the user confirms or removes
+# each one (set `confirmed: true`) and may add their own by DOI / arXiv id.
+# `expect_title`: words the fetched title must contain (guards against a wrong id).
+# Run: python scripts/fetch_refs.py  -> references.bib + seeds.json (fetched metadata only).
+papers:
+  # --- Datasets used (cite as required by their licences) ---
+  - {key: bonafilia2020sen1floods11, doi: 10.1109/CVPRW50498.2020.00113, expect_title: "Sen1Floods11 flood", topic: dataset, why: "flood labels (Sen1Floods11)", confirmed: false}
+  - {key: xu2024sen2fire, arxiv: "2403.17884", expect_title: "Sen2Fire", topic: dataset, why: "wildfire labels (Sen2Fire)", confirmed: false}
+  - {key: cambrin2024cabuar, arxiv: "2401.11519", expect_title: "burned", topic: dataset, why: "burned-area labels (CaBuAr)", confirmed: false}
+  - {key: kikaki2022marida, doi: 10.1371/journal.pone.0262247, expect_title: "MARIDA marine debris", topic: dataset, why: "sargassum labels (MARIDA, algal-bloom proxy)", confirmed: false}
+  - {key: baumgardner2015indianpines, doi: 10.4231/R7RX991C, expect_title: "AVIRIS Hyperspectral Indian Pine", topic: dataset, why: "HS land-cover pre-training (Indian Pines)", confirmed: false}
+  - {key: fuchs2023hyspecnet, arxiv: "2306.00385", expect_title: "HySpecNet 11k", topic: dataset, why: "large HS benchmark (gated; manual)", confirmed: false}
+  - {key: hu2023mdas, doi: 10.5194/essd-15-113-2023, expect_title: "MDAS multimodal", topic: dataset, why: "multimodal HS/MS/SAR benchmark (no incident labels)", confirmed: false}
+  - {key: drusch2012sentinel2, doi: 10.1016/j.rse.2011.11.026, expect_title: "Sentinel-2", topic: dataset, why: "MS sensor", confirmed: false}
+  # --- Hyperspectral / remote-sensing representation learning ---
+  - {key: hong2022spectralformer, doi: 10.1109/TGRS.2021.3130716, expect_title: "SpectralFormer", topic: hs-encoder, why: "transformer for HS classification", confirmed: false}
+  - {key: cong2022satmae, arxiv: "2207.08051", expect_title: "SatMAE", topic: rs-pretraining, why: "masked pre-training for multispectral / temporal imagery", confirmed: false}
+  - {key: tseng2023presto, arxiv: "2304.14065", expect_title: "Lightweight Pre-trained Transformers Remote Sensing Timeseries", topic: rs-pretraining, why: "band- and time-aware RS transformer", confirmed: false}
+  - {key: jakubik2023prithvi, arxiv: "2310.18660", expect_title: "Foundation Models Generalist Geospatial", topic: rs-pretraining, why: "geospatial foundation model (HLS)", confirmed: false}
+  - {key: li2022mmfusionreview, doi: 10.1016/j.jag.2022.102926, expect_title: "multimodal remote sensing data fusion review", topic: fusion, why: "survey of multimodal RS fusion", confirmed: false}
+  # --- Architecture ---
+  - {key: vaswani2017attention, arxiv: "1706.03762", expect_title: "Attention Is All You Need", topic: architecture, why: "transformer", confirmed: false}
+  - {key: dosovitskiy2021vit, arxiv: "2010.11929", expect_title: "Image is Worth 16x16 Words", topic: architecture, why: "patch tokens", confirmed: false}
+  - {key: press2022alibi, arxiv: "2108.12409", expect_title: "Train Short Test Long", topic: architecture, why: "linear attention bias (our temporal decay is ALiBi-like in time)", confirmed: false}
+  - {key: he2016resnet, arxiv: "1512.03385", expect_title: "Deep Residual Learning", topic: architecture, why: "RGB encoder class", confirmed: false}
+  - {key: reimers2019sbert, arxiv: "1908.10084", expect_title: "Sentence-BERT", topic: architecture, why: "text encoder", confirmed: false}
+  # --- Uncertainty, calibration, ordinal output ---
+  - {key: gal2016dropout, arxiv: "1506.02142", expect_title: "Dropout as a Bayesian Approximation", topic: uncertainty, why: "MC dropout", confirmed: false}
+  - {key: kendall2017uncertainties, arxiv: "1703.04977", expect_title: "What Uncertainties Do We Need", topic: uncertainty, why: "aleatoric vs epistemic, heteroscedastic loss", confirmed: false}
+  - {key: depeweg2018decomposition, arxiv: "1710.07283", expect_title: "Decomposition of Uncertainty", topic: uncertainty, why: "mutual-information split of predictive entropy", confirmed: false}
+  - {key: lakshminarayanan2017ensembles, arxiv: "1612.01474", expect_title: "Simple and Scalable Predictive Uncertainty", topic: uncertainty, why: "deep ensembles (alternative to MC dropout)", confirmed: false}
+  - {key: gawlikowski2023survey, arxiv: "2107.03342", expect_title: "Survey of Uncertainty in Deep Neural Networks", topic: uncertainty, why: "UQ survey", confirmed: false}
+  - {key: guo2017calibration, arxiv: "1706.04599", expect_title: "On Calibration of Modern Neural Networks", topic: calibration, why: "temperature scaling", confirmed: false}
+  - {key: naeini2015ece, doi: 10.1609/aaai.v29i1.9602, expect_title: "Bayesian Binning", topic: calibration, why: "expected calibration error", confirmed: false}
+  - {key: cao2020coral, arxiv: "1901.07884", expect_title: "Rank consistent ordinal regression", topic: ordinal, why: "CORAL severity head", confirmed: false}
+  # --- Evaluation practice ---
+  - {key: roberts2017blockcv, doi: 10.1111/ecog.02881, expect_title: "Cross-validation strategies", topic: evaluation, why: "spatially blocked splits against leakage", confirmed: false}
+  # --- Crisis informatics (text / social signals) ---
+  - {key: alam2018crisismmd, arxiv: "1805.00713", expect_title: "CrisisMMD", topic: crisis-text, why: "multimodal crisis text+image data", confirmed: false}

@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-13 (after Phase 2 docs T75-T78)_
+_Last updated: 2026-12-13 (Phase 7 Paper 1 support)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 162 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 170 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -66,6 +66,9 @@ _Last updated: 2026-12-13 (after Phase 2 docs T75-T78)_
   on public data), QUERY_SQL_MAPPINGS (T77, 12 queries) and ONTOLOGY_WAREHOUSE (T78) with
   api/warehouse_schema.sql + api/warehouse.py; queries are run in tests/test_warehouse.py.
   ai/evaluate.py also writes metrics.uncalibrated (for H3).
+- Phase 7: docs/research/ seeds (28 verified candidates), literature matrix, paper1/main.tex
+  (builds, 7 pages), scripts/paper_tables.py (results-only tables), fetch_refs.py.
+  Baselines added: metrics.baselines (val prior) and encoder majority_miou.
 
 ## In progress
 - Nothing.
@@ -85,10 +88,9 @@ _Last updated: 2026-12-13 (after Phase 2 docs T75-T78)_
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- Phase 7 Paper 1 support: LaTeX skeleton in docs/research/, literature matrix, methods
-  from the code, results tables wired to the keys in EXPERIMENTS.md with [DATA] until
-  results/*.json exist. Claims limited by EXPERIMENTS.md "Limits of the public data".
-- Colab chain T52 -> T37 -> T38 -> T39 still waiting on the user.
+- User asked (2026-12-13): methodology diagram in the paper + a whole-system prototype to
+  show people. Doing these now.
+- User: confirm seeds (T84); Colab chain T52 -> T37 -> T38 -> T39; then paper_tables.py.
 
 ## Gotchas
 - Toy embeddings for tests must not put the signal along the all-ones direction: LayerNorm

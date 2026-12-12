@@ -1,0 +1,318 @@
+% Paper 1 (T86). Skeleton with [DATA] placeholders.
+% Numbers come ONLY from tables/*.tex and tables/results_macros.tex, generated from
+% results/*.json by scripts/paper_tables.py. Fixed settings (dimensions, steps, passes)
+% come from configs/ and the code. Citations come only from ../references.bib
+% (seed papers, scripts/fetch_refs.py). Build: latexmk -pdf main.tex
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\DATA}{\textcolor{red}{\textbf{[DATA]}}}
+\newcommand{\TODO}[1]{\textcolor{blue}{[TODO: #1]}}
+\input{tables/results_macros}
+
+\title{SentinelFusion: Uncertainty-Aware Multimodal Fusion\\for Environmental Incident Monitoring}
+\author{[AUTHORS]}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Environmental incidents such as floods, wildfires and algal blooms are observed by many
+sensors at different times: hyperspectral and multispectral satellites, webcams and news
+reports. Responders need not only a detection but a statement of how much to trust it.
+We present SentinelFusion, an end-to-end system that encodes each observation with a
+band-count-agnostic spectral--spatial encoder, fuses observations with a transformer whose
+attention decays with observation age at a learned per-modality rate, and reports a
+calibrated incident probability together with epistemic and aleatoric uncertainty. On
+held-out test events built from public flood, wildfire and sargassum datasets it reaches a
+macro-F1 of \resMacroFOne{} (ROC-AUC \resRocAuc{}), with an expected calibration error of
+\resEce{} after temperature scaling (\resEceUncal{} before), and its total uncertainty
+separates wrong from correct predictions with an AUROC of \resErrAuroc{}. The served model
+answers in under \resWorstLatencyPNinetyFive{}\,ms (p95) on CPU. We also show which claims
+public data can and cannot support: no public dataset pairs co-registered sensors with
+incident labels or provides labelled time series, so the benefit of cross-modal fusion and
+of temporal decay cannot yet be measured, and we state this explicitly.
+\end{abstract}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+\TODO{Motivation: incident monitoring across sensors with different revisit times; cost of
+over-confident alerts for responders.}
+
+Contributions:
+\begin{enumerate}
+  \item A band-count-agnostic spectral--spatial encoder that shares weights between
+        hyperspectral (about 200 bands) and multispectral (13 bands) imagery
+        (Section~\ref{sec:encoder}).
+  \item A fusion transformer with an attention bias that decays with the time between
+        observations at a learned rate per modality, generalising distance-proportional
+        biases~\cite{press2022alibi} from token positions to observation times
+        (Section~\ref{sec:fusion}).
+  \item Incident, ordinal-severity and uncertainty heads with an epistemic/aleatoric
+        decomposition~\cite{kendall2017uncertainties,depeweg2018decomposition} via MC
+        dropout~\cite{gal2016dropout} and temperature scaling~\cite{guo2017calibration},
+        served behind a public API with model-registry integrity checks
+        (Section~\ref{sec:heads}).
+  \item A pre-registered evaluation (Table~\ref{tab:hypotheses}) on public data with
+        spatially blocked splits~\cite{roberts2017blockcv}, including an explicit account of
+        which hypotheses public data cannot test (Section~\ref{sec:limits}).
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+% T88 draft. Cites seed papers only (docs/research/seeds.yaml). Every statement below is
+% taken from the paper's abstract (docs/research/literature_matrix.md); check in the PDF
+% before submission. Seed list awaits confirmation by the authors.
+
+\paragraph{Incident datasets from satellites.}
+Public incident labels come from single missions or fixed sensor pairs.
+Sen1Floods11~\cite{bonafilia2020sen1floods11} provides georeferenced flood labels for
+Sentinel-1 and Sentinel-2~\cite{drusch2012sentinel2}. Sen2Fire~\cite{xu2024sen2fire}
+provides 13-band Sentinel-2 patches with Sentinel-5P aerosol data for wildfire detection
+and reports that selected band combinations and the aerosol product help.
+CaBuAr~\cite{cambrin2024cabuar} provides pre- and post-fire Sentinel-2 acquisitions for
+burned-area delineation in California. MARIDA~\cite{kikaki2022marida} labels marine debris
+against co-occurring features including \emph{Sargassum} macroalgae, which we use as a proxy
+for algal blooms. None of these pairs hyperspectral with multispectral imagery.
+
+\paragraph{Hyperspectral and multimodal benchmarks.}
+Hyperspectral benchmarks are mostly land-cover scenes such as Indian
+Pines~\cite{baumgardner2015indianpines}, or unlabelled patch collections such as
+HySpecNet-11k~\cite{fuchs2023hyspecnet}, built for learned compression. MDAS~\cite{hu2023mdas}
+co-registers SAR, multispectral, hyperspectral, elevation and GIS data of one city on one
+date, for resolution enhancement, unmixing and land cover, without incident labels.
+Li et al.~\cite{li2022mmfusionreview} survey deep multimodal fusion in remote sensing.
+
+\paragraph{Representation learning for Earth observation.}
+Transformers~\cite{vaswani2017attention} on image patches~\cite{dosovitskiy2021vit} underpin
+recent remote-sensing models. SpectralFormer~\cite{hong2022spectralformer} applies them to
+hyperspectral classification. SatMAE~\cite{cong2022satmae} pre-trains masked autoencoders on
+temporal or multispectral imagery, with spectral group encodings and temporal embeddings.
+Presto~\cite{tseng2023presto} pre-trains a small transformer on pixel time series from
+several sensors. Prithvi~\cite{jakubik2023prithvi} is a foundation model on Harmonized
+Landsat-Sentinel imagery, fine-tuned for flood mapping and wildfire scars among other tasks.
+These models use time and several sensors, but their abstracts report no calibrated,
+decomposed uncertainty. Our encoder differs in pooling the spectral axis to a fixed length,
+so one set of weights accepts any band count.
+
+\paragraph{Uncertainty and calibration.}
+Dropout at test time approximates Bayesian inference~\cite{gal2016dropout}; deep
+ensembles~\cite{lakshminarayanan2017ensembles} are a common alternative.
+Kendall and Gal~\cite{kendall2017uncertainties} distinguish aleatoric from epistemic
+uncertainty and model the former with a learned-attenuation loss;
+Depeweg et al.~\cite{depeweg2018decomposition} decompose predictive uncertainty into the two
+for decision making. Modern networks are often over-confident, and temperature scaling is a
+simple remedy~\cite{guo2017calibration}; Naeini et al.~\cite{naeini2015ece} study calibration
+by binning \TODO{confirm in full text that ECE is defined there}. Gawlikowski et
+al.~\cite{gawlikowski2023survey} survey the field. For ordinal severity we use
+CORAL~\cite{cao2020coral}. Crisis informatics adds text and images from social
+media~\cite{alam2018crisismmd}, a source our TXT and RGB encoders are built for but not yet
+trained on. To our knowledge from these works, no system combines multi-sensor incident
+detection, age-aware fusion and decomposed calibrated uncertainty \TODO{widen search before
+claiming novelty}.
+
+% ---------------------------------------------------------------------------
+\section{Data}
+\label{sec:data}
+\paragraph{Sources.} Table~\ref{tab:data} lists the public datasets. Raw downloads are
+write-once and checksummed; licences are recorded per dataset.
+
+\begin{table}[t]
+\centering
+\caption{Datasets. Incident labels exist only for flood, wildfire and sargassum.}
+\label{tab:data}
+\small
+\begin{tabular}{*{4}{>{\raggedright\arraybackslash}p{3.3cm}}}
+\toprule
+Dataset & Sensor & Labels used & Role \\
+\midrule
+Sen1Floods11~\cite{bonafilia2020sen1floods11} & Sentinel-2 (13 bands) & water mask & encoder, \texttt{flood} \\
+Sen2Fire~\cite{xu2024sen2fire} & Sentinel-2 + S5P aerosol (13) & fire mask & encoder, \texttt{wildfire} \\
+MARIDA~\cite{kikaki2022marida} & Sentinel-2 & 15 marine classes & encoder, \texttt{algal\_bloom} (proxy) \\
+Indian Pines~\cite{baumgardner2015indianpines} & AVIRIS (200 bands used) & land cover & encoder, \texttt{none} \\
+Salinas \TODO{seed reference} & AVIRIS & land cover & encoder, \texttt{none} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Preprocessing and splits.} Scenes are cut into tiles (128 px for Sentinel-2,
+64 px for MARIDA, 16 px for the small hyperspectral scenes). Official splits are kept where
+they exist (Sen1Floods11, MARIDA; Sen2Fire scenes 1--2 train, 3 validation, 4 test);
+otherwise tiles are assigned to splits by spatial blocks with a guard against overlap
+between splits~\cite{roberts2017blockcv}. Normalisation statistics come from the training
+split only.
+
+\paragraph{Events.} An event is a set of up to 8 tile embeddings from one scene. A tile is
+positive for an incident when its labelled pixels of the incident classes exceed a
+per-dataset fraction (flood 5\%, fire 0.5\%, sargassum 1\%); an event takes the incident of
+its positive tiles, else \texttt{none}. Severity is unknown for real incidents.
+
+\subsection{What public data cannot support}
+\label{sec:limits}
+(i) Every real event contains a single modality: no public dataset pairs co-registered
+hyperspectral and multispectral imagery with incident labels (MDAS~\cite{hu2023mdas} is
+co-registered but has no incident labels). (ii) Every observation age is zero: no labelled
+multi-date sequences are available. (iii) No public data grades incident severity.
+Consequently the cross-modal fusion gain (H6) and the benefit of temporal decay (H7) are not
+measured here, and severity is reported by a documented rule, not a learned model.
+
+% ---------------------------------------------------------------------------
+\section{Method}
+\label{sec:method}
+
+\subsection{Band-count-agnostic encoder}
+\label{sec:encoder}
+An observation $x \in \mathbb{R}^{C \times H \times W}$ is first filtered along the band
+axis by a 1-D convolution (kernel 7, 8 channels) applied to every pixel, and the band axis
+is average-pooled to a fixed 16 bins. The resulting $8 \cdot 16$ features per pixel do not
+depend on $C$, so hyperspectral and multispectral inputs share all weights. A $3{\times}3$
+convolution maps them to $d = 256$ channels, a patch convolution (patch 8) forms tokens, and
+a 4-layer, 8-head transformer over a class token and the patch tokens (with interpolated
+2-D position embeddings) yields the observation embedding $e \in \mathbb{R}^{d}$.
+
+The encoder is pre-trained jointly on all datasets with a per-dataset segmentation head and
+a shared reconstruction head: 30\% of the bands are zeroed and the head regresses each
+pixel's original spectrum pooled to 16 bins,
+\begin{equation}
+  \mathcal{L}_{\text{enc}} = \mathrm{CE}(\hat y, y) + \mathrm{MSE}\big(\hat s, \mathrm{pool}_{16}(x)\big).
+\end{equation}
+
+\subsection{Fusion with temporal decay}
+\label{sec:fusion}
+For an area, observations $j = 1..N$ with embeddings $e_j$, modality $m_j$ and age $t_j$
+(days before the query) form tokens
+$z_j = e_j + E_{\text{mod}}[m_j] + W_t\,\phi(t_j)$, with $\phi$ a sinusoidal encoding, plus
+a class token $z_0$ at $t_0 = 0$. Every attention logit between query $i$ and key $j$
+receives the bias
+\begin{equation}
+  b_{ij} = -\lambda_{m_j}\,|t_i - t_j|, \qquad \lambda_m = \mathrm{softplus}(\rho_m) \ge 0,
+\end{equation}
+learned per modality, with $\lambda = 0$ for the class-token key. This is the
+distance-proportional bias of ALiBi~\cite{press2022alibi} applied to observation time, so a
+stale observation of a fast-changing source (news) can be discounted faster than a slow one
+(hyperspectral imagery). The fusion network has 4 layers, 8 heads and $d = 256$; padded
+observations are masked. The evidence reported to users is the last layer's class-token
+attention, averaged over heads and summed per modality.
+
+\subsection{Heads, uncertainty and calibration}
+\label{sec:heads}
+From the class token, a type head gives logits $\ell \in \mathbb{R}^{7}$ over
+\{none, wildfire, flood, oil spill, algal bloom, industrial plume, landslide\}, a variance
+head gives $\log \sigma^2$, and a CORAL head~\cite{cao2020coral} gives 4 cumulative severity
+logits. The type loss is the heteroscedastic classification likelihood of
+Kendall and Gal~\cite{kendall2017uncertainties} with $S = 10$ samples,
+\begin{equation}
+  \mathcal{L}_{\text{type}} = -\log \frac{1}{S}\sum_{s=1}^{S}
+    \mathrm{softmax}\big(\ell + \sigma \odot \varepsilon_s\big)_y, \quad \varepsilon_s \sim \mathcal{N}(0, I),
+\end{equation}
+plus the CORAL loss (weight 0.5) on events with a known severity.
+
+At inference, $T = 20$ passes with dropout active~\cite{gal2016dropout} give
+$p_t = \mathrm{softmax}(\ell_t / \tau)$ and $\bar p = \frac{1}{T}\sum_t p_t$. With
+$\mathrm{H}$ the entropy and $K = 7$ classes,
+\begin{equation}
+  u_{\text{total}} = \frac{\mathrm{H}(\bar p)}{\log K}, \quad
+  u_{\text{alea}} = \frac{1}{T\log K}\sum_t \mathrm{H}(p_t), \quad
+  u_{\text{epi}} = \max(0,\, u_{\text{total}} - u_{\text{alea}}),
+\end{equation}
+the epistemic part being the mutual information between prediction and
+weights~\cite{depeweg2018decomposition}. The temperature $\tau$ minimises the validation
+negative log-likelihood~\cite{guo2017calibration}. Severity is
+$0$ for \texttt{none} and otherwise $1 + \lfloor 4\,\bar p_{\max}(1 - u_{\text{total}})\rfloor$
+(capped at 4), a documented rule, because no severity labels exist (Section~\ref{sec:limits}).
+
+\subsection{Training and serving}
+Both stages use AdamW (learning rate $3{\times}10^{-4}$, weight decay 0.05), 500 warm-up
+steps, cosine decay and gradient clipping at 1.0; the encoder trains for 30 epochs (batch 32,
+mixed precision), the fusion model for 20{,}000 steps (batch 64, class-balanced). Training
+runs on a single cloud GPU in resumable sessions of at most 10 hours. The evaluated model
+is stored in a registry with SHA-256 hashes of the checkpoint and encoder, which the API
+verifies before serving; requests the model cannot use fall back to a labelled placeholder.
+
+% ---------------------------------------------------------------------------
+\section{Experimental setup}
+\label{sec:setup}
+Hypotheses, metrics and success criteria were fixed before training
+(Table~\ref{tab:hypotheses}; full protocol in the repository file
+\path{docs/EXPERIMENTS.md}). Metrics:
+macro-F1 over classes present in the test split, one-vs-rest ROC-AUC, expected calibration
+error with 15 bins, negative log-likelihood, Brier score, and the AUROC of each uncertainty
+for detecting wrong predictions. Baselines predict the majority class or the class prior,
+both estimated on the validation split. The test split has \resTestEvents{} events.
+
+\begin{table}[t]
+\centering
+\caption{Pre-registered hypotheses (\texttt{docs/EXPERIMENTS.md}).}
+\label{tab:hypotheses}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+ID & Hypothesis & Criterion \\
+\midrule
+H1 & One encoder learns useful HS and MS features & test mIoU $>$ majority on every dataset \\
+H2 & Incidents are detected & macro-F1 $>$ both baselines; ROC-AUC $>$ 0.5 per class \\
+H3 & Temperature scaling calibrates & ECE lower than uncalibrated and $\le 0.05$ \\
+H4 & Uncertainty flags errors & error-AUROC $> 0.5$ (target $\ge 0.7$) \\
+H5 & Decisions rest on image evidence & $\Delta$ macro-F1 $< 0$ without each modality \\
+H6 & Fusion beats the best single modality & not testable on public data \\
+H7 & Temporal decay helps & not testable on public data (check: $\Delta = 0$) \\
+H8 & Served fast enough on CPU & p95 $<$ 1.5\,s \\
+H9 & Spatial context (8 tiles) beats one tile & macro-F1 difference $> 0$ (optional run) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+\input{tables/tab_encoder}
+\input{tables/tab_detection}
+\input{tables/tab_per_class}
+\input{tables/tab_calibration}
+\input{tables/tab_uncertainty}
+\input{tables/tab_ablation}
+\input{tables/tab_latency}
+
+\paragraph{Encoder (H1).} \DATA{} (Table~\ref{tab:encoder}).
+\paragraph{Detection (H2).} Macro-F1 \resMacroFOne{} against the baselines in
+Table~\ref{tab:detection}; per class in Table~\ref{tab:perclass}. \DATA{}
+\paragraph{Calibration (H3).} Temperature $\tau = \resTemperature$ changes ECE from
+\resEceUncal{} to \resEce{} (Table~\ref{tab:calibration}). \DATA{}
+\paragraph{Uncertainty (H4).} Total-uncertainty error-AUROC \resErrAuroc{}
+(Table~\ref{tab:uncertainty}). \DATA{}
+\paragraph{Ablations (H5, H7).} Table~\ref{tab:ablation}. Because real events contain one
+modality, removing a modality removes all evidence for those events; the drop therefore
+measures reliance on image evidence, not a fusion gain. \DATA{}
+\paragraph{Latency (H8).} The worst case (8 tiles) takes \resWorstLatencyPNinetyFive{}\,ms
+at p95 with 16 threads and \resWorstLatencyOneThread{}\,ms on one thread
+(Table~\ref{tab:latency}), below the 1.5\,s target.
+
+% ---------------------------------------------------------------------------
+\section{Discussion and limitations}
+\label{sec:discussion}
+\TODO{Interpret results once available.} Limitations independent of the results:
+the algal-bloom class is learned from floating \emph{Sargassum} only; oil spills,
+industrial plumes and landslides have no public labels and are not evaluated; severity is a
+rule; text, camera and video encoders exist but are untrained; MC dropout is one of several
+uncertainty estimators~\cite{lakshminarayanan2017ensembles}. Co-registered multi-sensor time
+series with incident labels would make H6 and H7 testable.
+
+\section{Conclusion}
+\DATA{}
+
+\section*{Reproducibility}
+Code, configurations, notebooks and the run book are in the repository
+(\texttt{docs/COLAB\_RUNBOOK.md}). Tables are regenerated with
+\texttt{python scripts/paper\_tables.py} from \texttt{results/*.json}.
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

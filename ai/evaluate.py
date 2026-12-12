@@ -21,6 +21,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 
 from ai import INCIDENT_TYPES, MODALITIES
 from ai.heads import ece, fit_temperature, mc_predict
@@ -140,10 +141,26 @@ def drop_modality(batch: dict, m: int) -> dict:
     return b
 
 
+def baselines(prior: torch.Tensor, n: int, target: torch.Tensor) -> dict:
+    """Data-only baselines (EXPERIMENTS.md H2). `prior`: class frequencies from a split other
+    than test (val), so no test label leaks into the baseline."""
+    prior = prior.float() / prior.sum()
+    majority = F.one_hot(prior.argmax(), len(prior)).float().expand(n, -1)
+    keys = ("macro_f1", "accuracy", "roc_auc_ovr", "ece_15", "nll")
+    out = {}
+    for name, p in (("majority", majority), ("class_prior", prior.expand(n, -1))):
+        cm = classification_metrics(p.contiguous(), target)
+        out[name] = {k: cm[k] for k in keys}
+    return out
+
+
 def evaluate(model: FusionClassifier, test: dict, temperature: float = 1.0, passes: int = 20,
-             ablations: bool = True, latency_runs: int = 50, devices: tuple[str, ...] = ("cpu",)) -> dict:
+             ablations: bool = True, latency_runs: int = 50, devices: tuple[str, ...] = ("cpu",),
+             prior: torch.Tensor | None = None) -> dict:
     out = predict(model, test, temperature, passes)
     m = classification_metrics(out["probs"], test["type"])
+    if prior is not None:
+        m["baselines"] = baselines(prior, len(test["type"]), test["type"])
     sev_t = test["severity"]
     known = sev_t >= 0
     m["severity_mae"] = float((out["severity"][known] - sev_t[known].float()).abs().mean()) if known.any() else None
@@ -240,7 +257,8 @@ def main(argv: list[str] | None = None) -> int:
     if val is not None:
         temperature = fit_temperature(eval_logits(model, val), val["type"])
     devices = ("cpu", "cuda") if torch.cuda.is_available() else ("cpu",)
-    res = evaluate(model, test, temperature, a.passes, not a.no_ablations, a.latency_runs, devices)
+    prior = torch.bincount(val["type"], minlength=model.config["num_types"]) if val is not None else None
+    res = evaluate(model, test, temperature, a.passes, not a.no_ablations, a.latency_runs, devices, prior)
     data = ck.get("data", {})
     res.update({
         "job": Path(a.out).stem.removesuffix("_metrics"),

@@ -99,3 +99,20 @@ def test_load_checkpoint(tmp_path):
     torch.save({"model": m.state_dict(), "config": m.config}, tmp_path / "c.pt")
     m2, ck = ev.load_checkpoint(tmp_path / "c.pt")
     assert not m2.training and m2.config == m.config
+
+
+def test_baselines_use_prior_not_test_labels():
+    import torch
+    y = torch.tensor([0, 0, 0, 1, 2, 2])
+    b = ev.baselines(torch.tensor([10, 1, 1]), len(y), y)
+    assert b["majority"]["accuracy"] == 0.5                      # always predicts class 0
+    assert b["majority"]["roc_auc_ovr"] == 0.5                   # constant scores
+    assert set(b) == {"majority", "class_prior"} and b["class_prior"]["nll"] > 0
+
+
+def test_cli_writes_baselines(tmp_path):
+    import json
+    out = tmp_path / "m.json"
+    ev.main(["--smoke", "--out", str(out), "--passes", "2", "--latency-runs", "0", "--no-ablations"])
+    m = json.loads(out.read_text())["metrics"]
+    assert m["macro_f1"] > m["baselines"]["majority"]["macro_f1"]

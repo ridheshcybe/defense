@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-13 after Phase 2 docs (T75-T78)._
+_Rewritten 2026-12-13 during Phase 7 (Paper 1 support)._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -17,10 +17,10 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 - Phase 5: code DONE (T58-T63). Colab packages T37, T38, T39 ready; user runs the chain
   T52 -> T37 -> T38 -> T39 (all "Waiting on user (Colab)").
 - Phase 6: T65, T66, T67 DONE.
-- Phase 7: not started.
+- Phase 7: T85, T86 DONE; T84 waiting on user (confirm seeds); T88 draft 80%; T89 waiting on Colab.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
-- Tests: backend+pipeline+ai 162 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Tests: backend+pipeline+ai 170 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -99,6 +99,9 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 33. EXPERIMENTS.md is pre-registered: do not change criteria after results arrive. Real
     events are single-modality with age 0: never report without_X ablations as fusion
     gain, never claim temporal-decay benefits from real data.
+34. Paper: cite only keys in docs/research/seeds.yaml (test enforces); references.bib is
+    generated (never hand-edit); numbers only via paper_tables.py macros/tables. Build with
+    pdflatex+bibtex (see docs/research/README.md for the MiKTeX PATH quirk).
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -122,5 +125,5 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-Phase 7, Paper 1 support (ask the user first): docs/research/ LaTeX skeleton + literature
-matrix + methods from code + tables keyed to EXPERIMENTS.md with [DATA].
+Methodology diagram (TikZ figure in paper1/main.tex) and a whole-system prototype/demo the
+user can show people (requested 2026-12-13).
