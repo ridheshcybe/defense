@@ -29,3 +29,12 @@ venv/
 # Large / generated data (raw data stays out of git; collectors write here)
 data/raw/
 data/processed/
+
+# Whole data dir lives on Drive / local only
+data/
+frontend/dist/
+*.egg-info/
+# Model checkpoints
+*.pt
+*.ckpt
+checkpoints/
