@@ -73,7 +73,7 @@ Optional: the pipeline works without it.
 
 Steps:
 1. Open `notebooks/preprocess.ipynb` in Colab (File → Open notebook → GitHub, or upload it).
-2. In cell 3 set `REPO_URL` (needs the GitHub remote; for a private repo use a read-only token URL).
+2. Cell 3 already points at https://github.com/ridheshcybe/defense (if the repo becomes private, use a read-only token URL).
 3. Runtime → Change runtime type → GPU. Runtime → Run all. Cell 1 must print a GPU name.
 4. If Colab disconnects: reconnect and Run all again. It resumes.
 5. Optional, before step 3: put the manual datasets (Indian Pines, Salinas; see above) in
