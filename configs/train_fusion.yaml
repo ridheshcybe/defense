@@ -1,0 +1,34 @@
+# T38 Colab job: fusion transformer + incident heads on the T37 embeddings.
+job: train_fusion
+data:
+  embeddings_dir: /content/drive/MyDrive/sentinelfusion/data/embeddings/train_encoder
+  encoder_metrics: /content/drive/MyDrive/sentinelfusion/results/train_encoder_metrics.json
+  datasets: [sen1floods11, sen2fire, marida, indian_pines, salinas]   # missing files are skipped
+# Tile positive if the listed classes cover >= min_frac of its labelled pixels (see ai/events.py).
+# Labels after preprocessing: sen1floods11 0 not water, 1 water; sen2fire 0/1 fire mask;
+# marida 0 Marine Debris, 1 Dense Sargassum, 2 Sparse Sargassum, ... (MARIDA id - 1).
+# Land-cover sets (indian_pines, salinas) have no incident classes -> all `none`.
+label_map:
+  sen1floods11: {flood: {classes: [1], min_frac: 0.05}}
+  sen2fire: {wildfire: {classes: [1], min_frac: 0.005}}
+  marida: {algal_bloom: {classes: [1, 2], min_frac: 0.01}}    # sargassum = algal_bloom PROXY
+events: {max_obs: 8, group: scene}
+model: {depth: 4, heads: 8, dropout: 0.1, decay: true}
+train:
+  steps: 20000
+  batch_size: 64
+  lr: 3.0e-4
+  weight_decay: 0.05
+  warmup_steps: 500
+  het_samples: 10
+  sev_weight: 0.5
+  balance: true
+  ckpt_every: 500
+  keep: 2
+  eval_every: 1000
+  seed: 0
+  max_hours: 10.0
+out:
+  events_dir: /content/drive/MyDrive/sentinelfusion/data/events/train_fusion
+  checkpoint_dir: /content/drive/MyDrive/sentinelfusion/checkpoints/train_fusion
+  metrics: /content/drive/MyDrive/sentinelfusion/results/train_fusion_metrics.json

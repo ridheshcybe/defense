@@ -118,3 +118,28 @@ segmentation head per dataset plus a shared masked-band reconstruction head. Che
 each step is fixed by (seed, step), so a resumed run continues exactly where it stopped.
 Local CPU smoke test of the same code path:
 `python -m ai.train --config configs/train_encoder_smoke.yaml --resume`.
+
+## Job T38: fusion + incident heads (`notebooks/train_fusion.ipynb`)
+
+| | |
+|---|---|
+| Needs | Job T37 finished (embedding files on Drive). |
+| GPU | Any (T4 is plenty: the model sees 256-d embeddings, not pixels). |
+| Time | Estimate under 1 h for 20k steps (not yet measured). Session cap 10 h; Run all to resume. |
+| Reads | `MyDrive/sentinelfusion/data/embeddings/train_encoder/<dataset>_<split>.pt` |
+| Writes | `MyDrive/sentinelfusion/data/events/train_fusion/{train,val,test}.pt, events_meta.json`, `MyDrive/sentinelfusion/checkpoints/train_fusion/{latest.pt, step_*.pt, fusion_final.pt}` |
+| Copy back | `MyDrive/sentinelfusion/results/train_fusion_metrics.json` → repo `results/train_fusion_metrics.json` |
+
+Steps: open the notebook, GPU runtime, Run all; repeat until cell 6 shows `finished: True`;
+copy the metrics JSON back and tell the agent.
+
+What to know about the labels (also in the metrics JSON):
+- Incident labels come from pixel masks: flood = Sen1Floods11 water, wildfire = Sen2Fire fire,
+  algal_bloom = MARIDA dense/sparse sargassum (a **proxy**, not a true algal-bloom label).
+  oil_spill, industrial_plume and landslide have no public labels yet, so the model never sees them.
+- Severity labels do not exist in these datasets: severity is trained only as 0 for `none`.
+- Every observation has age 0 (single acquisitions), so temporal decay is not exercised by this
+  data (`temporal_signal: false`).
+- Changing the label map, events, model or training settings and resuming into the same
+  checkpoint folder is refused; use a new `checkpoint_dir` (or delete the old one).
+Local CPU smoke test: `python -m ai.train_fusion --config configs/train_fusion_smoke.yaml --resume`.

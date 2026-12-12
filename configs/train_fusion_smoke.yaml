@@ -1,0 +1,18 @@
+# CPU smoke test of the T38 job on synthetic-tile embeddings (from the T37 smoke). NOT a result.
+job: train_fusion_smoke
+synthetic: true
+smoke_prereq: configs/train_encoder_smoke.yaml
+data:
+  embeddings_dir: data/embeddings_smoke/train_encoder
+  encoder_metrics: results/train_encoder_smoke_metrics.json
+  datasets: [smoke_synthetic]
+label_map:
+  smoke_synthetic: {flood: {classes: [1], min_frac: 0.5}, wildfire: {classes: [2], min_frac: 0.5}}
+events: {max_obs: 4, group: single}   # more, smaller events for a meaningful smoke check
+model: {depth: 1, heads: 4, dropout: 0.1}
+train: {steps: 60, batch_size: 16, lr: 3.0e-3, warmup_steps: 5, het_samples: 4, ckpt_every: 20,
+        eval_every: 30, device: cpu}
+out:
+  events_dir: data/events_smoke/train_fusion
+  checkpoint_dir: data/checkpoints_smoke/train_fusion
+  metrics: results/train_fusion_smoke_metrics.json

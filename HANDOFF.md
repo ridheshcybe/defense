@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-12 after T37 (encoder pre-training Colab package)._
+_Rewritten 2026-12-12 after T38 (fusion training Colab package)._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -14,11 +14,11 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 - Phase 3 Backend: DONE (T01-T06). Frontend: DONE (T10-T15, T68, T70). Verified in browser.
 - Phase 4 Data: DONE in code (T53-T57, T50, T51). T52 Colab package ready, status
   "Waiting on user (Colab)" (needs GitHub remote, then Run all).
-- Phase 5: T58-T63 DONE. T37 package ready (Waiting on user (Colab), after T52). TODO T38, T39.
+- Phase 5: T58-T63 DONE. T37 + T38 packages ready (Waiting on user (Colab): T52 -> T37 -> T38). TODO T39.
 - Phase 6-7: not started.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
-- Tests: backend+pipeline+ai 127 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Tests: backend+pipeline+ai 135 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -69,6 +69,12 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
     generator (TileDataset augment=False) so resume stays exact.
 25. Pre-training = one shared encoder, per-dataset seg heads (label spaces differ), shared
     masked-band recon head; one dataset per batch, sampled by train size.
+26. Events (T38): tile positive if mapped classes cover >= min_frac of labelled pixels
+    (class_hist from T37 export); event = up to max_obs tiles of one scene; first rule in
+    label_map wins; severity -1 (unknown) for incidents, 0 for none; ages 0 (no invented
+    timestamps). MARIDA sargassum (ids 1,2 after -1 shift; checked vs Zenodo) = algal_bloom proxy.
+27. Resume guard: checkpoints store a config fingerprint; mismatch -> RuntimeError (new
+    checkpoint_dir needed). Events cache rebuilds automatically when its config changes.
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -92,7 +98,8 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-T38 Colab package (fusion + heads): event builder from T37 embedding files (label mapping to
-INCIDENT_TYPES; group by scene/AOI+time where possible, otherwise single-observation events),
-`ai/train_fusion.py` (or a task in ai.train) reusing the resume/checkpoint helpers, config,
-notebook, runbook, CPU smoke on configs/train_encoder_smoke.yaml embeddings.
+T39 Colab package (evaluation + registry): notebook running `python -m ai.evaluate
+--checkpoint <Drive>/checkpoints/train_fusion/fusion_final.pt --data <Drive>/data/events/train_fusion/test.pt
+--val .../val.pt --out <Drive>/results/fusion_eval_metrics.json`, then
+`python -m ai.registry --registry <Drive>/results/registry.json register --name fusion ... --promote`;
+configs, runbook, CPU smoke chaining T37/T38 smokes; then Phase 6 (T65).

@@ -153,6 +153,19 @@ def losses(out, x, y, bins, recon_weight):
 
 # ------------------------------------------------------------------ checkpointing
 
+def fingerprint(cfg: dict, sections: tuple[str, ...]) -> str:
+    """Hash of the config sections that define *what* is trained (not session limits)."""
+    import hashlib
+    sub = {s: cfg.get(s) for s in sections}
+    return hashlib.sha256(json.dumps(sub, sort_keys=True, default=str).encode()).hexdigest()[:16]
+
+
+def check_resume(state: dict | None, fp: str, ckdir: Path) -> None:
+    if state is not None and state.get("fingerprint") not in (None, fp):
+        raise RuntimeError(f"{ckdir}/latest.pt was made with a different config (fingerprint "
+                           f"{state.get('fingerprint')} != {fp}); use a new checkpoint_dir or delete it")
+
+
 def rng_state() -> dict:
     st = {"torch": torch.get_rng_state(), "numpy": np.random.get_state(), "python": random.getstate()}
     if torch.cuda.is_available():
@@ -224,8 +237,12 @@ def evaluate(model, sets: dict[str, TileDataset], num_classes, cfg, device, amp_
 
 @torch.no_grad()
 def export_embeddings(encoder: SpectralSpatialEncoder, root: Path, datasets: list[str], out_dir: Path,
-                      device, batch_size: int = 64) -> list[str]:
-    """`<out_dir>/<ds>_<split>.pt` per dataset/split; existing files are skipped (resumable)."""
+                      device, batch_size: int = 64, num_classes: dict[str, int] | None = None) -> list[str]:
+    """`<out_dir>/<ds>_<split>.pt` per dataset/split; existing files are skipped (resumable).
+
+    Besides the embedding, each tile stores `class_hist` (N, K): labelled-pixel counts per
+    class, so T38 can call a tile positive when a rare class (fire, water) covers enough
+    pixels, instead of relying on the tile's majority label."""
     out_dir.mkdir(parents=True, exist_ok=True)
     encoder.eval().to(device)
     written = []
@@ -237,10 +254,15 @@ def export_embeddings(encoder: SpectralSpatialEncoder, root: Path, datasets: lis
             ds = TileDataset(root / name, split=split)
             if len(ds) == 0:
                 continue
-            embs = []
+            k = (num_classes or {}).get(name) or ds.num_classes()
+            embs, hists = [], []
             for b in DataLoader(ds, batch_size=batch_size, num_workers=0):
                 embs.append(encoder(b["x"].to(device)).float().cpu().half())
-            atomic_save({"emb": torch.cat(embs), "sample_id": [r["sample_id"] for r in ds.rows],
+                y = b["y"]
+                valid = (y >= 0) & (y < k)
+                hists.append(torch.stack([torch.bincount(yy[v], minlength=k) for yy, v in zip(y, valid)]))
+            atomic_save({"emb": torch.cat(embs), "class_hist": torch.cat(hists),
+                         "sample_id": [r["sample_id"] for r in ds.rows],
                          "label": torch.tensor([int(r["label"]) for r in ds.rows]),
                          "scene_id": [r.get("scene_id", "") for r in ds.rows], "dataset": name,
                          "split": split, "modality": ds.rows[0].get("modality", "MS")}, path)
@@ -284,6 +306,10 @@ def train(cfg: dict, resume: bool = True, log=print) -> dict:
     ckdir = Path(out["checkpoint_dir"])
     latest = ckdir / "latest.pt"
     state = torch.load(latest, map_location="cpu", weights_only=False) if resume and latest.exists() else None
+    fp = fingerprint({**cfg, "train": {k: t[k] for k in ("steps", "epochs", "batch_size", "lr", "seed",
+                                                         "mask_ratio", "recon_bins")}},
+                     ("data", "encoder", "train"))
+    check_resume(state, fp, ckdir)
 
     train_sets = {n: TileDataset(root / n, split="train") for n in names}
     num_classes = state["num_classes"] if state else {n: max(1, train_sets[n].num_classes()) for n in names}
@@ -312,7 +338,8 @@ def train(cfg: dict, resume: bool = True, log=print) -> dict:
         return {"model": model.state_dict(), "optimizer": opt.state_dict(), "scheduler": sched.state_dict(),
                 "scaler": scaler.state_dict(), "rng": rng_state(), "step": step,
                 "epoch": step / steps_per_epoch, "num_classes": num_classes, "datasets": names,
-                "config": cfg, "history": history, "elapsed_s": elapsed_prev + time.time() - t0}
+                "config": cfg, "history": history, "elapsed_s": elapsed_prev + time.time() - t0,
+                "fingerprint": fp}
 
     sampler = StepBatchSampler(multi.sizes, multi.offsets, t["batch_size"], t["seed"], start, total)
     dl = DataLoader(multi, batch_sampler=sampler, collate_fn=collate, num_workers=t["num_workers"],
@@ -370,7 +397,7 @@ def train(cfg: dict, resume: bool = True, log=print) -> dict:
                      "datasets": names, "step": step, "data": result["data"]}, ckdir / "encoder_final.pt")
         if out.get("embeddings_dir"):
             result["embeddings"] = export_embeddings(model.encoder, root, names, Path(out["embeddings_dir"]),
-                                                     device, t["batch_size"])
+                                                     device, t["batch_size"], num_classes)
     mp = Path(out["metrics"])
     mp.parent.mkdir(parents=True, exist_ok=True)
     mp.write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")

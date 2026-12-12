@@ -46,6 +46,7 @@ def test_full_run_outputs(tiles, tmp_path):
     assert (ck / "encoder_final.pt").exists() and not list(ck.glob("*.tmp"))
     emb = torch.load(tmp_path / "emb/smoke_b_train.pt", weights_only=False)
     assert emb["emb"].shape[1] == 32 and len(emb["sample_id"]) == emb["emb"].shape[0]
+    assert emb["class_hist"].shape == (emb["emb"].shape[0], r["num_classes"]["smoke_b"])
     assert json.loads((tmp_path / "results/m_smoke_metrics.json").read_text(encoding="utf-8"))["finished"]
 
 
@@ -115,3 +116,11 @@ def test_colab_config_and_notebook():
     run = next(i for i, s in enumerate(code) if "ai.train" in s)
     assert mount < run and "--resume" in code[run]
     assert any("defense.git" in s for s in code)
+
+
+def test_changed_config_refuses_resume(tiles, tmp_path):
+    c = cfg(tiles, tmp_path, max_steps_per_session=3)
+    T.train(c, log=quiet)
+    c["encoder"]["depth"] = 2
+    with pytest.raises(RuntimeError, match="different config"):
+        T.train(c, log=quiet)
