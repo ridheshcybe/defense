@@ -1,6 +1,6 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 14:05 (after frontend T10-T15, T68, T70)_
+_Last updated: 2026-12-12 14:20 (after T53-T57; precautionary checkpoint, see HANDOFF.md)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
@@ -22,16 +22,20 @@ _Last updated: 2026-12-12 14:05 (after frontend T10-T15, T68, T70)_
   T13 four role views, T68 uncertainty UI, T14 onboarding, T15 PDF brief, T70 WS live updates.
 - Verified end to end in browser (api + web via .claude/launch.json): login -> onboarding ->
   predict -> incident appears live over WebSocket; no console errors.
+- Data (41 backend tests total): T53 Sentinel-2 STAC collector (live search verified), T54 webcam,
+  T55 RSS news, T56 quality rules, T57 append-only manifest + `python -m pipeline.collect`.
 
 ## In progress
 - Nothing.
 
 ## Waiting on user
 - Push to a GitHub remote so CI runs (no remote configured).
+- Fill configs/collectors.yaml with licensed webcams + RSS feeds (copy the .example).
+- HySpecNet-11k (gated) manual download, when Phase 4 T50 reaches it.
 
 ## Next
-- Phase 4 data: T53 satellite (Sentinel-2 STAC, dry-run) -> T54 webcam -> T55 news ->
-  T56 quality rules -> T57 manifest -> T71 DATASETS.md -> T50 downloads -> T51 preprocessing.
+- T71 DATASETS.md -> T50 dataset downloads (public only) -> T51 preprocessing + CPU smoke test
+  -> T52 Colab preprocessing package -> Phase 5 AI (T58-T63 code, T37-T39 Colab jobs).
 - Phase 2 docs leftovers (T75, T77, T78, T76, T71) can be done any time; they don't block code.
 
 ## Gotchas
