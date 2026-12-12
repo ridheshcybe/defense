@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 (after T58-T61; repo pushed to GitHub)_
+_Last updated: 2026-12-12 (after T62 evaluation)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 105 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 113 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -41,6 +41,8 @@ _Last updated: 2026-12-12 (after T58-T61; repo pushed to GitHub)_
 - T58 ai/encoders.py SpectralSpatialEncoder (band-agnostic) + EncoderPretrainModel (seg +
   masked-band recon) + ai/data.py TileDataset; T59 RGB/VID/TXT encoders; T60 ai/fusion.py
   temporal-decay fusion; T61 ai/heads.py heads, MC dropout, temperature scaling, ECE.
+- T62 ai/evaluate.py (+ ai/model.py FusionClassifier on cached embeddings, ai/synthetic.py):
+  metrics, latency, ablations, CLI. Smoke: `python -m ai.evaluate --smoke --out results/evaluate_smoke_metrics.json`.
 
 ## In progress
 - Nothing.
@@ -53,15 +55,17 @@ _Last updated: 2026-12-12 (after T58-T61; repo pushed to GitHub)_
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- T62 ai/evaluate.py: macro-F1, ROC-AUC (OvR), ECE (reuse ai.heads.ece), p50/p95 latency,
-  ablations (drop each modality, decay off) -> results/<job>_metrics.json.
-- T63 model registry (results/registry.json: name, version, config hash, git commit,
-  manifest hash, metrics file).
-- Then Colab packages: T37 encoder pre-training (ai.train CLI, checkpoints every N steps
-  with model/opt/sched/epoch/RNG, resume), T38 fusion + heads, T39 evaluation.
+- T63 model registry: results/registry.json (name, version, config hash, git commit,
+  manifest hash, metrics file) + helper to register/look up; used by T65.
+- Then Colab packages: T37 encoder pre-training (`python -m ai.train --config ... --resume`,
+  checkpoint every N steps: model/opt/sched/epoch/RNG), which also caches observation
+  embeddings for T38; T38 fusion + heads on cached embeddings (FusionClassifier); T39 eval
+  via `python -m ai.evaluate`.
 - Phase 2 docs leftovers (T75, T77, T78, T76) any time.
 
 ## Gotchas
+- ai.synthetic.make_events: `seed` draws events, `task_seed` fixes class prototypes. Splits
+  must share task_seed or the task differs per split (this bug once gave chance accuracy).
 - Don't name nn.Module attributes `type` (shadows Module.type()): heads use `type_head`.
 - The old remote's Dependabot branches/PRs target the legacy code; they are stale.
 - Preprocessed tiles are already normalised (float16, train-split mean/std in stats.json);

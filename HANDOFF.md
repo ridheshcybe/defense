@@ -1,6 +1,6 @@
 # HANDOFF
 
-_Rewritten 2026-12-12 after T58-T61 (Phase 5 model code) and first push to GitHub._
+_Rewritten 2026-12-12 after T62 (evaluation)._
 
 ## Goal
 Build all of SentinelFusion from scratch per CLAUDE.md / GOAL.md: platform (FastAPI + React),
@@ -14,11 +14,11 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 - Phase 3 Backend: DONE (T01-T06). Frontend: DONE (T10-T15, T68, T70). Verified in browser.
 - Phase 4 Data: DONE in code (T53-T57, T50, T51). T52 Colab package ready, status
   "Waiting on user (Colab)" (needs GitHub remote, then Run all).
-- Phase 5: T58-T61 DONE (encoders, fusion, heads/calibration). TODO T62, T63, Colab T37-T39.
+- Phase 5: T58-T62 DONE (encoders, fusion, heads/calibration, evaluation). TODO T63, Colab T37-T39.
 - Phase 6-7: not started.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
-- Tests: backend+pipeline+ai 105 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- Tests: backend+pipeline+ai 113 passed, frontend 18 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -55,6 +55,10 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
     softplus(raw) per modality. Time = age in days, CLS t=0.
 20. Uncertainty: total = predictive entropy, aleatoric = expected entropy, epistemic = MI,
     all / log(C) -> [0,1]. Severity = CORAL ordinal. Text default = offline hashing embedder.
+21. Training split: encoders produce per-observation embeddings once (T37), cached; fusion +
+    heads (ai.model.FusionClassifier) train/evaluate on those batches (T38/T39).
+22. Metrics JSON always carries `synthetic`, `data`, `git_commit`, `model_config`; macro-F1
+    and AUC skip classes absent from the test set (reported as null, not 0).
 
 ## What failed / gotchas
 - Python `Path.read_text()` defaults to cp1252 here and corrupted CHECKPOINT.md once.
@@ -78,7 +82,7 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-T62: write `ai/evaluate.py` (macro-F1, OvR ROC-AUC, ECE via ai.heads.ece, p50/p95 latency on
-CPU/GPU, ablations: each modality removed + decay off), output `results/<job>_metrics.json`;
-tests on synthetic data. Then T63 registry, then Colab packages T37-T39 (model:
-`python -m ai.train --config configs/<job>.yaml --resume`).
+T63: `ai/registry.py` maintaining `results/registry.json` (name, version, config hash, git
+commit, dataset manifest hash, metrics file; refuse synthetic entries unless flagged) + tests.
+Then Colab package T37 (`ai/train.py` with --resume, checkpoint every N steps, notebook,
+runbook, CPU smoke), T38, T39.
