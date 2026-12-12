@@ -1,39 +1,41 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-12 13:42 (after backend T01�T06)_
+_Last updated: 2026-12-12 13:45 (after backend T01-T06)_
 
 ## How to test
 - Backend: `.venv\Scripts\python -m pytest -q` (repo root)
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
 - Update a task: `.venv\Scripts\python scripts/task.py set <ID> <Status> <pct> "<notes>"`
   (also regenerates docs/KANBAN.md)
+- Run API: `.venv\Scripts\python -m uvicorn api.main:app --reload` (demo users: analyst,
+  responder, manager, admin; password = `DEMO_PASSWORD` in api/store.py)
 
 ## Done
 - T80 git init; T82 vitest `**/._*` exclude (verified with decoy); T83 CI workflow;
   T81 docs skeleton; T72 spec v0.1; T73 API contract v0.1; T74 regenerated TSV; T79 KANBAN.md.
-- Backend complete for v0.1 (27 tests): T01 schemas/store/demo seed, T02 HMAC auth + RBAC,
+- Backend v0.1 (27 tests): T01 schemas/store/demo seed, T02 HMAC auth + RBAC,
   T03 AOI/incident routes, T04 mock predict + FallbackPredictor, T05 logging/rate-limit/cache,
   T06 WebSocket /ws/incidents.
-- Run API: `.venv\Scripts\python -m uvicorn api.main:app --reload` (demo users: analyst,
-  responder, manager, admin; password in api/store.py DEMO_PASSWORD).
 
 ## In progress
-- Nothing.
+- T10 frontend API client + types.
 
 ## Waiting on user
 - Push to a GitHub remote so CI runs (no remote configured).
 
 ## Next
-- Phase 3 backend: T01 schemas + repository + seed → T02 auth/RBAC → T03 routes →
-  T04 mock predict → T05 error/logging/ratelimit/cache/fallback → T06 WebSocket.
+- Frontend: T10 API client/types -> T11 login/RBAC routing -> T12 Leaflet map ->
+  T13 four role views -> T68 uncertainty UI -> T14 onboarding -> T15 PDF export -> T70 WS.
 - Phase 2 docs leftovers (T75, T77, T78, T76, T71) can be done any time; they don't block code.
 
 ## Gotchas
+- When editing files from Python on this machine ALWAYS pass `encoding="utf-8"`
+  (default is cp1252 and corrupts non-ASCII characters).
 - Predictions with type != none and confidence >= 0.5 create an incident (contract updated).
 - Identical predict requests are served from a 5-min cache (no duplicate incidents).
 - Layout: Python packages `api/`, `pipeline/`, `ai/` at repo root (one pyproject); tests in
   `tests/`. Frontend in `frontend/` (Vite 8, React 19, TS 7, vitest 5).
-- `.venv` uses Python 3.12 (3.14 also installed; don't use it — torch wheels).
+- `.venv` uses Python 3.12 (3.14 also installed; don't use it: torch wheels).
 - `data/` entirely git-ignored; big data lives on Drive.
-- Old task IDs kept where their meaning was known (T53–T57, T68, T70, T75–T88, T37–T41
-  repurposed as Colab jobs, T58–T67 AI/integration).
+- Old task IDs kept where their meaning was known (T53-T57, T68, T70, T75-T88, T37-T41
+  repurposed as Colab jobs, T58-T67 AI/integration).
