@@ -147,6 +147,9 @@ class MultiPretrain(nn.Module):
 
 def losses(out, x, y, bins, recon_weight):
     rec = F.mse_loss(out["recon"].float(), recon_target(x, bins))
+    # a label outside the head's range (e.g. a class missed when counting) is ignored, never a
+    # CUDA device-side assert that kills the whole session
+    y = y.masked_fill((y < 0) | (y >= out["seg"].shape[1]), -1)
     seg = F.cross_entropy(out["seg"].float(), y, ignore_index=-1) if (y >= 0).any() else rec.new_zeros(())
     return seg + recon_weight * rec, seg, rec
 
@@ -309,13 +312,19 @@ def train(cfg: dict, resume: bool = True, log=print) -> dict:
     ckdir = Path(out["checkpoint_dir"])
     latest = ckdir / "latest.pt"
     state = torch.load(latest, map_location="cpu", weights_only=False) if resume and latest.exists() else None
-    fp = fingerprint({**cfg, "train": {k: t[k] for k in ("steps", "epochs", "batch_size", "lr", "seed",
+    # data.num_classes is left out: a checkpoint keeps its own class counts, so adding it to a
+    # config must not invalidate an existing run
+    fp = fingerprint({**cfg, "data": {k: v for k, v in cfg["data"].items() if k != "num_classes"},
+                      "train": {k: t[k] for k in ("steps", "epochs", "batch_size", "lr", "seed",
                                                          "mask_ratio", "recon_bins")}},
                      ("data", "encoder", "train"))
     check_resume(state, fp, ckdir)
 
     train_sets = {n: TileDataset(root / n, split="train") for n in names}
-    num_classes = state["num_classes"] if state else {n: max(1, train_sets[n].num_classes()) for n in names}
+    known = cfg["data"].get("num_classes") or {}   # from the dataset definitions; scanning tiles can miss rare classes
+    num_classes = state["num_classes"] if state else {n: int(known.get(n) or max(1, train_sets[n].num_classes()))
+                                                      for n in names}
+    log(f"datasets {names}, classes {num_classes}, train tiles {[len(train_sets[n]) for n in names]}")
     multi = MultiTiles(train_sets)
     steps_per_epoch = max(1, math.ceil(len(multi) / t["batch_size"]))
     total = int(t["steps"] or t["epochs"] * steps_per_epoch)

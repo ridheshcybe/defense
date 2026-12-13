@@ -84,10 +84,21 @@ import torch; print("torch", torch.__version__, "cuda", torch.cuda.is_available(
 import json, os, subprocess, sys
 
 def run(*args):
+    # Stream the stage's output into the notebook line by line (Colab does not show output a
+    # child process writes straight to the terminal) and repeat the end of it on failure.
     print("$ python", " ".join(args), flush=True)
-    rc = subprocess.run([sys.executable, *args], cwd=REPO).returncode
+    env = {**os.environ, "PYTHONUNBUFFERED": "1"}
+    p = subprocess.Popen([sys.executable, *args], cwd=REPO, env=env, text=True, bufsize=1,
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    tail = []
+    for line in p.stdout:
+        print(line, end="", flush=True)
+        tail = (tail + [line])[-40:]
+    rc = p.wait()
     if rc != 0:
-        raise SystemExit(f"Stage failed (exit {rc}). Read the output above, then Run all again.")
+        print("\\n----- last lines of the failed stage -----\\n" + "".join(tail))
+        raise SystemExit(f"Stage failed (exit {rc}): see the error just above. "
+                         "Paste it to the agent if it is not clear, then Run all again.")
 
 def metrics(name):
     p = f"{BASE}/results/{name}"

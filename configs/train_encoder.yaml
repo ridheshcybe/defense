@@ -4,6 +4,8 @@ job: train_encoder
 data:
   processed_root: /content/drive/MyDrive/sentinelfusion/data/processed
   datasets: [sen1floods11, marida, sen2fire, indian_pines, salinas]   # missing ones are skipped
+  # classes per dataset after the -1 = unlabelled shift (see the preprocess readers)
+  num_classes: {sen1floods11: 2, marida: 15, sen2fire: 2, indian_pines: 16, salinas: 16}
 encoder: {dim: 256, patch: 8, depth: 4, heads: 8, dropout: 0.1, spectral_channels: 8, spectral_bins: 16}
 train:
   epochs: 30

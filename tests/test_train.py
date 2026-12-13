@@ -126,3 +126,20 @@ def test_changed_config_refuses_resume(tiles, tmp_path):
     c["encoder"]["depth"] = 2
     with pytest.raises(RuntimeError, match="different config"):
         T.train(c, log=quiet)
+
+
+def test_out_of_range_labels_are_ignored_not_fatal():
+    """A pixel class the head does not know (missed while counting classes) must be ignored:
+    on GPU an out-of-range cross-entropy target is a device-side assert that kills the run."""
+    import torch
+    from ai.train import losses
+    seg = torch.randn(2, 3, 4, 4)
+    x = torch.rand(2, 5, 4, 4)
+    out = {"seg": seg, "recon": torch.zeros(2, 16, 4, 4)}
+    y = torch.zeros(2, 4, 4, dtype=torch.long)
+    y[0, 0, 0] = 7          # out of range for 3 classes
+    y[1, 1, 1] = -5         # odd negative nodata value
+    total, s, _ = losses(out, x, y, 16, 1.0)
+    clean = y.clone(); clean[0, 0, 0] = -1; clean[1, 1, 1] = -1
+    ref = torch.nn.functional.cross_entropy(seg, clean, ignore_index=-1)
+    assert torch.isfinite(total) and torch.allclose(s, ref)
