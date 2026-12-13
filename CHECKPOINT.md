@@ -89,9 +89,10 @@ _Last updated: 2026-12-13 (methodology figure + T90 prototype)_
 
 ## Waiting on user
 - Fill configs/collectors.yaml with licensed webcams + RSS feeds (copy the .example).
-- T52 Colab run: notebook already points at the GitHub repo; Run all, then copy
-  `results/preprocess_metrics.json` back. Steps in docs/COLAB_RUNBOOK.md.
-- T37 Colab run (after T52): notebooks/train_encoder.ipynb, Run all until `finished: True`;
+- T52 DONE 2026-12-13: results/preprocess_metrics.json (3 MS datasets done; indian_pines and
+  salinas missing_manual, optional: download the 4 .mat files in a browser, put them on Drive,
+  Run all notebook 1 again, it skips finished datasets).
+- T37 Colab run (next): notebooks/train_encoder.ipynb, Run all until `finished: True`;
   copy `results/train_encoder_metrics.json` back.
 - T38 Colab run (after T37): notebooks/train_fusion.ipynb until `finished: True`; copy
   `results/train_fusion_metrics.json` back.
@@ -102,7 +103,7 @@ _Last updated: 2026-12-13 (methodology figure + T90 prototype)_
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- User: confirm seeds (T84); Colab chain T52 -> T37 -> T38 -> T39; then paper_tables.py.
+- User: confirm seeds (T84); Colab chain T37 -> T38 -> T39 (T52 done); then paper_tables.py.
 
 ## Gotchas
 - Demo scenario stories must only claim behaviour tests/test_demo.py checks; the wildfire

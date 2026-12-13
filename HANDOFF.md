@@ -12,10 +12,10 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 - Phase 2 Bootstrap docs: spec v0.1, API contract v0.1, TSV, T71 DATASETS.md DONE. Leftovers
   T75, T76, T77, T78 DONE (2026-12-13).
 - Phase 3 Backend: DONE (T01-T06). Frontend: DONE (T10-T15, T68, T70). Verified in browser.
-- Phase 4 Data: DONE in code (T53-T57, T50, T51). T52 Colab package ready, status
-  "Waiting on user (Colab)" (needs GitHub remote, then Run all).
+- Phase 4 Data: DONE in code (T53-T57, T50, T51). T52 Colab run DONE 2026-12-13
+  (results/preprocess_metrics.json; Indian Pines/Salinas missing_manual, optional).
 - Phase 5: code DONE (T58-T63). Colab packages T37, T38, T39 ready; user runs the chain
-  T52 -> T37 -> T38 -> T39 (all "Waiting on user (Colab)").
+  T37 -> T38 -> T39 (all "Waiting on user (Colab)").
 - Phase 6: T65, T66, T67 DONE.
 - Phase 7: T85, T86 DONE; T84 waiting on user (confirm seeds); T88 draft 80%; T89 waiting on Colab.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
@@ -128,6 +128,6 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-User: confirm seeds (T84); run the Colab chain T52 -> T37 -> T38 -> T39 and copy results back;
+User: confirm seeds (T84); run the Colab chain T37 -> T38 -> T39 and copy results back;
 then `python scripts/paper_tables.py` and `python -m api.bench --registry results/registry.json`,
 and update the numbers in docs/showcase/index.html (republish the artifact).

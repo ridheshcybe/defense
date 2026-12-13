@@ -1,0 +1,55 @@
+{
+  "job": "preprocess",
+  "git_commit": "9b911a8ee6b23a9b09bce170deee6554c5ff26eb",
+  "started_at": "2026-12-13T00:22:03.402548+00:00",
+  "synthetic": false,
+  "datasets": {
+    "sen1floods11": {
+      "status": "done",
+      "counts": {
+        "train": 3588,
+        "val": 1276,
+        "test": 1276
+      },
+      "manifest_sha256": "e3cbe44c765c169cfb6d7c581f989fea1f6b30dc554c6fcccd7d1a33589af693",
+      "dropped_leakage": 0,
+      "dropped_quality": 756,
+      "config_hash": "d786bf914b5626f3"
+    },
+    "marida": {
+      "status": "done",
+      "counts": {
+        "train": 1282,
+        "val": 587,
+        "test": 558
+      },
+      "manifest_sha256": "44e2a01dcf042390b08596f2b283fe24cded7a3861037b9194957244170ae0aa",
+      "dropped_leakage": 0,
+      "dropped_quality": 19669,
+      "config_hash": "7d77d919c23e4679"
+    },
+    "sen2fire": {
+      "status": "done",
+      "counts": {
+        "train": 23328,
+        "val": 8064,
+        "test": 8064
+      },
+      "manifest_sha256": "1a89b79419d943e754e8c99cf5a33fb47927f2a306e2fdd34743a930b4c82f16",
+      "dropped_leakage": 0,
+      "dropped_quality": 0,
+      "config_hash": "bcd0edd6afb32384"
+    },
+    "indian_pines": {
+      "status": "missing_manual",
+      "steps": "The EHU host (https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes) returns 403 to scripted downloads. Open the page in a browser, download Indian_pines_corrected.mat and Indian_pines_gt.mat, and copy them to Drive sentinelfusion/data/raw/indian_pines/ (and locally data/raw/indian_pines/).",
+      "config_hash": "1307410f37b2c4ab"
+    },
+    "salinas": {
+      "status": "missing_manual",
+      "steps": "The EHU host (https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes) returns 403 to scripted downloads. Open the page in a browser, download Salinas_corrected.mat and Salinas_gt.mat, and copy them to Drive sentinelfusion/data/raw/salinas/ (and locally data/raw/salinas/).",
+      "config_hash": "cb0e966e8416a58d"
+    }
+  },
+  "updated_at": "2026-12-13T02:01:52.613380+00:00"
+}
