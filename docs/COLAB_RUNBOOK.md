@@ -61,6 +61,18 @@ Check each licence on the landing page and note it in docs/DATASETS.md.
 No public repository found; it must be requested from the authors (Barbato et al., ESWA 2024).
 Optional: the pipeline works without it.
 
+## All jobs in one notebook (`notebooks/full_pipeline.ipynb`), recommended
+
+Runs T52 → T37 → T38 → T39 in order in one notebook (built by `scripts/build_full_notebook.py`;
+the per-job notebooks below still work on their own). GPU check, Drive mount, clone and install
+run once; then each stage runs, and **a finished stage is skipped** (preprocessing skips finished
+datasets, a training stage is skipped once its metrics say `finished: true`, evaluation is
+idempotent). A training stage that hits its 10 h session cap halts the notebook with a message:
+Run all again in a new session and it continues from the checkpoint. Total GPU time is the sum
+of the jobs below, so expect several Colab sessions. To redo a finished stage, delete its
+`results/<job>_metrics.json` on Drive. Copy back: everything listed in the last cell (the same
+files as the per-job sections).
+
 ## Job T52: preprocess all datasets (`notebooks/preprocess.ipynb`)
 
 | | |
