@@ -1,5 +1,5 @@
 import { ApiClient } from '../api/client'
-import type { AOI, Incident, ModelInfo, Prediction, Role, User } from '../api/types'
+import type { AOI, DemoScenario, Incident, ModelInfo, Prediction, Role, User } from '../api/types'
 
 export const AOIS: AOI[] = [
   { id: 'aoi_1', name: 'Lake', bbox: [8.45, 45.8, 8.75, 46.1], created_at: '2026-12-01T00:00:00Z' },
@@ -38,7 +38,7 @@ export function prediction(over: Partial<Prediction> = {}): Prediction {
   }
 }
 
-export function fakeClient(role: Role, opts: { models?: ModelInfo[]; predict?: Prediction } = {}) {
+export function fakeClient(role: Role, opts: { models?: ModelInfo[]; predict?: Prediction; demo?: DemoScenario[] } = {}) {
   const calls: string[] = []
   const bodies: Record<string, unknown> = {}
   const fetchFn = async (url: string, init?: RequestInit) => {
@@ -55,6 +55,8 @@ export function fakeClient(role: Role, opts: { models?: ModelInfo[]; predict?: P
     if (url.startsWith('/api/incidents')) return json(INCIDENTS)
     if (url === '/api/models') return json(opts.models ?? MOCK_MODELS)
     if (url === '/api/inference/predict') return json(opts.predict ?? prediction())
+    if (url === '/api/demo/scenarios' && opts.demo) return json(opts.demo)
+    if (url === '/api/demo/reset' && opts.demo) return json({ status: 'reset' })
     if (url === '/api/health') return json({ status: 'ok', version: '0.1.0', model: {} })
     return json({ error: { code: 'not_found', message: url } }, 404)
   }

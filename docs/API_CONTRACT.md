@@ -108,9 +108,13 @@ records an `Incident` (status `open`, location = AOI centre), returns its id as
 When `results/registry.json` has a production `fusion` entry (job T39), the served app
 answers with it (`model.mock = false`, `model.version` = registry version); otherwise the mock
 answers. Environment: `SENTINEL_MODEL=mock` forces the mock; `SENTINEL_REGISTRY` (default
-`results/registry.json`), `SENTINEL_MODEL_NAME` (default `fusion`) and `SENTINEL_DATA_ROOT`
+`results/registry.json`), `SENTINEL_MODEL_NAME` (default `fusion`), `SENTINEL_MODEL_VERSION`
+(default `production`; a number pins that version) and `SENTINEL_DATA_ROOT`
 (default `data/processed`) configure it. Checkpoints whose bytes differ from the registry are
 never served.
+- Demo only (T90, docs/DEMO.md): when `SENTINEL_DEMO_SCENARIOS` names a scenario file,
+  `GET /api/demo/scenarios` (any signed-in user) returns ready-made predict requests and
+  `POST /api/demo/reset` (analyst, admin) restores the seeded store. Without it both are 404.
 - Usable observations: `features` with length = model embedding dim (256), any modality; or
   `uri` for HS/MS pointing to a preprocessed tile (`.npz` with key `x`) relative to
   `SENTINEL_DATA_ROOT` (paths outside it are refused). TXT/RGB/VID without `features` are

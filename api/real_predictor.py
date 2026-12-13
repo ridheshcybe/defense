@@ -146,8 +146,9 @@ def default_predictor():
     """Predictor for the served app: the registry's production model wrapped in
     FallbackPredictor, or the mock when no registry/model is available.
 
-    SENTINEL_MODEL=mock forces the mock; SENTINEL_REGISTRY (default results/registry.json)
-    and SENTINEL_MODEL_NAME (default fusion) choose the model."""
+    SENTINEL_MODEL=mock forces the mock; SENTINEL_REGISTRY (default results/registry.json),
+    SENTINEL_MODEL_NAME (default fusion) and SENTINEL_MODEL_VERSION (default production;
+    a number selects that version, e.g. the synthetic demo model) choose the model."""
     from api.inference import FallbackPredictor, MockPredictor
     if os.environ.get("SENTINEL_MODEL", "auto") == "mock":
         return MockPredictor()
@@ -156,7 +157,9 @@ def default_predictor():
         log.info("no model registry at %s: serving the mock", reg)
         return MockPredictor()
     try:
-        return FallbackPredictor(RealPredictor(reg, os.environ.get("SENTINEL_MODEL_NAME", "fusion")))
+        version = os.environ.get("SENTINEL_MODEL_VERSION", "production")   # a number pins one version
+        version = int(version) if version.isdigit() else version
+        return FallbackPredictor(RealPredictor(reg, os.environ.get("SENTINEL_MODEL_NAME", "fusion"), version=version))
     except Exception as e:  # noqa: BLE001 - never fail startup because of the model
         log.warning("could not load the production model (%s): serving the mock", e)
         return MockPredictor()

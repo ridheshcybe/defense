@@ -8,6 +8,7 @@ import AnalystView from './views/AnalystView'
 import ResponderView from './views/ResponderView'
 import DecisionView from './views/DecisionView'
 import AdminView from './views/AdminView'
+import TourView from './views/TourView'
 
 const VIEWS: Record<Role, () => React.JSX.Element> = {
   analyst: AnalystView,
@@ -17,13 +18,20 @@ const VIEWS: Record<Role, () => React.JSX.Element> = {
 }
 
 export function Shell() {
-  const { user, loading, logout } = useAuth()
-  const [viewAs, setViewAs] = useState<Role | null>(null)
-  const [helpOpen, setHelpOpen] = useState(false)
-  const [, rerender] = useState(0)
+  const { user, loading } = useAuth()
   if (loading) return <p className="center muted">Loading…</p>
   if (!user) return <Login />
+  // keyed by user: the next person to sign in starts in their own view, not the last one's tour or "View as"
+  return <SignedIn key={user.id} />
+}
 
+function SignedIn() {
+  const { user: maybeUser, logout } = useAuth()
+  const user = maybeUser!
+  const [viewAs, setViewAs] = useState<Role | null>(null)
+  const [helpOpen, setHelpOpen] = useState(false)
+  const [tour, setTour] = useState(false)
+  const [, rerender] = useState(0)
   const role = viewAs && can.switchView(user.role) ? viewAs : user.role
   const View = VIEWS[role]
   return (
@@ -41,11 +49,14 @@ export function Shell() {
             </select>
           </label>
         )}
+        <button className={tour ? '' : 'link'} onClick={() => setTour((v) => !v)} aria-pressed={tour}>
+          {tour ? 'Back to my view' : 'How it works'}
+        </button>
         <button className="link" onClick={() => setHelpOpen(true)}>Help</button>
         <span>{user.name}</span>
         <button onClick={logout}>Sign out</button>
       </header>
-      <View />
+      {tour ? <TourView /> : <View />}
       {(helpOpen || needsOnboarding(user.id)) && (
         <Onboarding userId={user.id} role={role} onDone={() => { setHelpOpen(false); rerender((n) => n + 1) }} />
       )}

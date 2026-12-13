@@ -4,14 +4,46 @@
     {
       "name": "api",
       "runtimeExecutable": "C:\\ridhesh\\sentinelfusion\\.venv\\Scripts\\python.exe",
-      "runtimeArgs": ["-m", "uvicorn", "api.main:app", "--port", "8000"],
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "api.main:app",
+        "--port",
+        "8000"
+      ],
       "port": 8000
     },
     {
       "name": "web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--port", "5173"],
+      "runtimeArgs": [
+        "--prefix",
+        "frontend",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173"
+      ],
       "port": 5173
+    },
+    {
+      "name": "api-demo",
+      "runtimeExecutable": "C:\\ridhesh\\sentinelfusion\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "api.main:app",
+        "--port",
+        "8000"
+      ],
+      "port": 8000,
+      "env": {
+        "SENTINEL_REGISTRY": "data/demo/registry.json",
+        "SENTINEL_MODEL_NAME": "fusion-demo",
+        "SENTINEL_MODEL_VERSION": "1",
+        "SENTINEL_DEMO_SCENARIOS": "data/demo/scenarios.json"
+      }
     }
   ]
 }

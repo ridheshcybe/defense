@@ -1,11 +1,11 @@
 # CHECKPOINT
 
-_Last updated: 2026-12-13 (Phase 7 Paper 1 support)_
+_Last updated: 2026-12-13 (methodology figure + T90 prototype)_
 
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 170 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 174 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -70,6 +70,15 @@ _Last updated: 2026-12-13 (Phase 7 Paper 1 support)_
   (builds, 7 pages), scripts/paper_tables.py (results-only tables), fetch_refs.py.
   Baselines added: metrics.baselines (val prior) and encoder majority_miou.
 
+- Paper 1 Figure 1 (docs/research/paper1/fig_method.tex): TikZ methodology diagram, 8 numbered
+  stages in two rows, dashed = implemented but untrained. Built PDF committed (paper1/main.pdf).
+- T90 prototype: `scripts\demo.ps1` (one command), api/demo.py (synthetic demo model +
+  5 scenarios, /api/demo/* only with SENTINEL_DEMO_SCENARIOS), in-app "How it works" tour with
+  live demo player (frontend/src/views/TourView.tsx), docs/DEMO.md, shareable page
+  docs/showcase/ published as private artifact "SentinelFusion system tour".
+  Fixed: tour flag and admin "View as" survived sign-out (Shell now keys SignedIn by user).
+  Tests: backend 174, frontend 33.
+
 ## In progress
 - Nothing.
 
@@ -88,11 +97,12 @@ _Last updated: 2026-12-13 (Phase 7 Paper 1 support)_
 - HySpecNet-11k: a Dryad record says retracted for licensing; do not use until clarified.
 
 ## Next
-- User asked (2026-12-13): methodology diagram in the paper + a whole-system prototype to
-  show people. Doing these now.
 - User: confirm seeds (T84); Colab chain T52 -> T37 -> T38 -> T39; then paper_tables.py.
 
 ## Gotchas
+- Demo scenario stories must only claim behaviour tests/test_demo.py checks; the wildfire
+  scenario sits near the 0.5 "Highly uncertain" cut-off, so its story says only "warning".
+- TikZ style names `out` and `step` clash with built-in keys (use `result`, `stepno`).
 - Toy embeddings for tests must not put the signal along the all-ones direction: LayerNorm
   removes the per-token mean and the model cannot see it (cost an hour of debugging).
 - Real-data limits (reported in metrics, keep them in the paper): no severity labels, no

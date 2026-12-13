@@ -34,6 +34,18 @@ describe('App', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Wrong username or password')
   })
 
+  it('opens the system tour, and the next sign-in starts in its own view', async () => {
+    await loginAs('analyst')
+    await userEvent.click(await screen.findByRole('button', { name: 'How it works' }))
+    expect(screen.getByRole('heading', { name: 'How SentinelFusion works' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+    await userEvent.type(await screen.findByLabelText('Username'), 'analyst')
+    await userEvent.type(screen.getByLabelText('Password'), 'pw')
+    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+    expect(await screen.findByText('Analyst view')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'How SentinelFusion works' })).toBeNull()
+  })
+
   it('analyst sees map, incidents and the inference tool', async () => {
     await loginAs('analyst')
     expect(await screen.findByText('Analyst view')).toBeInTheDocument()

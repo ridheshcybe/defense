@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelFusion system tour</title>
+<meta name="claude:search" content="A one-page tour of SentinelFusion, a system that turns public satellite imagery into incident alerts with calibrated confidence and uncertainty. It shows the eight-stage pipeline as a diagram, which stages already work and which wait for GPU training, results from a live demo, and screenshots of the role-based web app. Reads like an engineering datasheet or a project status overview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5065,#9aa3bd);--zone:light-dark(#eef2ff,#141a30);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--line:light-dark(#c9d2f2,#28305a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.strip{background:var(--co);color:#fff;padding-block:14px}
+.strip .in{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+.strip b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.strip span{font-size:14px;opacity:.9}
+.lead{font-size:18px;max-width:62ch}
+.zone{background:var(--zone)}
+figure{margin:0}
+svg.pipe{width:100%;height:auto;display:block;color:var(--ink)}
+.pipe .w rect{fill:var(--co);stroke:var(--co)}.pipe .w text{fill:#fff}
+.pipe .p rect{fill:var(--bg);stroke:var(--co2);stroke-dasharray:6 5;stroke-width:2}.pipe .p text{fill:var(--ink)}
+.pipe text.t{font:600 21px "Space Grotesk",sans-serif}.pipe text.s{font:15px Inter,sans-serif}
+.pipe text.n{font:600 15px Inter,sans-serif;opacity:.8}
+.pipe .lab{font:15px Inter,sans-serif;fill:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:22px;height:13px;vertical-align:-1px;margin-right:6px;border-radius:3px}
+.key .w{background:var(--co)}.key .p{border:2px dashed var(--co2)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:26px}
+.figs div{background:var(--bg);padding:16px 18px}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs b{display:block;font:600 clamp(28px,3.4vw,40px)/1.05 "Space Grotesk",sans-serif;color:var(--co2)}
+.figs span{font-size:14px;color:var(--mute)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+.stages article{border-top:3px solid var(--co);padding-top:10px}
+.stages article.p{border-top:3px dashed var(--co2)}
+.stages small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--co);color:#fff;margin-left:6px;vertical-align:2px;font-family:Inter,sans-serif;font-weight:600}
+.tag.p{background:none;color:var(--co2);border:1.5px dashed var(--co2)}
+.runs{display:grid;gap:10px;margin:18px 0 8px}
+.run{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7em;gap:6px 16px;align-items:center}
+.run .bar{height:26px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.run .bar i{display:block;height:100%;background:var(--co)}
+.run .bar.unc i{background:repeating-linear-gradient(135deg,var(--co2) 0 6px,transparent 6px 11px)}
+.run em{font-style:normal;font-size:14px;color:var(--mute)}
+.run strong{font-weight:600}
+@media(max-width:640px){.run{grid-template-columns:minmax(0,1fr) 6.5em}.run .bar{grid-column:1/-1;grid-row:2}}
+.note{font-size:14px;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:18px}
+.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.shots figcaption{font-size:14px;margin-top:8px}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:14px}
+.limits div{border-left:3px solid var(--co2);padding-left:12px}
+pre{background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:14px;margin:0 0 10px}
+code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.copy{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:2px solid var(--co);background:var(--co);color:#fff;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+ol.next{padding-left:1.2em;max-width:70ch}ol.next li{margin-bottom:6px}
+footer{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="strip band"><div class="in"><b>SentinelFusion</b><span>Multimodal incident monitoring · system status, December 2026</span></div></div>
+
+<section class="band"><div class="in">
+  <h1>From satellite pixels to a responder's alert</h1>
+  <p class="lead">The whole system runs end to end today: data pipeline, model code, uncertainty, alerts and four role-based views. The three stages that need GPU training are built and tested, and wait for their cloud runs. No trained-model results exist yet, so none are claimed here.</p>
+  <figure>
+    <svg class="pipe" viewBox="0 0 1040 304" role="img" aria-label="Eight-stage pipeline in two rows. Top row, left to right: public data, preprocessing, encoder, fusion. Bottom row, right to left: decision, uncertainty, alert, served system. Encoder, fusion and decision await GPU training; the other five stages work now.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g id="boxes"></g>
+      <g stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#ah)">
+        <path d="M212 69H288"/><path d="M482 69H558"/><path d="M752 69H828"/>
+        <path d="M925 126V176"/>
+        <path d="M828 235H752"/><path d="M558 235H482"/><path d="M288 235H212"/>
+      </g>
+      <text class="lab" x="250" y="58" text-anchor="middle">tiles</text>
+      <text class="lab" x="520" y="58" text-anchor="middle">summaries</text>
+      <text class="lab" x="790" y="58" text-anchor="middle">fused</text>
+      <text class="lab" x="790" y="224" text-anchor="middle">×20 runs</text>
+      <text class="lab" x="520" y="224" text-anchor="middle">≥ 50%</text>
+      <text class="lab" x="250" y="224" text-anchor="middle">push</text>
+    </svg>
+  </figure>
+  <div class="key"><span><i class="w"></i>working now</span><span><i class="p"></i>code ready and tested, GPU training pending</span></div>
+  <div class="figs">
+    <div><b>5 of 8</b><span>stages working now</span></div>
+    <div><b>207</b><span>automated tests passing (174 backend, 33 web app)</span></div>
+    <div><b>307 ms</b><span>p95 for the heaviest request on a CPU (8 image tiles); target 1.5 s</span></div>
+    <div><b>11.0 M</b><span>model parameters in total, about 44 MB</span></div>
+  </div>
+</div></section>
+
+<section class="band zone"><div class="in">
+  <h2>What each stage does</h2>
+  <div class="stages" id="stages"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Live demo: the system reacts to the evidence it gets</h2>
+  <p>Five scenarios sent through the running system on a laptop. Each goes through the API, model, 20-pass uncertainty, alert rule and live push. A bar shows confidence in the top answer; a hatched bar means the system flagged it as highly uncertain.</p>
+  <div class="runs" id="runs"></div>
+  <p class="note">Answered by a small demo model trained in about a minute on synthetic data, to show the mechanics. These are not detections of real incidents and not results of the trained model.</p>
+</div></section>
+
+<section class="band zone"><div class="in">
+  <h2>The web app, by role</h2>
+  <div class="shots">
+    <figure><img src="img/analyst.jpg" alt="Analyst view: map of areas, incident table with model badges, inference form and new-area form" width="800" height="512"><figcaption><b>Analyst:</b> map, all incidents, run inference, add areas of interest. Each row says which model produced it.</figcaption></figure>
+    <figure><img src="img/responder.jpg" alt="Field responder view: highest-priority incident card and the responder's own incidents with acknowledge and dismiss buttons" width="800" height="512"><figcaption><b>Field responder:</b> only their own areas, worst first, with plain advice on how sure the system is.</figcaption></figure>
+    <figure><img src="img/tour.jpg" alt="How it works page: two rows of stage buttons, stage details and the live demo panel" width="800" height="512"><figcaption><b>How it works:</b> the clickable pipeline inside the app, with what is running right now.</figcaption></figure>
+    <figure><img src="img/demo.jpg" alt="Live demo panel listing scenarios with their results, confidence, uncertainty badges and alert numbers" width="800" height="512"><figcaption><b>Live demo panel:</b> scenarios with their stories and results, as in the section above.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>What public data cannot show yet</h2>
+  <p>The limits are stated up front so nobody over-reads the system.</p>
+  <div class="limits">
+    <div><h3>One source per event</h3><p>No public dataset pairs hyperspectral and multispectral images with incident labels, so the gain from combining sources cannot be measured yet.</p></div>
+    <div><h3>No time series</h3><p>Every labelled observation is a single snapshot, so the benefit of discounting stale evidence cannot be measured on real data.</p></div>
+    <div><h3>No severity labels</h3><p>No public data grades severity. The system uses a documented rule built from confidence and uncertainty, not a learned model.</p></div>
+  </div>
+</div></section>
+
+<section class="band zone"><div class="in">
+  <h2>Run it yourself</h2>
+  <p>On Windows, from the repository root. The first run trains the demo model, which takes about a minute, then opens the app in the browser.</p>
+  <pre id="cmd"><code>powershell -ExecutionPolicy Bypass -File scripts\demo.ps1</code></pre>
+  <button class="copy" id="cp" type="button">Copy command</button>
+  <p style="margin-top:14px">Sign in as <code>analyst</code>, click <b>How it works</b>, then <b>Play all scenarios</b>. To watch alerts arrive, open a second window signed in as <code>responder</code>. The demo password is in <code>api/store.py</code>.</p>
+  <h3 style="margin-top:22px">Next</h3>
+  <ol class="next">
+    <li>GPU runs on Google Colab: encoder pre-training, then fusion training, then evaluation.</li>
+    <li>The trained model replaces the demo model through the same checked registry.</li>
+    <li>Paper 1 fills its result tables from those evaluation files. Until then they show [DATA].</li>
+  </ol>
+</div></section>
+
+<footer class="band"><div class="in">Screenshots and demo numbers come from the local prototype on 13 December 2026. Latency is measured on a laptop CPU, 16 threads.</div></footer>
+
+<script>
+{
+  const S=[
+    [1,'Public data','Open satellite sets',1,'Hyperspectral and Sentinel-2 images with expert labels for floods, wildfires and floating algae: Sen1Floods11, Sen2Fire, CaBuAr, MARIDA, Indian Pines, Salinas. Downloads are checksummed and never edited.'],
+    [2,'Preprocessing','Tiles and fair splits',1,'Images are cut into tiles and checked for clouds and broken bands. Train and test sets are split by area, so a test tile never sits next to a training tile.'],
+    [3,'Encoder','Any band count',0,'One encoder reads both 13-band and 200-band images by first squeezing the colour bands to a fixed 16. Pre-trained on land-cover mapping and on refilling hidden bands.'],
+    [4,'Fusion','Fresh counts more',0,'All observations of an area are read together. Each source has a learned staleness rate, so a fresh webcam frame can outweigh last week’s satellite pass.'],
+    [5,'Decision','Type and severity',0,'Probability for each of seven incident types, a severity from 0 to 4, and an estimate of how noisy the data is.'],
+    [6,'Uncertainty','How sure it is',1,'The decision runs 20 times with small random changes. Disagreement means the model does not know; agreement on a mixed answer means the data is ambiguous. Confidence is calibrated.'],
+    [7,'Alert','Stored, pushed live',1,'An incident that is at least 50% likely is stored with its evidence and pushed instantly to everyone watching that area. Repeat requests do not create duplicates.'],
+    [8,'Served system','Four role views',1,'Only a registered model whose file fingerprints match is served; otherwise a labelled placeholder answers. Analyst, responder, decision-maker and admin views.'],
+  ];
+  const X=[20,290,560,830], W=192, H=112;
+  const pos=n=>n<=4?[X[n-1],14]:[X[8-n],180];
+  document.getElementById('boxes').innerHTML=S.map(([n,t,s,w])=>{const [x,y]=pos(n);return `<g class="${w?'w':'p'}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10"/><text class="n" x="${x+14}" y="${y+26}">${n}</text><text class="t" x="${x+14}" y="${y+60}">${t}</text><text class="s" x="${x+14}" y="${y+88}">${s}</text></g>`}).join('');
+  document.getElementById('stages').innerHTML=S.map(([n,t,s,w,d])=>`<article class="${w?'w':'p'}"><h3>${n}. ${t}<span class="tag ${w?'':'p'}">${w?'working':'training pending'}</span></h3><p>${d}</p></article>`).join('');
+  const R=[
+    ['Flood, two fresh satellite passes','flood',96,0,'alert raised'],
+    ['Algal bloom, hyperspectral scene','algal bloom',97,0,'alert raised'],
+    ['Wildfire, satellites agree','wildfire',61,1,'alert, with warning'],
+    ['Same flood signal, 3 weeks old','random guess',17,1,'no alert'],
+    ['Only camera, video and news','random guess',17,1,'no alert'],
+  ];
+  document.getElementById('runs').innerHTML=R.map(([sc,ans,c,u,a])=>`<div class="run"><div><strong>${sc}</strong><br><em>answer: ${ans}</em></div><div class="bar ${u?'unc':''}" role="img" aria-label="${c}% confidence${u?', highly uncertain':''}"><i style="width:${c}%"></i></div><div><strong>${c}%</strong><br><em>${a}</em></div></div>`).join('');
+  const b=document.getElementById('cp');
+  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}});
+}
+</script>
+</body>
+</html>

@@ -23,7 +23,7 @@ _To import into GitHub Projects: create a board with these columns and paste the
 ## Blocked (0)
 
 
-## Done (45)
+## Done (46)
 
 - [x] **T80** [1 Foundation] git init, .gitignore (**/._*), .gitattributes (agent) — commit cad8368
 - [x] **T82** [1 Foundation] vitest exclude **/._* (verified with decoy file) (agent) — frontend/vite.config.ts
@@ -70,3 +70,4 @@ _To import into GitHub Projects: create a board with these columns and paste the
 - [x] **T67** [6 Integration] Latency check of live inference (agent) — api/bench.py: in-process API benchmark (production architecture, random weights = latency only; --registry for the trained model). All scenarios meet spec p95 (mock <500 ms, real <1.5 s): worst case 8 tiles p95 307 ms (16 thr) / 802 ms (1 thr). results/latency_api*.json, docs/LATENCY.md. Expected fallbacks now log one INFO line instead of a traceback. 3 tests
 - [x] **T85** [7 Paper] Literature matrix (agent) — docs/research/literature_matrix.md: 28 rows filled from abstracts only (4 metadata-only), Check column for full-text verification, gap statement limited to seed set
 - [x] **T86** [7 Paper] Paper 1 main.tex skeleton with [DATA] placeholders (agent) — docs/research/paper1/main.tex: abstract, intro, related work, data + limits, methods written from the code (encoder, decay bias, heads, MC/entropy decomposition, training), pre-registered hypotheses, results via generated tables/macros; builds to 7-page PDF with pdflatex+bibtex, no undefined refs
+- [x] **T90** [6 Integration] Whole-system prototype: live demo (synthetic demo model + scenarios), in-app "How it works" tour, shareable system page (agent) — api/demo.py + scripts/demo.ps1 (one command); /api/demo/scenarios|reset only when SENTINEL_DEMO_SCENARIOS set; frontend TourView; docs/DEMO.md; docs/showcase (published private artifact). Demo model is synthetic and labelled so

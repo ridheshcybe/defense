@@ -20,7 +20,9 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
 - Phase 7: T85, T86 DONE; T84 waiting on user (confirm seeds); T88 draft 80%; T89 waiting on Colab.
 - Remote: origin = github.com/ridheshcybe/defense, main force-pushed at user's request;
   old main preserved as `legacy-main`.
-- Tests: backend+pipeline+ai 170 passed, frontend 18 passed, typecheck + lint clean, build OK.
+- T90 prototype DONE: scripts\demo.ps1, docs/DEMO.md, in-app tour, shareable page docs/showcase/.
+  Paper 1 Figure 1 (methodology) DONE.
+- Tests: backend+pipeline+ai 174 passed, frontend 33 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in
@@ -125,5 +127,6 @@ npm --prefix frontend run dev                               # web on :5173 (prox
 Browser preview configs: `.claude/launch.json` (`api`, `web`).
 
 ## Exact next step
-Methodology diagram (TikZ figure in paper1/main.tex) and a whole-system prototype/demo the
-user can show people (requested 2026-12-13).
+User: confirm seeds (T84); run the Colab chain T52 -> T37 -> T38 -> T39 and copy results back;
+then `python scripts/paper_tables.py` and `python -m api.bench --registry results/registry.json`,
+and update the numbers in docs/showcase/index.html (republish the artifact).

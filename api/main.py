@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, Request
@@ -143,6 +144,21 @@ def create_app(
         if not out["fallback"]:
             cache.set(key, out)
         return out
+
+    # --- live demo (only when SENTINEL_DEMO_SCENARIOS is set, see api/demo.py) ---------
+    demo_file = os.environ.get("SENTINEL_DEMO_SCENARIOS")
+    if demo_file:
+        from api.demo import load_scenarios
+
+        @app.get("/api/demo/scenarios")
+        def demo_scenarios(_: User = Depends(current_user)):
+            return load_scenarios(demo_file)
+
+        @app.post("/api/demo/reset")
+        def demo_reset(request: Request, _: User = Depends(require_roles("analyst", "admin"))):
+            request.app.state.store = seeded_store()
+            request.app.state.predict_cache = TTLCache(maxsize=512, ttl_s=300)
+            return {"status": "reset"}
 
     @app.get("/api/models", response_model=list[ModelInfo])
     def models(request: Request, _: User = Depends(current_user)):

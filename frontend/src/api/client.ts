@@ -1,5 +1,5 @@
 import type {
-  AOI, AOICreate, Incident, IncidentStatus, LoginResponse, ModelInfo, Prediction, PredictRequest, User,
+  AOI, AOICreate, DemoScenario, Incident, IncidentStatus, LoginResponse, ModelInfo, Prediction, PredictRequest, User,
 } from './types'
 
 export class ApiError extends Error {
@@ -63,6 +63,9 @@ export class ApiClient {
   predict(body: PredictRequest) { return this.req<Prediction>('POST', '/api/inference/predict', body) }
   models() { return this.req<ModelInfo[]>('GET', '/api/models') }
   health() { return this.req<{ status: string; version: string; model: ModelInfo }>('GET', '/api/health') }
+
+  demoScenarios() { return this.req<DemoScenario[]>('GET', '/api/demo/scenarios') }
+  demoReset() { return this.req<{ status: string }>('POST', '/api/demo/reset') }
 
   setToken(token: string | null) { this.token = token }
 

@@ -55,6 +55,12 @@ export interface Prediction {
   incident_id?: string
 }
 
+export interface DemoScenario {
+  id: string; title: string; story: string; type: IncidentType | null
+  request: PredictRequest
+  summary: { modality: Modality; hours_ago: number }[]
+}
+
 export interface ModelInfo {
   name: string; version: string; mock: boolean
   created_at: string; metrics_file?: string; data: 'real' | 'synthetic' | 'none'

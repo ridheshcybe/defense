@@ -76,3 +76,24 @@ ul.legend { list-style: none; padding: 0; display: flex; gap: 12px; flex-wrap: w
 .model-note { margin: 6px 0; }
 .model-note p { margin: 2px 0; }
 .warn-text { color: var(--warn); }
+
+/* How it works (tour) */
+.tour h2 { margin-bottom: 4px; }
+.pipeline { display: grid; gap: 10px; margin: 12px 0 4px; }
+.pipe-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; position: relative; }
+.stage { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+  background: var(--card); color: var(--fg); border: 1px solid var(--line); border-left: 5px solid var(--ok);
+  border-radius: 8px; padding: 8px 10px; margin: 0; min-height: 74px; }
+.stage.waiting { border-left-color: var(--warn); }
+.stage.sel { outline: 2px solid var(--accent); }
+.stage .stage-n { font-size: 0.75em; color: var(--muted); font-weight: 700; }
+.pipe-row:not(.back) .stage:not(:last-child)::after { content: '→'; position: absolute; right: -18px; top: 40%; color: var(--muted); }
+.pipe-row.back .stage:not(:first-child)::after { content: '←'; position: absolute; left: -18px; top: 40%; color: var(--muted); }
+.pipe-row:not(.back) .stage:last-child::before { content: '↓'; position: absolute; bottom: -19px; left: 50%; color: var(--muted); }
+.legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; vertical-align: middle; }
+.dot.working { background: var(--ok); } .dot.waiting { background: var(--warn); }
+ol.scenarios { list-style: none; padding: 0; margin: 0; }
+.scenario { margin-bottom: 8px; }
+.scenario-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.result-line { margin: 4px 0 0; }
+@media (max-width: 700px) { .pipe-row { grid-template-columns: 1fr 1fr; } .stage::after, .stage::before { display: none; } }

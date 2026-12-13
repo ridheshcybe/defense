@@ -13,3 +13,5 @@
 | `COLAB_RUNBOOK.md` | How to run each GPU job on Google Colab |
 | `LATENCY.md` | Live inference latency vs targets (T67) |
 | `research/` | Seed papers, literature matrix, Paper 1 LaTeX |
+| `DEMO.md` | One-command live demo, 5-minute demo script, shareable system page (T90) |
+| `showcase/` | One-page system tour (HTML + screenshots), published as a private artifact |
