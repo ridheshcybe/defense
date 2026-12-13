@@ -8,6 +8,17 @@ papers:
   - {key: xu2024sen2fire, arxiv: "2403.17884", expect_title: "Sen2Fire", topic: dataset, why: "wildfire labels (Sen2Fire)", confirmed: false}
   - {key: cambrin2024cabuar, arxiv: "2401.11519", expect_title: "burned", topic: dataset, why: "burned-area labels (CaBuAr)", confirmed: false}
   - {key: kikaki2022marida, doi: 10.1371/journal.pone.0262247, expect_title: "MARIDA marine debris", topic: dataset, why: "sargassum labels (MARIDA, algal-bloom proxy)", confirmed: false}
+  - key: grana_salinas
+    manual:
+      title: "Hyperspectral Remote Sensing Scenes"
+      authors: [["Gra\u00f1a", "Manuel"], ["Veganzones", "Miguel-Angel"], ["Ayerdi", "Borja"]]
+      howpublished: "Grupo de Inteligencia Computacional, UPV/EHU"
+      url: "https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes"
+      note: "Salinas scene (AVIRIS, 224 bands, 512 x 217 pixels, 16 classes). Accessed 2026-12-13"
+    expect_title: "Hyperspectral Remote Sensing Scenes"
+    topic: dataset
+    why: "HS land-cover pre-training (Salinas); dataset page credits these collectors, no paper or DOI"
+    confirmed: false
   - {key: baumgardner2015indianpines, doi: 10.4231/R7RX991C, expect_title: "AVIRIS Hyperspectral Indian Pine", topic: dataset, why: "HS land-cover pre-training (Indian Pines)", confirmed: false}
   - {key: fuchs2023hyspecnet, arxiv: "2306.00385", expect_title: "HySpecNet 11k", topic: dataset, why: "large HS benchmark (gated; manual)", confirmed: false}
   - {key: hu2023mdas, doi: 10.5194/essd-15-113-2023, expect_title: "MDAS multimodal", topic: dataset, why: "multimodal HS/MS/SAR benchmark (no incident labels)", confirmed: false}
@@ -31,6 +42,7 @@ papers:
   - {key: lakshminarayanan2017ensembles, arxiv: "1612.01474", expect_title: "Simple and Scalable Predictive Uncertainty", topic: uncertainty, why: "deep ensembles (alternative to MC dropout)", confirmed: false}
   - {key: gawlikowski2023survey, arxiv: "2107.03342", expect_title: "Survey of Uncertainty in Deep Neural Networks", topic: uncertainty, why: "UQ survey", confirmed: false}
   - {key: guo2017calibration, arxiv: "1706.04599", expect_title: "On Calibration of Modern Neural Networks", topic: calibration, why: "temperature scaling", confirmed: false}
+  - {key: naeini2014binary, arxiv: "1401.3390", expect_title: "Binary Classifier Calibration", topic: calibration, why: "defines ECE and MCE (Sec. 2.1, binary, binned, weighted by bin share); checked in full text 2026-12-13", confirmed: false}
   - {key: naeini2015ece, doi: 10.1609/aaai.v29i1.9602, expect_title: "Bayesian Binning", topic: calibration, why: "expected calibration error", confirmed: false}
   - {key: cao2020coral, arxiv: "1901.07884", expect_title: "Rank consistent ordinal regression", topic: ordinal, why: "CORAL severity head", confirmed: false}
   # --- Evaluation practice ---

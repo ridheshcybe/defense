@@ -137,6 +137,54 @@
       "abstract": "Currently, a significant amount of research is focused on detecting Marine Debris and assessing its spectral behaviour via remote sensing, ultimately aiming at new operational monitoring solutions. Here, we introduce a Marine Debris Archive (MARIDA), as a benchmark dataset for developing and evaluating Machine Learning (ML) algorithms capable of detecting Marine Debris. MARIDA is the first dataset based on the multispectral Sentinel-2 (S2) satellite data, which distinguishes Marine Debris from various marine features that co-exist, including Sargassum macroalgae , Ships , Natural Organic Material , Waves , Wakes , Foam , dissimilar water types (i.e., Clear , Turbid Water , Sediment-Laden Water , Shallow Water ), and Clouds . We provide annotations (georeferenced polygons/ pixels) from verified plastic debris events in several geographical regions globally, during different seasons, years and sea state conditions. A detailed spectral and statistical analysis of the MARIDA dataset is presented along with well-established ML baselines for weakly supervised semantic segmentation and multi-label classification tasks. MARIDA is an open-access dataset which enables the research community to explore the spectral behaviour of certain floating materials, sea state features and water types, to develop and evaluate Marine Debris detection solutions based on artificial intelligence and deep learning architectures, as well as satellite pre-processing pipelines."
     }
   },
+  "grana_salinas": {
+    "key": "grana_salinas",
+    "manual": {
+      "title": "Hyperspectral Remote Sensing Scenes",
+      "authors": [
+        [
+          "Graña",
+          "Manuel"
+        ],
+        [
+          "Veganzones",
+          "Miguel-Angel"
+        ],
+        [
+          "Ayerdi",
+          "Borja"
+        ]
+      ],
+      "howpublished": "Grupo de Inteligencia Computacional, UPV/EHU",
+      "url": "https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes",
+      "note": "Salinas scene (AVIRIS, 224 bands, 512 x 217 pixels, 16 classes). Accessed 2026-12-13"
+    },
+    "topic": "dataset",
+    "why": "HS land-cover pre-training (Salinas); dataset page credits these collectors, no paper or DOI",
+    "confirmed": false,
+    "fetched": {
+      "title": "Hyperspectral Remote Sensing Scenes",
+      "year": "n.d.",
+      "type": "manual",
+      "authors": [
+        [
+          "Graña",
+          "Manuel"
+        ],
+        [
+          "Veganzones",
+          "Miguel-Angel"
+        ],
+        [
+          "Ayerdi",
+          "Borja"
+        ]
+      ],
+      "venue": "Grupo de Inteligencia Computacional, UPV/EHU",
+      "url": "https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes",
+      "note": "Salinas scene (AVIRIS, 224 bands, 512 x 217 pixels, 16 classes). Accessed 2026-12-13"
+    }
+  },
   "baumgardner2015indianpines": {
     "key": "baumgardner2015indianpines",
     "doi": "10.4231/R7RX991C",
@@ -1116,6 +1164,37 @@
       "arxiv": "1706.04599",
       "type": "preprint",
       "abstract": "Confidence calibration -- the problem of predicting probability estimates representative of the true correctness likelihood -- is important for classification models in many applications. We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated. Through extensive experiments, we observe that depth, width, weight decay, and Batch Normalization are important factors influencing calibration. We evaluate the performance of various post-processing calibration methods on state-of-the-art architectures with image and document classification datasets. Our analysis and experiments not only offer insights into neural network learning, but also provide a simple and straightforward recipe for practical settings: on most datasets, temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions."
+    }
+  },
+  "naeini2014binary": {
+    "key": "naeini2014binary",
+    "arxiv": "1401.3390",
+    "topic": "calibration",
+    "why": "defines ECE and MCE (Sec. 2.1, binary, binned, weighted by bin share); checked in full text 2026-12-13",
+    "confirmed": false,
+    "fetched": {
+      "title": "Binary Classifier Calibration: Non-parametric approach",
+      "authors": [
+        [
+          "Naeini",
+          "Mahdi Pakdaman"
+        ],
+        [
+          "Cooper",
+          "Gregory F."
+        ],
+        [
+          "Hauskrecht",
+          "Milos"
+        ]
+      ],
+      "year": 2014,
+      "venue": "arXiv:1401.3390",
+      "journal_ref": null,
+      "doi": null,
+      "arxiv": "1401.3390",
+      "type": "preprint",
+      "abstract": "Accurate calibration of probabilistic predictive models learned is critical for many practical prediction and decision-making tasks. There are two main categories of methods for building calibrated classifiers. One approach is to develop methods for learning probabilistic models that are well-calibrated, ab initio. The other approach is to use some post-processing methods for transforming the output of a classifier to be well calibrated, as for example histogram binning, Platt scaling, and isotonic regression. One advantage of the post-processing approach is that it can be applied to any existing probabilistic classification model that was constructed using any machine-learning method. In this paper, we first introduce two measures for evaluating how well a classifier is calibrated. We prove three theorems showing that using a simple histogram binning post-processing method, it is possible to make a classifier be well calibrated while retaining its discrimination capability. Also, by casting the histogram binning method as a density-based non-parametric binary classifier, we can extend it using two simple non-parametric density estimation methods. We demonstrate the performance of the proposed calibration methods on synthetic and real datasets. Experimental results show that the proposed methods either outperform or are comparable to existing calibration methods."
     }
   },
   "naeini2015ece": {

@@ -5,7 +5,7 @@ _Last updated: 2026-12-13 (methodology figure + T90 prototype)_
 ## How to test
 - Dev servers: `.venv\Scripts\python -m uvicorn api.main:app --port 8000` and
   `npm --prefix frontend run dev` (Vite proxies /api and /ws to :8000).
-- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 174 tests; torch tests need CPU torch in .venv)
+- Backend + pipeline: `.venv\Scripts\python -m pytest -q` (repo root, 175 tests; torch tests need CPU torch in .venv)
 - Preprocessing smoke: `.venv\Scripts\python -m pipeline.prepare --config configs/colab/preprocess_smoke.yaml`
 - Datasets: `.venv\Scripts\python -m pipeline.datasets list | plan <id> | download <id>`
 - Frontend: `cd frontend; npm test; npm run typecheck; npm run build`
@@ -79,8 +79,13 @@ _Last updated: 2026-12-13 (methodology figure + T90 prototype)_
   Fixed: tour flag and admin "View as" survived sign-out (Shell now keys SignedIn by user).
   Tests: backend 174, frontend 33.
 
+- T88 Related Work TODOs resolved (ECE source checked in full text, Salinas reference,
+  novelty claim scoped). fetch_refs.py supports `manual:` seeds (no DOI: metadata + url).
+  Seeds now 30 (naeini2014binary, grana_salinas added, both confirmed: false).
+
 ## In progress
-- Nothing.
+- T88 at 90%: systematic database search (IEEE Xplore / Scopus) before submission; full-text
+  checks of the remaining seeds.
 
 ## Waiting on user
 - Fill configs/collectors.yaml with licensed webcams + RSS feeds (copy the .example).
@@ -103,6 +108,7 @@ _Last updated: 2026-12-13 (methodology figure + T90 prototype)_
 - Demo scenario stories must only claim behaviour tests/test_demo.py checks; the wildfire
   scenario sits near the 0.5 "Highly uncertain" cut-off, so its story says only "warning".
 - TikZ style names `out` and `step` clash with built-in keys (use `result`, `stepno`).
+- PMC and ojs.aaai.org answer automated fetches with bot checks: do not bypass; use arXiv/ar5iv.
 - Toy embeddings for tests must not put the signal along the all-ones direction: LayerNorm
   removes the per-token mean and the model cannot see it (cost an hour of debugging).
 - Real-data limits (reported in metrics, keep them in the paper): no severity labels, no

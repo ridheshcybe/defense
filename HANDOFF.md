@@ -22,7 +22,8 @@ Task source of truth: `docs/SENTINELFUSION_TASKS.tsv` (view: `docs/KANBAN.md`).
   old main preserved as `legacy-main`.
 - T90 prototype DONE: scripts\demo.ps1, docs/DEMO.md, in-app tour, shareable page docs/showcase/.
   Paper 1 Figure 1 (methodology) DONE.
-- Tests: backend+pipeline+ai 174 passed, frontend 33 passed, typecheck + lint clean, build OK.
+- T88 90%: Related Work TODOs resolved; only a systematic database search remains.
+- Tests: backend+pipeline+ai 175 passed, frontend 33 passed, typecheck + lint clean, build OK.
 
 ## Decisions (do not reopen)
 1. Layout: one root `pyproject.toml`; Python packages `api/`, `pipeline/`, `ai/`; tests in

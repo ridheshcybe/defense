@@ -118,6 +118,10 @@ def bibtex(key: str, seed: dict, m: dict) -> str:
     else:
         kind = "misc"
         f["howpublished"] = tex(m["venue"] or m.get("publisher") or "")
+    if m.get("url"):
+        f["url"] = m["url"]
+    if m.get("note") and "note" not in f:
+        f["note"] = tex(m["note"])
     for k in ("volume", "pages", "doi"):
         if m.get(k):
             f[k] = tex(str(m[k])) if k != "doi" else m[k]
@@ -142,7 +146,13 @@ def main(argv: list[str] | None = None) -> int:
         if a.offline or (a.only and key not in a.only):
             continue
         try:
-            m = crossref(s["doi"]) if s.get("doi") else arxiv(s["arxiv"])
+            if s.get("manual"):          # no DOI/arXiv id (e.g. a dataset web page): metadata typed in seeds.yaml
+                mm = s["manual"]
+                m = {"title": mm["title"], "year": mm.get("year", "n.d."), "type": "manual",
+                     "authors": [tuple(a) for a in mm["authors"]], "venue": mm.get("howpublished", ""),
+                     "url": mm["url"], "note": mm.get("note", "")}
+            else:
+                m = crossref(s["doi"]) if s.get("doi") else arxiv(s["arxiv"])
             expect = words(s["expect_title"])
             if not expect <= words(m["title"]):
                 raise ValueError(f"title mismatch: got {m['title']!r}")

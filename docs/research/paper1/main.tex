@@ -113,14 +113,19 @@ Kendall and Gal~\cite{kendall2017uncertainties} distinguish aleatoric from epist
 uncertainty and model the former with a learned-attenuation loss;
 Depeweg et al.~\cite{depeweg2018decomposition} decompose predictive uncertainty into the two
 for decision making. Modern networks are often over-confident, and temperature scaling is a
-simple remedy~\cite{guo2017calibration}; Naeini et al.~\cite{naeini2015ece} study calibration
-by binning \TODO{confirm in full text that ECE is defined there}. Gawlikowski et
+simple remedy~\cite{guo2017calibration}. Naeini et al.\ defined the expected calibration error
+for binary classifiers as the gap between observed frequency and mean predicted probability
+in each bin, weighted by the share of predictions in that bin~\cite{naeini2014binary}, and
+proposed Bayesian binning for calibration~\cite{naeini2015ece}; we use its top-label
+multi-class form~\cite{guo2017calibration} with 15 equal-width bins. Gawlikowski et
 al.~\cite{gawlikowski2023survey} survey the field. For ordinal severity we use
 CORAL~\cite{cao2020coral}. Crisis informatics adds text and images from social
 media~\cite{alam2018crisismmd}, a source our TXT and RGB encoders are built for but not yet
-trained on. To our knowledge from these works, no system combines multi-sensor incident
-detection, age-aware fusion and decomposed calibrated uncertainty \TODO{widen search before
-claiming novelty}.
+trained on. Neither these works nor a targeted search (December 2026) showed a system that
+combines multi-sensor incident detection, attention that decays with observation age at a
+learned rate per source, and decomposed calibrated uncertainty; a systematic database search
+is still needed before this is claimed as novel \TODO{systematic search (IEEE Xplore,
+Scopus) before submission}.
 
 % ---------------------------------------------------------------------------
 \section{Data}
@@ -141,7 +146,7 @@ Sen1Floods11~\cite{bonafilia2020sen1floods11} & Sentinel-2 (13 bands) & water ma
 Sen2Fire~\cite{xu2024sen2fire} & Sentinel-2 + S5P aerosol (13) & fire mask & encoder, \texttt{wildfire} \\
 MARIDA~\cite{kikaki2022marida} & Sentinel-2 & 15 marine classes & encoder, \texttt{algal\_bloom} (proxy) \\
 Indian Pines~\cite{baumgardner2015indianpines} & AVIRIS (200 bands used) & land cover & encoder, \texttt{none} \\
-Salinas \TODO{seed reference} & AVIRIS & land cover & encoder, \texttt{none} \\
+Salinas~\cite{grana_salinas} & AVIRIS & land cover & encoder, \texttt{none} \\
 \bottomrule
 \end{tabular}
 \end{table}

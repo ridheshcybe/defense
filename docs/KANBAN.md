@@ -9,7 +9,7 @@ _To import into GitHub Projects: create a board with these columns and paste the
 
 ## In progress (1)
 
-- [ ] **T88** [7 Paper] Related Work draft (from seed papers only) (agent) — Related Work drafted in main.tex citing seed keys only, statements from abstracts; pending seed confirmation and full-text checks (TODO marks: ECE origin, novelty search, Salinas reference)
+- [ ] **T88** [7 Paper] Related Work draft (from seed papers only) (agent) — Draft complete from seed papers only. Resolved 2026-12-13: ECE definition checked in full text (naeini2014binary, arXiv 1401.3390 Sec 2.1; AAAI/PMC full text behind bot checks, naeini2015ece cited for Bayesian binning only); Salinas cited via UPV/EHU page (grana_salinas, manual seed); novelty claim scoped to seeds + targeted search. Left: systematic database search before submission; full-text checks of the other seeds; user confirms seeds (T84)
 
 ## Waiting on user (Colab) (6)
 

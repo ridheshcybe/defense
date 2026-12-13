@@ -92,3 +92,16 @@ def test_bibtex_keeps_case_and_escapes():
     b = fetch_refs.bibtex("k", {}, m)
     assert "title = {{SatMAE \\& Sen2: 50\\% band\\_groups}}" in b
     assert "doi = {10.1/x_y}" in b and b.startswith("@article{k,")
+
+
+def test_manual_seed_needs_no_network_and_keeps_url(tmp_path, monkeypatch):
+    seeds = tmp_path / "seeds.yaml"
+    seeds.write_text(yaml.safe_dump({"papers": [{
+        "key": "page2026", "expect_title": "Scenes", "confirmed": False,
+        "manual": {"title": "Remote Sensing Scenes", "authors": [["Doe", "Jane"]],
+                   "howpublished": "Lab page", "url": "https://example.org/scenes"}}]}), encoding="utf-8")
+    monkeypatch.setattr(fetch_refs, "RESEARCH", tmp_path)
+    monkeypatch.setattr(fetch_refs, "get", lambda url: (_ for _ in ()).throw(AssertionError("network used")))
+    assert fetch_refs.main(["--seeds", str(seeds)]) == 0
+    bib = (tmp_path / "references.bib").read_text(encoding="utf-8")
+    assert "@misc{page2026," in bib and "url = {https://example.org/scenes}" in bib and "year = {n.d.}" in bib
